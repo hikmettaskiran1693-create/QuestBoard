@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, use } from 'react'
 import './App.css'
 import Sidebar from './components/navigation/Sidebar'
 import HomePage from './components/pages/HomePage'
@@ -354,7 +354,16 @@ if(savedTotalXP !== null){
 
 
 const {currentLevel, remainingXP, XPNeededToLevelUP} = calculateLevelFromXP(totalXP) // Object Destructuring. Somit haben wir drei einzelne Variablen die wir getrennt nutzen können
-const [lastDailyRewardCollectedDate, setLastDailyRewardCollectedDate] = useState<string | null>(null)
+
+//lastDailyRewardCollectedDate auslesen von localStorage
+const[lastDailyRewardCollectedDate, setLastDailyRewardCollectedDate]=useState<string|null>(() => { 
+const savedLastDailyRewardCollectedDate =
+localStorage.getItem("lastDailyRewardCollectedDate")
+
+return savedLastDailyRewardCollectedDate
+})
+ 
+
 
 // currentStreak auslesen von localStorage
 const [currentStreak, setCurrentStreak]=useState<number>(() => { // der geradige Streak
@@ -395,34 +404,135 @@ if(savedhighestStreak !== null){
 })  
 
 //LastStreakBreakDate auslesen von localStorage
-const [lastStreakBreakDate, setLastStreakBreakDate] = useState<string | null>(null) // wann das letzte mal der Streak gebrochen wurde (für 6 Monate reset)
+const [lastStreakBreakDate, setLastStreakBreakDate]=useState<string|null>(() => {// wann das letzte mal der Streak gebrochen wurde (für 6 Monate reset)
+  const savedLastStreakBreakDate = localStorage.getItem("lastStreakBreakDate")
+return savedLastStreakBreakDate
+})
+
+// lastDailyCompleteDate auslesen von localStorage
+const[lastDailyCompletedDate,setLastDailyCompletedDate]=useState<string|null>(() => {
+const savedLastDailyCompletedDate = localStorage.getItem("lastDailyCompletedDate")
+
+if(savedLastDailyCompletedDate !== null){
+  return savedLastDailyCompletedDate
+} else{
+  return new Date().toDateString()
+}
+})
+// claimedStreakMilestones auslesen von localStorage
+const [claimedStreakMilestones, setClaimedStreakMilestones] = useState<number[]>(() => {
+const savedClaimedStreakMilestones = localStorage.getItem("claimedStreakMilestones")
+if(savedClaimedStreakMilestones !== null){
+    return JSON.parse(savedClaimedStreakMilestones)
+  }else { 
+    return []
+  }
+}) // für die Rewards 7Tage,14Tage, etc..
+
+
+// claimedLevelMilestones auslesen von localStorage
+const [claimedLevelMilestones, setClaimedLevelMilestones] = useState<number[]>(() => {
+  const savedClaimedLevelMilestones = localStorage.getItem("claimedLevelMilestones")
+  if(savedClaimedLevelMilestones !== null){
+    return JSON.parse(savedClaimedLevelMilestones)
+  }else{
+    return []
+  }
+}) // für die Rewards der erreichten Level...
 
 
 
-const [claimedStreakMilestones, setClaimedStreakMilestones] = useState<number[]>([]) // für die Rewards 7Tage,14Tage, etc..
-const [claimedLevelMilestones, setClaimedLevelMilestones] = useState<number[]>([]) // für die Rewards der erreichten Level...
 const [isRunning, setIsRunning] = useState(false)
 const [time, setTime] = useState(2700)
 const [activeQuest, setActiveQuest] =  useState<Quest | null>(null)
-const [quests, setQuests] = useState<Quest[]>([])
+
+// quests auslesen von localStorage
+const [quests, setQuests] = useState<Quest[]>(() =>{
+const savedQuests = localStorage.getItem("quests")
+if(savedQuests !== null){
+  return JSON.parse(savedQuests)
+}else {
+  return []
+}
+})
+
+
 const [hasQuestStarted, setHasQuestStarted] = useState(false)
-const [completedQuests, setCompletedQuests] = useState<Quest[]>([])
+
+// completedQuests auslesen von localStorage
+const [completedQuests, setCompletedQuests] = useState<Quest[]>(() =>{ 
+const savedCompletedQuests = localStorage.getItem("completedQuests")
+if(savedCompletedQuests !== null){
+  return JSON.parse(savedCompletedQuests)
+}else {
+  return []
+}
+})
+
 const [isTodaysSessionOverlayOpen, setIsTodaysSessionOverlayOpen] = useState(false)
-const [lastDailyCompletedDate, setLastDailyCompletedDate] = useState<string | null>(new Date().toDateString())
 const todaysDate = new Date().toDateString() 
 const dailyRewardCollected = lastDailyRewardCollectedDate === todaysDate
-// Bio
-const [profileBio, setProfileBio]=useState<string>("What`s on your mind, Traveller?")
-// OwnedItems
-const [ownedItems, setOwnedItems] = useState<string[]>([
+
+// Bio auslesen von localStorage
+const [profileBio, setProfileBio] = useState<string>(() => {
+  const savedProfileBio = localStorage.getItem("profileBio")
+
+  if (savedProfileBio !== null) {
+    return savedProfileBio
+  } else {
+    return "What`s on your mind, Traveller?"
+  }
+})
+
+
+// OwnedItems auslesen von localstorage (ARRAY VERSION)
+const[ownedItems,setOwnedItems]=useState<string[]>(() => {
+  const savedOwnedItems = localStorage.getItem("ownedItems")
+
+  if(savedOwnedItems !== null){
+    return JSON.parse(savedOwnedItems)
+  }else { // die normalen StartWerte
+    return [
   "default_Avatar",
   "default_Title",
   "default_Banner"
-])
+    ]
+  }
+})
 
-const [equippedAvatar, setEquippedAvatar] = useState<string>("default_Avatar")
-const [equippedTitle, setEquippedTitle] = useState<string>("default_Title")
-const [equippedBanner, setEquippedBanner] = useState<string>("default_Banner")
+// equippedAvatar auslesen von localStorage
+const [equippedAvatar, setEquippedAvatar] = useState<string>(() => {
+  const savedEquippedAvatar = localStorage.getItem("equippedAvatar")
+
+  if (savedEquippedAvatar !== null) {
+    return savedEquippedAvatar
+  } else {
+    return "default_Avatar"
+    
+  }
+})
+// equippedTitle auslesen von localStorage
+const [equippedTitle, setEquippedTitle] = useState<string>(() => {
+  const savedEquippedTitle = localStorage.getItem("equippedTitle")
+
+  if (savedEquippedTitle !== null) {
+    return savedEquippedTitle
+  } else {
+    return "default_Title"
+  }
+})
+
+// equippedBanner auslesen von localstorage
+const [equippedBanner, setEquippedBanner] = useState<string>(() => {
+  const savedEquippedBanner = localStorage.getItem("equippedBanner")
+
+  if (savedEquippedBanner !== null) {
+    return savedEquippedBanner
+  } else {
+    return "default_Banner"
+  }
+})
+
 
 const streakMilestones = [7, 14, 30] 
 const claimableStreakMilestone = streakMilestones.find((milestone) => {
@@ -846,8 +956,93 @@ useEffect(() => {
 }, [highestStreak])
 
 
+// lastStreakBreakDate speichern und updaten
+useEffect(() =>{    
+  if(lastStreakBreakDate === null){
+    localStorage.removeItem("lastStreakBreakDate")
+  } else {
+localStorage.setItem("lastStreakBreakDate",lastStreakBreakDate)
+  }
+},[lastStreakBreakDate] )
+
+// lastDailyCompletedDate speichern und updaten
+useEffect(() =>{
+if(lastDailyCompletedDate === null){
+  localStorage.removeItem("lastDailyCompleteDate")
+}else {
+  localStorage.setItem("lastDailyCompleteDate",lastDailyCompletedDate)
+}
+
+},[lastDailyCompletedDate])
+
+// lastDailyRewardCollectedDate speichern und updaten
+useEffect(() => {
+if(lastDailyRewardCollectedDate === null){
+  localStorage.removeItem("lastDailyRewardCollectedDate")
+}else {
+  localStorage.setItem("lastDailyRewardCollectedDate",lastDailyRewardCollectedDate)
+}
 
 
+},[lastDailyRewardCollectedDate])
+
+
+// profileBio speichern und updaten
+useEffect(() => {
+  localStorage.setItem("profileBio",profileBio)
+},[profileBio])
+
+
+//ownedItems speichern und updaten
+useEffect(() => {
+localStorage.setItem("ownedItems",
+  JSON.stringify(ownedItems)
+)
+},[ownedItems])
+
+// equippedAvatar speichern und updaten
+useEffect(() => {
+localStorage.setItem("equippedAvatar",equippedAvatar)
+},[equippedAvatar])
+
+// equippedTitle speichern und updaten
+useEffect(() => {
+  localStorage.setItem("equippedTitle",equippedTitle)
+  
+},[equippedTitle])
+
+// equippedBanner speichern und updaten
+useEffect(() => {
+  localStorage.setItem("equippedBanner",equippedBanner)
+},[equippedBanner])
+
+// claimedStreakMilestones speichern und updaten
+useEffect(() => {
+localStorage.setItem("claimedStreakMilestones",
+  JSON.stringify(claimedStreakMilestones)
+)
+},[claimedStreakMilestones])
+
+// claimedLevelMilestones speichern und updaten
+useEffect(() => {
+localStorage.setItem("claimedLevelMilestones",
+  JSON.stringify(claimedLevelMilestones)
+)
+},[claimedLevelMilestones])
+
+// quests speichern und updaten
+useEffect(() => {
+  localStorage.setItem("quests",
+    JSON.stringify(quests)
+  )
+},[quests])
+
+// completedQuests speichern und updaten
+useEffect(() => {
+  localStorage.setItem("completedQuests",
+    JSON.stringify(completedQuests)
+  )
+},[completedQuests])
 
 
 
