@@ -1,0 +1,106 @@
+.daily-Weekly-QuestCard {
+   
+    display: flex;
+    flex-direction: column;
+background-color: rgb(161, 160, 160);
+width: 100%;
+height: 164px;
+padding: 10px;
+}
+
+
+.Header{
+ display: flex;
+ justify-content: space-between;
+ flex: 2;
+
+}
+
+.headerButtonsRight{
+    display: flex;
+    gap: 5px;
+    padding-right: 5px;
+    padding-top: 5px;
+}
+
+.EditButton {
+    border-radius: 24px;
+    border-style: none;
+    display: flex;
+    height: 20px;
+    width:30px;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+     
+}
+
+.DeleteButton{
+ border-radius: 24px;
+    border-style: none;
+    display: flex;
+    height: 20px;
+    width:30px;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+}
+
+
+.daily-Weekly-QuestCard p {
+   font-size: 20px;
+   margin: 0;
+}
+
+
+
+
+
+
+
+.difficultyButtons{
+    display: flex;
+    justify-content: center;
+    border-style: none;
+    
+    gap:5px;
+    flex: 1;
+}
+
+
+.EasyButton {
+    display: flex;
+background-color: rgb(238, 238, 238);
+justify-content: center;
+align-items: center;
+flex: 1;
+}
+
+.MediumButton {
+    display: flex;
+    justify-content: center;
+align-items: center;
+background-color: rgb(238, 238, 238);
+flex: 1;
+}
+
+.HardButton {
+    display: flex;
+    justify-content: center;
+align-items: center;
+background-color: rgb(238, 238, 238);
+flex: 1;
+}
+
+
+.EasyButtonActive{
+background-color: rgb(67, 220, 20);
+}
+
+.MediumButtonActive{
+background-color: gold;
+}
+
+.HardButtonActive{
+background-color: crimson;
+}

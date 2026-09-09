@@ -1,0 +1,90 @@
+.ShopItemCardOuterBox{
+width: 350px;
+display: flex;
+gap: 10px;
+justify-content: center;
+background-color: rgb(181, 182, 182);
+padding: 5px;
+}
+
+
+.ShopItemLeftPart{
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.ShopItemLeftPart_AVATAR{
+    display: flex;
+   background-color: rgb(128, 133, 133);
+    width: 120px;
+   height: 130px;
+   justify-content: center;
+   align-items: center;
+}
+
+.ShopItem_RightPart{
+   width: 170px;
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+}
+
+.ShopItem_RightPart p {
+   margin: 0px;
+}
+
+.RightPartPriceSection{
+   display: flex;
+   background-color: rgb(168, 168, 168);
+   height: 40px;
+   justify-content: center;
+   align-items: center;
+}
+
+.RightPartPriceSection p {
+   font-size: 24px;
+}
+
+.RightPartRarityNameSection{
+display: flex;
+height: 30px;
+gap: 10px;
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+}
+
+.RP_RaritySection{
+background-color: rgb(163, 162, 161);
+display: flex;
+width: 40px;
+justify-content: center;
+align-items: center;
+}
+
+.RP_NameSection{
+background-color: rgb(149, 151, 153);
+display: flex;
+width: 120px;
+padding-left: 5px;
+align-items: center;
+}
+
+.RightPartDescriptionSection{
+background-color: rgb(122, 124, 124);
+display: flex;
+height: 50px;
+font-size: 14px;
+padding-left: 5px;
+overflow: hidden;
+}
+
+/* Maximal 3 Zeilen sind sichtbar, rest wir abgeschnitten. */
+.RightPartDescriptionSection p {   
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    overflow: hideen;
+}

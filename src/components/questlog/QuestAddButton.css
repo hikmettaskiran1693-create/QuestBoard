@@ -1,0 +1,14 @@
+.AddQuestButton{
+    padding-top: 5px;
+    padding-right: 20px;
+
+
+}
+
+.AddQuestButton button{
+    background-color: rgb(201, 201, 198);
+     height: 30px;
+     width: 30px;
+ 
+  
+}

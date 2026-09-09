@@ -1,0 +1,16 @@
+.DailyMotivationMessage {
+display: flex;
+height: 100px;   
+width: 270px;
+background-color: rgb(178, 179, 178);
+align-items: center;
+justify-content: center;
+border-radius: 50px;
+}
+
+
+.DailyMotivationMessage p {
+display: flex;
+font-size: 20px;
+width: 170px;
+}

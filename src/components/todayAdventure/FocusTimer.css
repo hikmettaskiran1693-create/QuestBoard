@@ -1,0 +1,33 @@
+
+.Timer-TextParent{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.FocusTimerHead h2 {
+    font-size:  32px;
+}
+
+
+
+.FocusTimerCircle {
+display: flex;
+flex-direction: column;
+background-color: rgb(192, 192, 197);
+width: 300px;
+height: 300px;
+border-radius: 400px;
+align-items: center;
+justify-content: center;
+
+
+}
+
+.timer-content {
+font-size:  50px;
+}
+

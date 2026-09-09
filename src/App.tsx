@@ -1,0 +1,982 @@
+import { useState, useEffect } from 'react'
+import './App.css'
+import Sidebar from './components/navigation/Sidebar'
+import HomePage from './components/pages/HomePage'
+import TodaysAdventurePage from './components/pages/TodaysAdventure'
+import QuestLogPage from './components/pages/QuestLog'
+import CharacterPage from './components/pages/Character'
+import Topbar from './components/navigation/Topbar'
+import type { Quest } from './types/Quest'
+import MilestoneStreakRewardOverlay from './components/overlays/MilestoneStreakRewardOverlay'
+import MilestoneLevelRewardOverlay from './components/overlays/MilestoneLevelRewardOverlay'
+
+function calculateLevelFromXP(totalXP : number) { // parameter (die Klammern)sind dann nötig ich wenn wir z.B. eine Zahl übergeben bekommen soll.
+let currentLevel = 0 // hier wird "let" benutzt weil wir ja wollen, dass "0" sich später erhöht. aber bei "const" darf nicht neu etwas zugewiesen werden(in dem Fall level erhöhen)
+let remainingXP = totalXP
+let XPNeededToLevelUP = 300
+
+while(remainingXP >= XPNeededToLevelUP && currentLevel < 50 ) {   // solang eine Bedinung true ist wird diese ausgeführt
+currentLevel++ // damit Level plus 1 wird
+remainingXP-=XPNeededToLevelUP // nachdem level UP damit für das erreichte Level verbrauchten XP abgezogen wird sonst constant lvl up
+
+if (currentLevel >= 0 && currentLevel <= 9) {
+  XPNeededToLevelUP+=50
+} else if (currentLevel >= 10 && currentLevel <= 19){
+  XPNeededToLevelUP+=250
+} else if(currentLevel >= 20 && currentLevel <= 29){
+  XPNeededToLevelUP+=500
+}else if(currentLevel >= 30 && currentLevel <= 39){
+  XPNeededToLevelUP+=750
+}else if(currentLevel >= 40 && currentLevel <= 49){
+  XPNeededToLevelUP+=1500
+}
+
+}
+return {
+currentLevel,
+XPNeededToLevelUP,
+remainingXP
+}
+
+}
+
+
+
+
+function calculateRewardsFromQuest (quest:Quest, currentLevel:number){  // für Rewards
+let xp = 0 // Das zurückgegeben wird nach einer Quest
+let coins = 0 // ""
+let gems = 0  // ""
+let xpMultiplikator = 1
+
+
+if(quest.questType === "daily") {
+
+if(quest.difficulty ==="easy"){
+xp+= 40
+coins+=1000
+
+
+} else if (quest.difficulty ==="medium"){
+xp+=70
+coins+=1750
+
+}else if (quest.difficulty ==="hard"){
+xp+=110
+coins+=2750
+}
+}
+
+if(quest.questType ==="weekly" && quest.weeklyTargetDays !== undefined){ // ist die Quest Weekly und hat TargetDays
+
+if(quest.difficulty ==="easy"){
+xp += 50 + ((quest.weeklyTargetDays -1) * 15)   
+switch (quest.weeklyTargetDays) {
+ case 1:
+ coins+=2500 
+ break
+
+ case 2:
+  coins+=3000 
+  break
+
+   case 3:
+  coins+=3750 
+  break
+
+   case 4:
+  coins+=4200 
+  break
+
+   case 5:
+  coins+=5300 
+  break
+
+   case 6:
+  coins+=6000 
+  break
+
+   case 7:
+  coins+=7500 
+  break
+}
+
+} else if (quest.difficulty ==="medium"){
+xp += 85 + ((quest.weeklyTargetDays -1) * 25)   
+switch (quest.weeklyTargetDays) {
+  case 1:
+    coins+=3000
+    break
+
+    case 2:
+      coins+=4000
+    break
+
+    case 3:
+      coins+=4800
+      gems+=10
+    break
+
+    case 4:
+      coins+=5400
+      gems+=20
+    break
+
+    case 5:
+      coins+=6700
+      gems+=30
+    break
+
+    case 6:
+      coins+=7300
+      gems+=45
+    break
+
+    case 7:
+      coins+=8200
+      gems+=60
+    break
+}
+
+
+} else if (quest.difficulty ==="hard"){
+xp += 130 + ((quest.weeklyTargetDays -1) * 40)   
+switch (quest.weeklyTargetDays) {
+
+  case 1:
+    coins+=4200
+    gems+=20
+    break
+
+    case 2:
+      coins+=5325
+      gems+=30
+    break
+
+    case 3:
+      coins+=6220
+      gems+=45
+    break
+
+    case 4:
+      coins+=7600
+      gems+=60
+    break
+
+    case 5:
+      coins+=8900
+      gems+=70
+    break
+
+    case 6:
+      coins+=10500
+      gems+=85
+    break
+
+    case 7:
+      coins+=15000
+      gems+=100
+    break
+}
+}
+}
+
+if(currentLevel >= 10 && currentLevel <= 19) {
+  xpMultiplikator=1.10
+
+} else if (currentLevel >= 20 && currentLevel <= 29){
+ xpMultiplikator=1.20
+
+}else if(currentLevel >= 30 && currentLevel <= 39){
+ xpMultiplikator=1.35
+
+}else if(currentLevel >= 40 && currentLevel < 50){
+ xpMultiplikator=1.50
+}
+
+
+xp = Math.round(xp * xpMultiplikator)  // damit der XP später anhand ansteigendem LEVEL sich multipliziert.
+
+
+
+
+
+return {
+xp,
+coins,
+gems
+}
+
+
+}
+
+
+function calculateStreakRewardMultiplikator(streakBreakCount : number) {
+  let streakRewardMultiplikator = 1
+
+  if(streakBreakCount === 1){
+     streakRewardMultiplikator =0.8
+  } else if(streakBreakCount === 2) {
+    streakRewardMultiplikator =0.65
+  }else if(streakBreakCount >= 3) {
+    streakRewardMultiplikator =0.5
+  }
+return streakRewardMultiplikator
+}
+
+function calculateStreakRewards(milestone : number, streakRewardMultiplikator: number) {
+let xp = 0
+let coins = 0
+let gems = 0 
+
+if(milestone === 7){
+  xp+=1250
+  coins+=10000
+  gems+=150
+
+} else if(milestone === 14){
+ xp+=2500
+  coins+=20000
+  gems+=300
+
+}else if(milestone === 30) {
+ xp+=3750
+  coins+=30000
+  gems+=450
+}
+
+
+xp = Math.round(xp * streakRewardMultiplikator)
+coins = Math.round(coins * streakRewardMultiplikator)
+gems = Math.round(gems * streakRewardMultiplikator)
+
+return {
+xp,
+coins,
+gems
+}
+
+}
+
+function calculateLevelRewards(milestone: number) {  // Fürs erste gibt level nur coins und gems. später nachdem Char fertig ist gibt mehr belohnungen!!
+let coins = 0
+let gems = 0 
+
+if (milestone === 10){
+  coins+=10000
+  gems+=100
+
+} else if(milestone ===15) {
+  coins+=15000
+  gems+=150
+
+}else if(milestone ===20) {
+  coins+=20000
+  gems+=200
+
+} else if(milestone ===25) {
+  coins+=25000
+  gems+=250 
+
+} else if(milestone ===30) {
+  coins+=30000
+  gems+=300
+
+} else if(milestone ===35) {
+  coins+=35000
+  gems+=350
+
+} else if(milestone ===40) {
+  coins+=40000
+  gems+=400
+
+} else if(milestone ===45) {
+  coins+=45000
+  gems+=450
+
+} else if(milestone ===50) {
+  coins+=50000
+  gems+=500
+}
+
+return {
+coins,
+gems
+}
+
+}
+
+
+
+
+ 
+
+function App() {
+const [currentPage, setCurrentPage] = useState('Home') //  TypeScript erkennt string deshalb nur "HOME" nötig und nicht die ganzen Seiten
+const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+
+// Coins wird hier erstellt + // auslesen von Localstorage
+const [coins, setCoins] = useState<number>(() => {
+const savedCoins = localStorage.getItem("coins")
+
+if(savedCoins !== null){
+  return Number(savedCoins)
+}else {
+  return 0  // normaler startwert
+}
+})
+
+// gems mit auslesen von LocalStorage
+const [gems, setGems] = useState<number>(() => {
+const savedGems = localStorage.getItem("gems")
+
+if(savedGems !== null){
+  return Number(savedGems)
+}else {
+  return 0  // normaler startwert
+}
+})
+
+
+
+// xp auslesen von localstorage
+const [totalXP,setTotalXP] =useState<number>(() => {
+const savedTotalXP = localStorage.getItem("totalXP")
+
+if(savedTotalXP !== null){
+  return Number(savedTotalXP)
+}else {
+  return 0  // normaler startwert
+}
+})
+
+
+
+
+const {currentLevel, remainingXP, XPNeededToLevelUP} = calculateLevelFromXP(totalXP) // Object Destructuring. Somit haben wir drei einzelne Variablen die wir getrennt nutzen können
+const [lastDailyRewardCollectedDate, setLastDailyRewardCollectedDate] = useState<string | null>(null)
+
+// currentStreak auslesen von localStorage
+const [currentStreak, setCurrentStreak]=useState<number>(() => { // der geradige Streak
+const savedCurrentStreak = localStorage.getItem("currentStreak")
+
+if(savedCurrentStreak !== null){
+  return Number(savedCurrentStreak)
+}else {
+  return 0  // normaler startwert
+}
+}) 
+
+
+//  streakBreakCount auslesen von localStorage
+const [streakBreakCount, setStreakBreakCount] =useState<number>(() => { // wie oft wurde der Streak unterbrochen
+const savedStreakBreakCount = localStorage.getItem("streakBreakCount")
+
+if(savedStreakBreakCount !== null){
+  return Number(savedStreakBreakCount)
+}else {
+  return 0  // normaler startwert
+}
+}) 
+
+
+
+const streakRewardMultiplikator = calculateStreakRewardMultiplikator(streakBreakCount) //
+
+// highestStreak auslesen von localStorage
+const [highestStreak, setHighestStreak]=useState<number>(() => {// der höchste Streak count
+const savedhighestStreak = localStorage.getItem("highestStreak")
+
+if(savedhighestStreak !== null){
+  return Number(savedhighestStreak)
+}else {
+  return 0  // normaler startwert
+}
+})  
+
+//LastStreakBreakDate auslesen von localStorage
+const [lastStreakBreakDate, setLastStreakBreakDate] = useState<string | null>(null) // wann das letzte mal der Streak gebrochen wurde (für 6 Monate reset)
+
+
+
+const [claimedStreakMilestones, setClaimedStreakMilestones] = useState<number[]>([]) // für die Rewards 7Tage,14Tage, etc..
+const [claimedLevelMilestones, setClaimedLevelMilestones] = useState<number[]>([]) // für die Rewards der erreichten Level...
+const [isRunning, setIsRunning] = useState(false)
+const [time, setTime] = useState(2700)
+const [activeQuest, setActiveQuest] =  useState<Quest | null>(null)
+const [quests, setQuests] = useState<Quest[]>([])
+const [hasQuestStarted, setHasQuestStarted] = useState(false)
+const [completedQuests, setCompletedQuests] = useState<Quest[]>([])
+const [isTodaysSessionOverlayOpen, setIsTodaysSessionOverlayOpen] = useState(false)
+const [lastDailyCompletedDate, setLastDailyCompletedDate] = useState<string | null>(new Date().toDateString())
+const todaysDate = new Date().toDateString() 
+const dailyRewardCollected = lastDailyRewardCollectedDate === todaysDate
+// Bio
+const [profileBio, setProfileBio]=useState<string>("What`s on your mind, Traveller?")
+// OwnedItems
+const [ownedItems, setOwnedItems] = useState<string[]>([
+  "default_Avatar",
+  "default_Title",
+  "default_Banner"
+])
+
+const [equippedAvatar, setEquippedAvatar] = useState<string>("default_Avatar")
+const [equippedTitle, setEquippedTitle] = useState<string>("default_Title")
+const [equippedBanner, setEquippedBanner] = useState<string>("default_Banner")
+
+const streakMilestones = [7, 14, 30] 
+const claimableStreakMilestone = streakMilestones.find((milestone) => {
+return currentStreak >= milestone &&
+  !claimedStreakMilestones.includes(milestone)
+})
+
+let claimableStreakRewards = null
+if(claimableStreakMilestone !== undefined){
+claimableStreakRewards = calculateStreakRewards(claimableStreakMilestone, streakRewardMultiplikator)
+}
+
+const levelMilestones = [10,15,20,25,30,35,40,45,50]
+const claimableLevelMilestone = levelMilestones.find((milestone) => {
+  return currentLevel >= milestone &&!claimedLevelMilestones.includes(milestone)
+})
+
+let claimableLevelRewards = null
+if(claimableLevelMilestone !==undefined) {
+  claimableLevelRewards = calculateLevelRewards(claimableLevelMilestone)
+}
+
+  useEffect(() => {  //React-Hook damit App den Timer nicht mehrmals restartet im Background!
+  if (isRunning) {  // Startet oder stoppt das Interval, wenn sich isRunning ändert.
+    const interval = setInterval(() => {
+      setTime(previousTime =>
+  previousTime > 0 ? previousTime - 1 : 0) // wie die Zeit berechnet wird plus safety damit es nicht ins negative geht
+    }, 1000)
+
+    return () => {
+      clearInterval(interval)
+    }
+  }
+}, [isRunning])  // depency  // von welchen Werten dieser Effect abhängig ist und bei deren Änderung er erneut laufen soll“.
+
+useEffect(() => {  // Damit Timer auch wirklich Stoppt und nicht durchgehend 0 spamt
+  if (time === 0 ) 
+    { setIsRunning(false) 
+
+    } 
+  }, [time])  
+
+
+useEffect (() => { // Überprüfung ob bei weekly Quest die Quest noch zu dieser Woche gehört (Plus die Rechnung dafür) 
+
+function checkWeeklyQuestsForCurrentWeek() {
+
+
+const todaysDay = new Date().getDay() 
+const todayDate = new Date() 
+const daysSinceMonday = todaysDay === 0 ? 6 : todaysDay - 1 
+todayDate.setDate(todayDate.getDate() - daysSinceMonday) 
+const weekStartDate = todayDate.toDateString()
+
+const validWeekQuests = quests.filter(
+(quest) => { if (quest.questType === "daily") {
+  return true
+  }
+ if( quest.questType === "weekly" && quest.weekStartDate === weekStartDate) { 
+
+  return true
+
+}  else
+
+  return false
+
+} )
+
+if (quests.length !== validWeekQuests.length){  // wenn die QuestListe unterschiedlich groß ist als die Valid Quest Liste wird die Liste akutalisert auf die Valid ONE
+  setQuests(validWeekQuests)
+}
+
+}
+
+checkWeeklyQuestsForCurrentWeek()
+
+const interval = setInterval(() => {
+checkWeeklyQuestsForCurrentWeek()
+},1000 * 60 * 60)
+
+return () => {
+  clearInterval(interval)
+}
+
+
+  }, [quests])
+
+
+useEffect (() => { // Beim Starten wird der Streak überprüft plus wird jede Stunde einmal geprüft.
+
+  function checkCurrentStreakForCurrentDate() {
+
+const todaysDate = new Date().toDateString()
+  const yesterdayDate = new Date()
+
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1)
+  const yesterdayDateString = yesterdayDate.toDateString()
+
+if(
+  lastDailyCompletedDate !== todaysDate &&
+   lastDailyCompletedDate !== yesterdayDateString &&
+    currentStreak > 0 
+  ) {
+setCurrentStreak(0)
+setStreakBreakCount(previousCount  => previousCount  + 1)
+setClaimedStreakMilestones([])
+setLastStreakBreakDate(todaysDate)
+} 
+
+  }
+ checkCurrentStreakForCurrentDate()
+
+ const interval = setInterval(() => {
+checkCurrentStreakForCurrentDate()
+},1000 * 60 * 60)
+
+return () => {
+  clearInterval(interval)
+}
+
+},[lastDailyCompletedDate,currentStreak])
+
+
+useEffect (() => {  // es wird überprüft ob der currentStreak der höchste der je erreicht wurde ist
+  
+  function checkCurrentStreak() {
+    if(currentStreak > highestStreak) {
+   setHighestStreak(currentStreak) 
+   setStreakBreakCount(0)
+  }
+  }
+
+checkCurrentStreak()
+
+},[currentStreak, highestStreak])
+
+
+useEffect (()=> {  // für den 6Monate Reset nach StreakBreak
+
+  
+  
+function checkStreakBreakReset() {
+if(lastStreakBreakDate === null) {
+  return
+}
+ const streakBreakDate = new Date(lastStreakBreakDate)
+streakBreakDate.setMonth(streakBreakDate.getMonth() + 6) // Datum das nach 6 Monaten des lastStreakBreakDates liegt!
+
+const todayDate = new Date() 
+
+
+ if(todayDate >= streakBreakDate) {
+  setStreakBreakCount(0)
+
+ }
+
+}
+checkStreakBreakReset()
+
+const interval = setInterval(() => {
+checkStreakBreakReset()
+},1000 * 60 * 60 * 24) // Täglich!
+
+return () => {
+  clearInterval(interval)
+}
+
+},[lastStreakBreakDate])
+
+
+
+useEffect (() => {
+
+  function checkDailyQuestsForCurrentDay() {
+const todayDate = new Date()
+const todaysDate = todayDate.toDateString()
+
+const validDailyQuests = quests.filter((quest)   => {
+  
+if (quest.questType === "weekly") {
+  return true
+}
+
+
+if(quest.dailyQuestDate === todaysDate) {
+return true
+}
+return false
+})
+
+if (quests.length !== validDailyQuests.length) {
+  setQuests(validDailyQuests)
+
+}
+ }
+checkDailyQuestsForCurrentDay()
+
+const interval = setInterval(() => {
+checkDailyQuestsForCurrentDay()
+},1000 * 60 * 60)
+
+return () => {
+  clearInterval(interval)
+}
+
+},[quests])
+
+
+function pauseTime(){
+setIsRunning(false)
+}
+
+function resumeTime(){
+setIsRunning(true)
+setHasQuestStarted(true)  // wurde schon eine Quest gestartet
+}
+
+
+
+
+  function collectDailyReward() {
+
+   if(lastDailyRewardCollectedDate !== todaysDate) {
+    setTotalXP(totalXP + 25)
+    setCoins(coins + 500)
+    setGems(gems + 5)
+  setLastDailyRewardCollectedDate(todaysDate)
+   }
+ }
+
+
+ 
+
+
+function startCurrentQuest(questToStart: Quest) {
+  setActiveQuest(questToStart)  // Quest merken
+  setIsRunning(false)  // timer pausieren
+  setCurrentPage("Todays Adventure") // Todays Adventure Anzeigen.
+  setHasQuestStarted(false)  // wurde schon eine Quest gestartet
+
+  if(questToStart.questType ==="daily"){
+const newTime = questToStart.duration * 60  // richtige Dauer laden // richtiger Code ist : questToStart.duration * 60 
+setTime(newTime)  // speichern der Dauer
+  } else {
+setTime(0) // Dauer erstmal auf 0 Setzen
+setIsTodaysSessionOverlayOpen(true)
+  }
+
+}
+
+function handleQuestDelete(questToDelete: Quest){
+if (activeQuest !== null && activeQuest.id === questToDelete.id) {
+  setActiveQuest(null) // aktive Quest wird gelöscht
+  setIsRunning(false) // timer wird gestoppt
+  setTime(0) // Timer wir resettet auf 00:00
+  setHasQuestStarted(false) // Start-State resetet!
+  
+}
+}
+
+function handleChooseNextQuest(){  // kein Parameter, weil nichts übergeben werden muss. Wollen nur den Akutellen Zustand zurücksetzen
+if(activeQuest !== null && activeQuest?.questType === "daily"){
+  const todaysDate = new Date().toDateString()
+  const yesterdayDate = new Date()
+
+  
+
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1)
+  const yesterdayDateString = yesterdayDate.toDateString()
+   
+
+
+  if (lastDailyCompletedDate === todaysDate) {
+// nichts tun wenn last Completed heute ist
+
+} else if (lastDailyCompletedDate === yesterdayDateString) { 
+    setCurrentStreak(currentStreak +1)   // wenn der Daily gestern und heute gemacht wurden geht der Streak um einen hoch!
+}
+
+else { 
+  setCurrentStreak(1)   // falls das nicht der Fall ist wird der Streak auf 1 zurückgesetzt!
+} 
+
+setLastDailyCompletedDate(todaysDate)  // Letzter Tag wo Daily completed wurde auf Heute setzen
+
+const {xp: rewardXP , coins: rewardCoins , gems: rewardGems} = calculateRewardsFromQuest(activeQuest, currentLevel) 
+  setTotalXP(totalXP + rewardXP)
+  setCoins(coins + rewardCoins)
+  setGems(gems + rewardGems)
+setCompletedQuests([...completedQuests, activeQuest])
+setQuests(
+  quests.filter((quest) => quest.id !== activeQuest.id)  
+
+  
+)
+} else {
+
+const todaysDate = new Date().toDateString()
+if(activeQuest !== null && todaysDate !== activeQuest.lastCountedDay){
+ 
+  
+    const updatedWeeklyProgressDays = (activeQuest.weeklyProgressDays ?? 0) + 1
+    const updatedQuestDays = { 
+  ...activeQuest,
+  weeklyProgressDays : updatedWeeklyProgressDays,
+  lastCountedDay : todaysDate
+  
+    }
+  if (updatedWeeklyProgressDays === activeQuest.weeklyTargetDays) { 
+    const {xp: rewardXP , coins: rewardCoins , gems: rewardGems} = calculateRewardsFromQuest(activeQuest, currentLevel) 
+    setTotalXP(totalXP + rewardXP)
+    setCoins(coins + rewardCoins)
+    setGems(gems + rewardGems)
+    setCompletedQuests([...completedQuests, updatedQuestDays])
+setQuests(
+  quests.filter((quest) => quest.id !== updatedQuestDays.id)
+)
+  }  else {
+  setQuests(
+    quests.map((quest) => {
+     if (quest.id === activeQuest.id)
+      return updatedQuestDays
+      return quest
+      })
+  )
+  
+}
+   } 
+
+
+  }  
+
+  setActiveQuest(null)
+  setIsRunning(false)
+  setTime(0)
+  setHasQuestStarted(false)
+  setCurrentPage("Quest Log")
+}
+
+function handleContinueTodaysSession(sessionDuration : number ) {
+const newTime = sessionDuration * 60
+setTime(newTime)
+setIsTodaysSessionOverlayOpen(false)
+} 
+
+function handleBackTodaysSession(){
+  setIsTodaysSessionOverlayOpen(false)
+  setActiveQuest(null)
+setCurrentPage("Quest Log")
+setTime(0)
+}
+
+
+function claimStreakReward(milestone : number) {
+
+  if(claimedStreakMilestones.includes(milestone)){   // wenn der Milestone schon geclaimed wurde
+return
+  } 
+
+  if(currentStreak < milestone){
+    return
+  }
+
+  const {xp: rewardXP , coins: rewardCoins , gems: rewardGems} = calculateStreakRewards(milestone, streakRewardMultiplikator)
+    setTotalXP(totalXP + rewardXP)
+    setCoins(coins + rewardCoins)
+    setGems(gems + rewardGems)
+setClaimedStreakMilestones([...claimedStreakMilestones, milestone])
+}
+
+
+function claimLevelReward(milestone : number){
+
+if(claimedLevelMilestones.includes(milestone)){
+  return 
+} 
+
+if (currentLevel < milestone ){
+  return
+}
+
+const {coins: rewardCoins, gems: rewardGems} = calculateLevelRewards(milestone)
+setCoins(coins + rewardCoins)
+    setGems(gems + rewardGems)
+    setClaimedLevelMilestones([...claimedLevelMilestones,milestone])
+}
+
+// LOCALSTORAGE PART!
+
+// Coins Speichern und Updaten
+useEffect(() => {
+  localStorage.setItem("coins",coins.toString())
+}, [coins])
+
+
+// Gems Speichern und Updaten
+useEffect(() => {
+  localStorage.setItem("gems",gems.toString())
+}, [gems])
+
+
+// totalXP Speichern und Updaten
+useEffect(() => {
+  localStorage.setItem("totalXP",totalXP.toString())
+}, [totalXP])
+
+
+// currentStreak speichern und updaten
+useEffect(() => {
+  localStorage.setItem("currentStreak",currentStreak.toString())
+}, [currentStreak])
+
+// streakBreakCount speichern und updaten
+useEffect(() => {
+  localStorage.setItem("streakBreakCount",streakBreakCount.toString())
+}, [streakBreakCount])
+
+// highestStreak speichern und updaten
+useEffect(() => {
+  localStorage.setItem("highestStreak",highestStreak.toString())
+}, [highestStreak])
+
+
+
+
+
+
+
+
+  return (
+    <>
+
+
+
+    <div className="app">   {/* Sidebar */}
+    
+
+      <Sidebar
+      currentPage={currentPage}   
+        onPageChange={setCurrentPage}
+      
+    />
+    
+
+
+
+    <div className="main">    {/* Topbar */}
+    <Topbar
+  onSettingsClick={() => setIsSettingsOpen(true)}
+  coins={coins} 
+  gems={gems}
+
+  
+    />
+
+   
+      
+      
+ 
+ <div className="pages"> {/* Pages */}
+
+ {currentPage === "Home" && <HomePage
+ equippedAvatar={equippedAvatar}
+equippedTitle={equippedTitle}
+equippedBanner={equippedBanner}
+ profileBio={profileBio}
+ currentLevel={currentLevel}
+ remainingXP={remainingXP}
+ XPNeededToLevelUP={XPNeededToLevelUP}
+ currentStreak={currentStreak}
+ quests={quests}
+ completedQuests={completedQuests}
+  coins={coins}
+   gems={gems}
+    dailyRewardCollected={dailyRewardCollected}
+      onAdventureButtonClick={() => setCurrentPage("Todays Adventure")}
+       onDailyRewardsButtonClick={collectDailyReward} />}
+
+
+{currentPage === "Todays Adventure" && <TodaysAdventurePage 
+isRunning={isRunning} 
+time={time} 
+onPauseButtonClick={pauseTime} 
+onResumeButtonClick={resumeTime} 
+onOpenQuestLogButtonClick={() => 
+setCurrentPage("Quest Log")} 
+activeQuest={activeQuest} 
+hasQuestStarted={hasQuestStarted} 
+onChooseNextQuestButtonClick={handleChooseNextQuest}
+isTodaysSessionOverlayOpen={isTodaysSessionOverlayOpen}
+onSessionContinue={handleContinueTodaysSession}
+onSessionBack={handleBackTodaysSession}
+
+ />}
+
+
+ {currentPage === "Quest Log" && <QuestLogPage
+  onReadyClick={startCurrentQuest}
+   quests={quests}
+    setQuests={setQuests} 
+    onQuestDeleteClick={handleQuestDelete}
+    />}
+    
+
+
+ {currentPage === "Character" && <CharacterPage
+coins={coins}
+gems={gems}
+ownedItems={ownedItems}
+currentLevel={currentLevel}
+setCoins={setCoins}
+setGems={setGems}
+setOwnedItems={setOwnedItems}
+equippedAvatar={equippedAvatar}
+equippedTitle={equippedTitle}
+equippedBanner={equippedBanner}
+setEquippedAvatar={setEquippedAvatar}
+setEquippedTitle={setEquippedTitle}
+setEquippedBanner={setEquippedBanner}
+profileBio={profileBio}
+setProfileBio={setProfileBio}
+ />}
+
+
+<div className='Overlays'>
+  {claimableStreakRewards !== null && claimableStreakMilestone !== undefined && <MilestoneStreakRewardOverlay 
+  onClaimMilestoneRewardClick={claimStreakReward}
+  milestone={claimableStreakMilestone}
+coins={claimableStreakRewards.coins}
+gems={claimableStreakRewards.gems}
+xp={claimableStreakRewards.xp}
+   
+   /> }
+
+
+   {claimableLevelRewards !== null && claimableLevelMilestone !== undefined && <MilestoneLevelRewardOverlay 
+   onClaimLevelMilestoneRewardClick={claimLevelReward}
+   milestone={claimableLevelMilestone}
+   coins={claimableLevelRewards.coins}
+   gems={claimableLevelRewards.gems}
+   
+   
+   />}
+
+
+</div>
+
+</div>
+
+   </div> 
+     </div>
+     
+    </>
+  )
+}
+
+export default App

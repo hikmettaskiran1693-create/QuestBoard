@@ -1,0 +1,13 @@
+* {
+  box-sizing: border-box;   /* Größenberechnungen werden einfacher. 300px bleiben 300px selbst bei padding und Border. */
+}
+
+html,
+body,
+#root {
+  height: 100%;    /*React-App kann die komplette Höhe nutzen vom Browser */
+}
+
+body {
+  margin: 0;  /*Entfernt den Standard weißen Rand vom Browser */
+}

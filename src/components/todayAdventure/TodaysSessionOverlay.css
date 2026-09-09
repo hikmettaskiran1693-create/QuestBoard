@@ -1,0 +1,80 @@
+.TodaysOverlayBackdrop {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+ 
+}
+
+
+
+.TodaysAdventureSessionOverlay {
+    display: flex;
+    flex-direction: column;
+  width: 1000px;
+  min-height: 500px;
+  background-color: rgb(172, 170, 173);
+   border-radius: 15px;
+}
+
+.header{
+display: flex;
+}
+
+.headerLine{
+  display: flex;
+
+}
+
+
+.MiddlePartParent{
+  display: flex;
+  flex-direction: column;
+
+height: 280px;
+justify-content: center;
+}
+
+
+.middlePart-DurationButtons{
+  justify-content: center;
+  display: flex;
+
+height: 200px;
+gap: 10px;
+}
+
+.todaysSessionDurationTimes{
+height: 100%;
+width: 200px;
+font-size: 32px;
+border-style: none;
+}
+
+.todaysSessionDurationTimesActive{
+background-color: rgb(51, 51, 51);
+color:rgb(235, 235, 235)
+}
+
+.footerTodaysSession{
+  display: flex;
+
+height: 90px;
+gap: 200px;
+justify-content: center;
+}
+
+.ContinueSessionButton{
+width: 300px;
+border-radius: 10px;
+}
+
+.BackSessionButton{
+width: 300px;
+border-radius: 10px;
+}

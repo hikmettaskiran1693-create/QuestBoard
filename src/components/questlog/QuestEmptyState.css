@@ -1,0 +1,51 @@
+.EmptyStateMessage{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+background-color: rgb(173, 177, 176);
+border-radius: 20px;
+
+}
+
+.Header{
+padding-top: 10px;
+font-size: 20px;
+}
+
+.middleMessage{
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.MiddlePartMessage p{
+font-size: 22px;
+margin: 0px;
+}
+
+.BottomPartMessage p{
+font-size: 18px;
+margin: 0px;
+}
+
+.FooterAddQuestButton{
+
+padding-bottom: 10px;
+}
+
+.NewAdventureButton{
+display: flex;
+height: 50px;
+width: 150px;
+justify-content: center;
+align-items: center;
+border-radius: 10px;
+font-size: 15px;
+background-color: rgb(207, 207, 207);
+
+}

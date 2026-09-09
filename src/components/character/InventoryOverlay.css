@@ -1,0 +1,178 @@
+.InventoryOverlay_Backdrop{
+position: fixed;
+inset: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 1000;
+gap: 20px;
+}
+
+
+.InventoryOverlay_Overlay{
+   display: flex;
+    flex-direction: column;
+  width: 1600px;
+  height: 850px;
+  background-color: rgb(172, 170, 173);
+   border-radius: 15px;
+   justify-content: center;
+}
+
+.InventoryOverlayParent{
+   position: relative;
+   display: flex;
+width: 100%;
+height: 100%;
+justify-content: space-evenly;
+
+
+}
+
+/* Die Linke Seite der Page für die Übersicht der ownedItems */
+.InventoryleftPart{
+   display: flex;
+   flex-direction: column;
+width: 100%;
+padding: 10px;
+padding-left: 50px;
+gap: 15px;
+justify-content: center;
+
+}
+
+.InventoryItemsCategory{
+display: flex;
+background-color: rgb(138, 138, 138);
+height: 100px;
+justify-content: space-evenly;
+align-items: center;
+
+}
+
+.InventoryItemsCategory button{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width:150px;
+   height: 80px;
+   font-size: 24px;
+   border-style: none;
+   border-radius: 10px;
+   color:rgb(85, 85, 85);
+}
+
+.InventoryItemsOwnedPart{
+display: grid;
+background-color: rgb(226, 226, 223);
+height: 500px;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+padding: 5px;
+}
+.InventoryItemSlots{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background-color: rgb(202, 202, 202);
+width: 140px;
+height: 140px;
+
+}
+
+
+/* die Mittlere Seite der Page für das ItemShowcase*/
+.InventoryMiddlePart{
+   display: flex;
+   flex-direction: column;
+width: 100%;
+padding: 10px;
+gap: 15px;
+justify-content: center;
+align-items: center;
+}
+
+.InventoryMiddlePickedItemShowcase{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+background-color: rgb(191, 191, 194);
+height: 300px;
+width: 300px;
+}
+
+.InventoryMiddlePickedItemPodest{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+background-color: rgb(118, 117, 119);
+width: 300px;
+height: 80px;
+border-radius: 1000px;
+}
+
+/* die Rechte Seite der Page für ItemDetails */
+.InventoryRightPart{
+   display: flex;
+   flex-direction: column;
+width: 100%;
+padding: 10px;
+gap: 15px;
+justify-content: center;
+align-items: center;
+}
+
+.InventoryRightPartItemDetailsName{
+background-color: rgb(184, 184, 181);
+padding-left: 10px;
+height: 50px;
+width: 400px;
+}
+
+.InventoryRightPartItemDetailsInfo{
+background-color: rgb(165, 165, 165);
+height: 350px;
+width: 400px;
+padding-left: 10px;
+}
+
+.InventoryRightPartRarity{
+background-color: rgb(199, 201, 201);
+width: 380px;
+height: 30px;
+padding: 5px;
+}
+
+.InventoryRightPartDescription{
+background-color: rgb(143, 142, 141);
+width: 380px;
+height: 275px;
+padding: 5px;
+}
+
+
+.InventoryRightPartItemDetailsEquipUnequipButtons{
+display: flex;
+height: 50px;
+width: 400px;
+justify-content: space-between;
+}
+
+.InventoryRightPartItemDetailsEquipUnequipButtons button{
+width: 180px;
+font-size: 18px;
+border-radius: 10px;
+border-style: none;
+}
+
+.InventoryRightPartEquipButton {
+  margin-left: auto;
+}
+
+.InventoryItemCloseXButton{
+   position: absolute;
+   top:15px;
+   right: 15px;
+}

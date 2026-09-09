@@ -1,0 +1,53 @@
+.CharacterOverlay_Backdrop{
+position: fixed;
+inset: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 1000;
+gap: 20px;
+}
+
+
+.CharacterOverlay_Overlay{
+   display: flex;
+    flex-direction: column;
+  width: 400px;
+  height: 200px;
+  background-color: rgb(172, 170, 173);
+   border-radius: 15px;
+   justify-content: center;
+}
+
+.CharacterOverlayParent{
+   display: flex;
+width: 100%;
+height: 100%;
+
+}
+
+.CharacterOverlayCloseX{
+width: 50px;
+display: flex;
+justify-content: center;
+padding: 5px;
+}
+
+.CharacterOverlayXButton{
+display: flex;
+height: 20px;
+}
+
+.CharacterOverlay_Message{
+padding-left: 45px;
+width: 350px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.CharacterOverlay_Message p {
+   font-size: 24px;
+}

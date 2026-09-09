@@ -1,0 +1,10 @@
+.SidebarButton {
+
+   background-color: #c7c1c1;
+   color: #000000;
+}
+
+.active {
+  background-color: #c1c2be;
+  color: #000000;
+}

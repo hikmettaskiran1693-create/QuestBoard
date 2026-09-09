@@ -1,0 +1,29 @@
+.TodaysAdventurePage{
+display: flex;
+flex-direction: column;
+height: 100%;
+}
+
+
+.headerTodayOverview{
+display: flex;
+flex-direction: column;
+height: 150px;
+}
+
+.MiddleTodayQuestCard-Timer{
+display: flex;
+gap: 80px;
+}
+
+
+.footerDailyMotivation{
+display: flex;
+padding-top: 15px;
+padding-left: 300px;
+}
+
+
+
+
+

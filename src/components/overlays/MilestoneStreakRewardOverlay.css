@@ -1,0 +1,73 @@
+.MileStoneRewardBackdrop{
+position: fixed;
+inset: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 1000;
+gap: 20px;
+}
+
+
+.MileStoneStreakDays {
+margin: 0;
+font-size: 54px;
+}
+
+
+.MileStoneRewardOverlay{
+   display: flex;
+    flex-direction: column;
+  width: 400px;
+  height: 200px;
+  background-color: rgb(172, 170, 173);
+   border-radius: 15px;
+   justify-content: center;
+}
+
+
+
+
+
+.ParentOfMilestoneContent{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
+.MilestoneRewardMessage{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.MilestoneRewardMessage p{
+    margin: 0px;
+    font-size: 32px;
+    
+}
+
+
+.MileStoneRewardsSlot{
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+}
+
+
+
+.claimMilestoneRewardButton {
+    margin: 0;
+    background-color: rgb(114, 112, 110);
+   height: 50px;
+   width: 200px;
+   font-size: 24px;
+   border-radius: 15px;
+   border-style: none;
+     
+}

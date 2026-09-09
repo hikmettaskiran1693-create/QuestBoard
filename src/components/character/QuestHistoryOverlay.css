@@ -1,0 +1,54 @@
+.QuestHistoryOverlay_Backdrop{
+position: fixed;
+inset: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 1000;
+gap: 20px;
+}
+
+
+.QuestHistoryOverlay_Overlay{
+   display: flex;
+    flex-direction: column;
+  width: 400px;
+  height: 200px;
+  background-color: rgb(172, 170, 173);
+   border-radius: 15px;
+   justify-content: center;
+}
+
+
+.QuestHistoryOverlayParent{
+   display: flex;
+width: 100%;
+height: 100%;
+
+}
+
+.QuestHistoryOverlayCloseX{
+width: 50px;
+display: flex;
+justify-content: center;
+padding: 5px;
+}
+
+.QuestHistoryOverlayXButton{
+display: flex;
+height: 20px;
+}
+
+.QuestHistoryOverlay_Message{
+padding-left: 45px;
+width: 350px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.QuestHistoryOverlay_Message p {
+   font-size: 24px;
+}

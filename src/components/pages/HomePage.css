@@ -1,0 +1,42 @@
+.HomePageParent{
+display: flex;
+flex-direction: row;
+gap: 10px;
+height: 100%;
+
+}
+
+.ProfileOverviewParent-ProgressCardParent{
+display: flex;
+flex-direction: column;
+flex:1;
+gap: 70px;
+}
+
+.ProfileOverviewParent{
+display: flex;
+flex-direction: row;
+}
+
+.ProgressCardParent{
+display: flex;
+justify-content: center;
+}
+
+
+.AdventureButtonParent{
+display: flex;
+flex:1;
+align-items: flex-end;
+justify-content: center;
+padding-bottom: 120px;
+}
+
+.DailyRewardsParent{
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+flex:1;
+padding-bottom: 45px;
+}

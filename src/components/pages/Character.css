@@ -1,0 +1,12 @@
+.CharacterPageParent {
+    display: flex;
+flex-direction: row;
+gap: 10px;
+height: 90%;
+}
+
+.LeftSideCharacterPageParent{
+    width: 1000px;
+}
+
+

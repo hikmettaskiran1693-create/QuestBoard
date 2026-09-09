@@ -1,0 +1,108 @@
+.descriptionPanel{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(217, 216, 219);
+    height: 100%;
+}
+
+
+.InfoSection{
+
+
+display:flex;
+flex-direction: column;
+flex: 4;
+
+}
+
+
+.descriptionHeader {
+    display: flex;
+    flex-direction: column;
+    font-size: 20px;
+    height: 100px;
+    padding-left: 20px;
+    padding-top: 10px;
+    gap:10px;
+
+}
+.descriptionHeader h3{
+    font-size: 30px;
+}
+
+.descriptionHeader h4{
+    font-size: 15px;
+}
+
+.descriptionPanelDetails {
+
+padding-left: 10px;
+padding-top: 10px;
+
+}
+
+.descriptionPanelDetails h3{
+    font-size: 25px;
+}
+
+
+.descriptionPanelRewards {
+    display: flex;
+    flex-direction: column;
+   
+     height: 120px;
+
+     
+}
+
+.descriptionPanelRewards h3{
+    padding-left: 20px;
+}
+
+.RewardsSection{
+    display:flex;
+     flex-direction: column;
+       padding: 0 10px 10px 10px;
+     
+}
+
+
+
+
+.rewardSlots{
+    background-color: rgb(92, 94, 93);
+ display: flex;
+ flex-direction: row;
+ gap: 20px;
+ height:80px;
+   align-items: center;
+   padding-left: 10px;
+ 
+
+
+}
+
+
+.rewardsSlot{
+    display: flex;
+ background-color: rgb(228, 228, 228);
+  width:60px;
+ height:60px;
+}
+
+
+
+
+.descriptionHeader h3,
+.descriptionHeader h4,
+.descriptionPanelRewards h3,
+.descriptionPanelDetails h3 {
+  margin: 0;
+}
+
+.readyButtonSection{
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 10px;
+    
+}

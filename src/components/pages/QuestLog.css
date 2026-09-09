@@ -1,0 +1,81 @@
+.QuestLogLayout {
+display: flex;
+gap: 50px;
+height: 100%;
+padding: 50px;
+}
+
+
+.QuestListColumn{
+    display:flex;
+    flex-direction: column;
+    flex: 1;
+  /*  background-color: rgb(217, 216, 219);  Farbe von QuestCard Background*/
+    gap: 45px;
+
+
+}
+
+.DailyQuestSection{
+ display: flex;
+ flex-direction: column;
+
+ 
+}
+
+
+
+.dailyQuestTitle {
+    
+   display:flex;
+    
+    font-size:32px;
+    width: 200px;
+    
+ 
+}
+
+.WeeklyQuestSection{
+display: flex;
+ flex-direction: column;
+ gap: 8px;
+}
+
+.WeeklyQuestTitleSection{
+  
+    display: flex;
+  
+   
+}
+
+
+.WeeklyQuestsTitle {
+      width:100%;
+    display:flex;
+     justify-content: space-between;
+     align-items: center;
+  
+}
+
+.WeeklyQuestsTitle p {
+    display: flex;
+    font-size:32px;
+    
+    
+
+}
+
+
+.QuestDescriptionPanelColumn{
+
+flex: 1;
+background-color: darkblue;
+
+}
+
+
+.dailyQuestTitle p,
+.WeeklyQuestsTitle p {
+  margin: 0;
+}
+

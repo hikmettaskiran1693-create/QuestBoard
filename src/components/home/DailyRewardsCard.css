@@ -1,0 +1,52 @@
+.DailyRewardsContainer{
+   position: relative 
+}
+
+
+
+
+.DailyRewardsCard {
+height: 200px;
+width: 300px;
+border-radius: 40px;
+background-color: rgb(154, 155, 155);
+display: flex; 
+flex-direction: column;
+align-items: center;
+justify-content: center;
+border-radius: 10px;
+padding: 30px;
+}
+
+
+.DailyRewardstitle {
+align-items: center;
+justify-content: center;
+border-radius: 20px;
+display:flex;
+background-color: grey;
+width:250px;
+height: 140px;
+}
+
+
+ .DailyRewardstitle h3 {
+    margin: 0;
+}
+
+.ClaimButton{
+position: absolute;
+bottom: -10px;
+right: -10px;
+}
+
+.DailyRewardsButton {
+    border-radius: 50px;
+    font-size: 20px;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 40px; 
+     border-style: none;
+}

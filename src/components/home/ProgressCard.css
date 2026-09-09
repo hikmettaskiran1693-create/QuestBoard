@@ -1,0 +1,31 @@
+.progress-card {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(163, 162, 161);
+  width: 380px;
+  height: 480px;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 5px;
+  padding-bottom: 50px;
+}
+
+.progress-item {
+width: 330px;
+height: 90px;
+background-color: white;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 15px;
+border-radius: 5px;
+}
+
+.progress-card p {
+  margin: 0;
+}
+
+.progress-card h3 {
+    margin: 0;
+}
