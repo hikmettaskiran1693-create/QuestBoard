@@ -1,4 +1,4 @@
-import { useState, useEffect, use } from 'react'
+import { useState, useEffect} from 'react'
 import './App.css'
 import Sidebar from './components/navigation/Sidebar'
 import HomePage from './components/pages/HomePage'
@@ -9,6 +9,17 @@ import Topbar from './components/navigation/Topbar'
 import type { Quest } from './types/Quest'
 import MilestoneStreakRewardOverlay from './components/overlays/MilestoneStreakRewardOverlay'
 import MilestoneLevelRewardOverlay from './components/overlays/MilestoneLevelRewardOverlay'
+import {
+  loadNumber,
+  loadString,
+  loadNullableString,
+  loadStringArray,
+  loadNumberArray,
+  loadQuestArray,
+  loadBoolean,
+  loadNullableNumber,
+  loadAllowedString
+} from "./utils/localStorage"  // um das speichern in localStorage einfacher zu machen
 
 function calculateLevelFromXP(totalXP : number) { // parameter (die Klammern)sind dann nötig ich wenn wir z.B. eine Zahl übergeben bekommen soll.
 let currentLevel = 0 // hier wird "let" benutzt weil wir ja wollen, dass "0" sich später erhöht. aber bei "const" darf nicht neu etwas zugewiesen werden(in dem Fall level erhöhen)
@@ -312,162 +323,118 @@ gems
  
 
 function App() {
-const [currentPage, setCurrentPage] = useState('Home') //  TypeScript erkennt string deshalb nur "HOME" nötig und nicht die ganzen Seiten
+// const [currentPage, setCurrentPage] = useState('Home') //  TypeScript erkennt string deshalb nur "HOME" nötig und nicht die ganzen Seiten
+// currentPage auslesen von LocalStorage
+const [currentPage, setCurrentPage] = useState<string>(() => {
+  return loadAllowedString("currentPage","Home",["Home","Todays Adventure","Quest Log","Character"])
+})
+
+
+
+
 const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
-// Coins wird hier erstellt + // auslesen von Localstorage
-const [coins, setCoins] = useState<number>(() => {
-const savedCoins = localStorage.getItem("coins")
+// Coins wird hier erstellt + // auslesen von Localstorage 
 
-if(savedCoins !== null){
-  return Number(savedCoins)
-}else {
-  return 0  // normaler startwert
-}
+const [coins, setCoins] = useState<number>(() => {
+return loadNumber("coins",0)
 })
 
 // gems mit auslesen von LocalStorage
 const [gems, setGems] = useState<number>(() => {
-const savedGems = localStorage.getItem("gems")
-
-if(savedGems !== null){
-  return Number(savedGems)
-}else {
-  return 0  // normaler startwert
-}
+return loadNumber("gems",0)
 })
-
-
 
 // xp auslesen von localstorage
 const [totalXP,setTotalXP] =useState<number>(() => {
-const savedTotalXP = localStorage.getItem("totalXP")
-
-if(savedTotalXP !== null){
-  return Number(savedTotalXP)
-}else {
-  return 0  // normaler startwert
-}
+return loadNumber("totalXP",0)
 })
-
-
 
 
 const {currentLevel, remainingXP, XPNeededToLevelUP} = calculateLevelFromXP(totalXP) // Object Destructuring. Somit haben wir drei einzelne Variablen die wir getrennt nutzen können
 
 //lastDailyRewardCollectedDate auslesen von localStorage
 const[lastDailyRewardCollectedDate, setLastDailyRewardCollectedDate]=useState<string|null>(() => { 
-const savedLastDailyRewardCollectedDate =
-localStorage.getItem("lastDailyRewardCollectedDate")
-
-return savedLastDailyRewardCollectedDate
+return loadNullableString("lastDailyRewardCollectedDate",null)
 })
  
-
-
 // currentStreak auslesen von localStorage
 const [currentStreak, setCurrentStreak]=useState<number>(() => { // der geradige Streak
-const savedCurrentStreak = localStorage.getItem("currentStreak")
-
-if(savedCurrentStreak !== null){
-  return Number(savedCurrentStreak)
-}else {
-  return 0  // normaler startwert
-}
+return loadNumber("currentStreak",0)
 }) 
-
 
 //  streakBreakCount auslesen von localStorage
 const [streakBreakCount, setStreakBreakCount] =useState<number>(() => { // wie oft wurde der Streak unterbrochen
-const savedStreakBreakCount = localStorage.getItem("streakBreakCount")
-
-if(savedStreakBreakCount !== null){
-  return Number(savedStreakBreakCount)
-}else {
-  return 0  // normaler startwert
-}
+return loadNumber("streakBreakCount",0)
 }) 
-
-
 
 const streakRewardMultiplikator = calculateStreakRewardMultiplikator(streakBreakCount) //
 
 // highestStreak auslesen von localStorage
 const [highestStreak, setHighestStreak]=useState<number>(() => {// der höchste Streak count
-const savedhighestStreak = localStorage.getItem("highestStreak")
-
-if(savedhighestStreak !== null){
-  return Number(savedhighestStreak)
-}else {
-  return 0  // normaler startwert
-}
+return loadNumber("highestStreak",0)
 })  
 
 //LastStreakBreakDate auslesen von localStorage
 const [lastStreakBreakDate, setLastStreakBreakDate]=useState<string|null>(() => {// wann das letzte mal der Streak gebrochen wurde (für 6 Monate reset)
-  const savedLastStreakBreakDate = localStorage.getItem("lastStreakBreakDate")
-return savedLastStreakBreakDate
+  return loadNullableString("lastStreakBreakDate",null)
 })
 
 // lastDailyCompleteDate auslesen von localStorage
 const[lastDailyCompletedDate,setLastDailyCompletedDate]=useState<string|null>(() => {
-const savedLastDailyCompletedDate = localStorage.getItem("lastDailyCompletedDate")
-
-if(savedLastDailyCompletedDate !== null){
-  return savedLastDailyCompletedDate
-} else{
-  return new Date().toDateString()
-}
+return loadNullableString("lastDailyCompletedDate", null)
 })
 // claimedStreakMilestones auslesen von localStorage
 const [claimedStreakMilestones, setClaimedStreakMilestones] = useState<number[]>(() => {
-const savedClaimedStreakMilestones = localStorage.getItem("claimedStreakMilestones")
-if(savedClaimedStreakMilestones !== null){
-    return JSON.parse(savedClaimedStreakMilestones)
-  }else { 
-    return []
-  }
+return loadNumberArray("claimedStreakMilestones",[])
 }) // für die Rewards 7Tage,14Tage, etc..
 
 
 // claimedLevelMilestones auslesen von localStorage
 const [claimedLevelMilestones, setClaimedLevelMilestones] = useState<number[]>(() => {
-  const savedClaimedLevelMilestones = localStorage.getItem("claimedLevelMilestones")
-  if(savedClaimedLevelMilestones !== null){
-    return JSON.parse(savedClaimedLevelMilestones)
-  }else{
-    return []
-  }
+return loadNumberArray("claimedLevelMilestones",[])
 }) // für die Rewards der erreichten Level...
 
+// isRunning auslesen von localStorage
+const [isRunning, setIsRunning] = useState<boolean>(() => {
+return loadBoolean("isRunning",false)
+}) 
+
+//Normale Time // time auslesen von localStorage
+const [time, setTime] = useState<number>(() => {
+return loadNumber("time",2700)
+}) 
 
 
-const [isRunning, setIsRunning] = useState(false)
-const [time, setTime] = useState(2700)
+// normale ActiveQuest
 const [activeQuest, setActiveQuest] =  useState<Quest | null>(null)
+// activeQuest ID auslesen von localStorage
+const [activeQuestId, setActiveQuestId] =useState<string |null>(() => { 
+return loadNullableString("activeQuestId",null)
+})
+
+
 
 // quests auslesen von localStorage
 const [quests, setQuests] = useState<Quest[]>(() =>{
-const savedQuests = localStorage.getItem("quests")
-if(savedQuests !== null){
-  return JSON.parse(savedQuests)
-}else {
-  return []
-}
+return loadQuestArray("quests",[])
 })
 
-
-const [hasQuestStarted, setHasQuestStarted] = useState(false)
+// hasQuestStarted auslesen von localStorage
+const [hasQuestStarted, setHasQuestStarted] = useState<boolean>(() => {
+return loadBoolean("hasQuestStarted",false)
+}) 
 
 // completedQuests auslesen von localStorage
 const [completedQuests, setCompletedQuests] = useState<Quest[]>(() =>{ 
-const savedCompletedQuests = localStorage.getItem("completedQuests")
-if(savedCompletedQuests !== null){
-  return JSON.parse(savedCompletedQuests)
-}else {
-  return []
-}
+return loadQuestArray("completedQuests",[])
 })
+
+
+// new const sessionEndTime um die Zeit zu speichern beim reload + auslesen von localStorage
+const [sessionEndTime, setSessionEndTime]=useState<number| null>(() => { 
+return loadNullableNumber("sessionEndTime",null)
+}) 
 
 const [isTodaysSessionOverlayOpen, setIsTodaysSessionOverlayOpen] = useState(false)
 const todaysDate = new Date().toDateString() 
@@ -475,62 +442,31 @@ const dailyRewardCollected = lastDailyRewardCollectedDate === todaysDate
 
 // Bio auslesen von localStorage
 const [profileBio, setProfileBio] = useState<string>(() => {
-  const savedProfileBio = localStorage.getItem("profileBio")
-
-  if (savedProfileBio !== null) {
-    return savedProfileBio
-  } else {
-    return "What`s on your mind, Traveller?"
-  }
+  return loadString("profileBio","What`s on your mind, Traveller?")
 })
 
 
-// OwnedItems auslesen von localstorage (ARRAY VERSION)
+// OwnedItems auslesen von localstorage (ARRAY VERSION) // Was alles passiert: 1. Kein SavedOwnedItems = Defaults, 2. SavedOwnedItems vorhanden, aber kaputtes JSON = catch = defaults, 3. gültiges JSON, aber kein Array = Defaults. 4. Array,aber nicht nur Strings = Defaults. 5, Array und alle Elemente Strings = parsedOwnedItems benutzen.
 const[ownedItems,setOwnedItems]=useState<string[]>(() => {
-  const savedOwnedItems = localStorage.getItem("ownedItems")
-
-  if(savedOwnedItems !== null){
-    return JSON.parse(savedOwnedItems)
-  }else { // die normalen StartWerte
-    return [
+return loadStringArray("ownedItems",[
   "default_Avatar",
   "default_Title",
   "default_Banner"
-    ]
-  }
+])
 })
 
 // equippedAvatar auslesen von localStorage
 const [equippedAvatar, setEquippedAvatar] = useState<string>(() => {
-  const savedEquippedAvatar = localStorage.getItem("equippedAvatar")
-
-  if (savedEquippedAvatar !== null) {
-    return savedEquippedAvatar
-  } else {
-    return "default_Avatar"
-    
-  }
+  return loadString("equippedAvatar","default_Avatar")
 })
 // equippedTitle auslesen von localStorage
 const [equippedTitle, setEquippedTitle] = useState<string>(() => {
-  const savedEquippedTitle = localStorage.getItem("equippedTitle")
-
-  if (savedEquippedTitle !== null) {
-    return savedEquippedTitle
-  } else {
-    return "default_Title"
-  }
+return loadString("equippedTitle","default_Title")
 })
 
 // equippedBanner auslesen von localstorage
 const [equippedBanner, setEquippedBanner] = useState<string>(() => {
-  const savedEquippedBanner = localStorage.getItem("equippedBanner")
-
-  if (savedEquippedBanner !== null) {
-    return savedEquippedBanner
-  } else {
-    return "default_Banner"
-  }
+return loadString("equippedBanner","default_Banner")
 })
 
 
@@ -571,6 +507,7 @@ if(claimableLevelMilestone !==undefined) {
 useEffect(() => {  // Damit Timer auch wirklich Stoppt und nicht durchgehend 0 spamt
   if (time === 0 ) 
     { setIsRunning(false) 
+      setSessionEndTime(null)
 
     } 
   }, [time])  
@@ -743,10 +680,12 @@ return () => {
 
 function pauseTime(){
 setIsRunning(false)
+setSessionEndTime(null)
 }
 
 function resumeTime(){
 setIsRunning(true)
+setSessionEndTime(Date.now() + time * 1000) // QuestBoard weiß dann wann der timer enden soll.
 setHasQuestStarted(true)  // wurde schon eine Quest gestartet
 }
 
@@ -769,6 +708,7 @@ setHasQuestStarted(true)  // wurde schon eine Quest gestartet
 
 function startCurrentQuest(questToStart: Quest) {
   setActiveQuest(questToStart)  // Quest merken
+  setActiveQuestId(questToStart.id) // die ID der Quest merken
   setIsRunning(false)  // timer pausieren
   setCurrentPage("Todays Adventure") // Todays Adventure Anzeigen.
   setHasQuestStarted(false)  // wurde schon eine Quest gestartet
@@ -786,6 +726,7 @@ setIsTodaysSessionOverlayOpen(true)
 function handleQuestDelete(questToDelete: Quest){
 if (activeQuest !== null && activeQuest.id === questToDelete.id) {
   setActiveQuest(null) // aktive Quest wird gelöscht
+  setActiveQuestId(null) // ID Wird mit gelöscht
   setIsRunning(false) // timer wird gestoppt
   setTime(0) // Timer wir resettet auf 00:00
   setHasQuestStarted(false) // Start-State resetet!
@@ -866,6 +807,7 @@ setQuests(
   }  
 
   setActiveQuest(null)
+  setActiveQuestId(null) // ID Wird mit gelöscht
   setIsRunning(false)
   setTime(0)
   setHasQuestStarted(false)
@@ -881,6 +823,7 @@ setIsTodaysSessionOverlayOpen(false)
 function handleBackTodaysSession(){
   setIsTodaysSessionOverlayOpen(false)
   setActiveQuest(null)
+  setActiveQuestId(null) // ID Wird mit gelöscht
 setCurrentPage("Quest Log")
 setTime(0)
 }
@@ -968,9 +911,9 @@ localStorage.setItem("lastStreakBreakDate",lastStreakBreakDate)
 // lastDailyCompletedDate speichern und updaten
 useEffect(() =>{
 if(lastDailyCompletedDate === null){
-  localStorage.removeItem("lastDailyCompleteDate")
+  localStorage.removeItem("lastDailyCompletedDate")
 }else {
-  localStorage.setItem("lastDailyCompleteDate",lastDailyCompletedDate)
+  localStorage.setItem("lastDailyCompletedDate",lastDailyCompletedDate)
 }
 
 },[lastDailyCompletedDate])
@@ -1044,6 +987,85 @@ useEffect(() => {
   )
 },[completedQuests])
 
+// activeQuestId speichern und updaten
+useEffect(() =>{
+if(activeQuestId === null){
+  localStorage.removeItem("activeQuestId")
+}else {
+  localStorage.setItem("activeQuestId",activeQuestId)
+}
+
+},[activeQuestId])
+
+// ActiveQuest wird aus localStorage geldaen. Quests werden auch geladen. find findet die korrekt quest. und ActiveQuest wird wieder gesetzt
+useEffect(() => {
+
+if(activeQuestId === null){
+  return
+}
+
+const foundActiveQuest = quests.find((quest) =>
+  quest.id === activeQuestId
+)
+
+if(foundActiveQuest!== undefined){
+  setActiveQuest(foundActiveQuest)
+} else{
+  setIsRunning(false)
+  setTime(0)
+  setHasQuestStarted(false)
+  setSessionEndTime(null)
+  setActiveQuest(null)
+  setActiveQuestId(null)
+}
+
+
+}, [activeQuestId, quests])
+
+// time speichern und updaten
+useEffect(() =>{
+localStorage.setItem("time",time.toString())
+},[time])
+
+// hasQuestStarted speichern und updaten
+useEffect (() =>{
+  localStorage.setItem("hasQuestStarted",hasQuestStarted.toString())
+},[hasQuestStarted])
+
+
+// isRunning speichern und updaten
+useEffect(() => {
+localStorage.setItem("isRunning",isRunning.toString())
+},[isRunning])
+
+// sessionEndTime speichern und updaten
+useEffect(() => {
+if(sessionEndTime === null){
+  localStorage.removeItem("sessionEndTime")
+}else {
+  localStorage.setItem("sessionEndTime",sessionEndTime.toString())
+}
+
+},[sessionEndTime])
+
+// Um bei längeren Reload time die zeit nicht zu verlieren.
+useEffect(() => {
+if(sessionEndTime !==null){
+  const remainingTime = Math.ceil((sessionEndTime - Date.now()) / 1000)
+if(remainingTime >0 ){
+setTime(remainingTime)
+} else {
+  setTime(0)
+  setIsRunning(false)
+  setSessionEndTime(null)
+}
+}
+},[sessionEndTime])
+
+// currentPage speichern und updaten
+useEffect(() => {
+localStorage.setItem("currentPage",currentPage)
+},[currentPage])
 
 
 
