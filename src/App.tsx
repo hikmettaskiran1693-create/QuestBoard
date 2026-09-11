@@ -1,6 +1,7 @@
 import { useState, useEffect} from 'react'
 import './App.css'
 import Sidebar from './components/navigation/Sidebar'
+import StartPage from './components/pages/StartPage'
 import HomePage from './components/pages/HomePage'
 import TodaysAdventurePage from './components/pages/TodaysAdventure'
 import QuestLogPage from './components/pages/QuestLog'
@@ -325,10 +326,19 @@ gems
 function App() {
 // const [currentPage, setCurrentPage] = useState('Home') //  TypeScript erkennt string deshalb nur "HOME" nötig und nicht die ganzen Seiten
 // currentPage auslesen von LocalStorage
-const [currentPage, setCurrentPage] = useState<string>(() => {
-  return loadAllowedString("currentPage","Home",["Home","Todays Adventure","Quest Log","Character"])
-})
+/* old: const [currentPage, setCurrentPage] = useState<string>(() => {
+  return loadAllowedString("currentPage","Home",["StartPage","Home","Todays Adventure","Quest Log","Character"])
+}) */
 
+const [currentPage, setCurrentPage] = useState<string>(() => {
+const introSeen = sessionStorage.getItem("introSeen")
+
+if (introSeen === null) {
+  return "StartPage"
+} else {
+  return loadAllowedString("currentPage","Home",["Home","Todays Adventure","Quest Log","Character"])
+}
+})
 
 
 
@@ -863,6 +873,13 @@ setCoins(coins + rewardCoins)
     setClaimedLevelMilestones([...claimedLevelMilestones,milestone])
 }
 
+// für die StartPage. intro wird nur für die session angesehen sonst wird man zu Home geleitet.
+function handleStartJourney(){
+sessionStorage.setItem("introSeen","true")
+setCurrentPage("Home")
+}
+
+
 // LOCALSTORAGE PART!
 
 // Coins Speichern und Updaten
@@ -1070,11 +1087,19 @@ localStorage.setItem("currentPage",currentPage)
 
 
   return (
-    <>
 
+  currentPage === "StartPage"
+? 
 
+<StartPage
+  onStartYourGameButtonClick={handleStartJourney}
+  
+  
+  />
+  :
+  <>
 
-    <div className="app">   {/* Sidebar */}
+   <div className="app">   {/* Sidebar */}
     
 
       <Sidebar
@@ -1095,11 +1120,7 @@ localStorage.setItem("currentPage",currentPage)
   
     />
 
-   
-      
-      
- 
- <div className="pages"> {/* Pages */}
+    <div className="pages"> {/* Pages */}
 
  {currentPage === "Home" && <HomePage
  equippedAvatar={equippedAvatar}
@@ -1195,5 +1216,7 @@ xp={claimableStreakRewards.xp}
     </>
   )
 }
+
+
 
 export default App

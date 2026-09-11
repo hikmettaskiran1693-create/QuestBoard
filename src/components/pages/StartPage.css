@@ -1,0 +1,61 @@
+.StartPageParent{
+      background:
+        radial-gradient(
+            circle at 50% 65%,
+            rgba(125, 180, 255, 0.22),
+            rgba(125, 180, 255, 0) 35%
+        ),
+        linear-gradient(
+            to bottom,
+            rgb(8, 18, 38) 0%,
+            rgb(20, 34, 78) 45%,
+            rgb(50, 60, 125) 75%,
+            rgb(72, 78, 145) 100%
+        );
+
+
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+}
+
+.StartPage_WaterDrop{
+position: absolute;
+    left: 50%;
+    top: 20%;
+   transform: translateX(-50%);
+   animation: WaterDropFall 1.5s ease-in forwards; 
+
+
+}
+
+
+@keyframes WaterDropFall {
+
+    0%{
+    top: 20%;  
+    }
+
+    100%{
+    top: calc(65% - 50px); 
+
+    }
+
+}
+
+.WaterDropShape{
+  width: 50px ;
+    height: 50px;
+
+    background: linear-gradient(
+        145deg,
+        rgb(210, 225, 255) 0%,
+    rgb(145, 170, 245) 35%,
+    rgb(92, 110, 205) 70%,
+    rgb(48, 56, 125) 100%
+    );
+
+    transform:rotate(135deg);
+    border-radius: 50% 50% 50% 4%;
+}
