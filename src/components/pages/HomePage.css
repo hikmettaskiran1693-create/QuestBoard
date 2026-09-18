@@ -4,13 +4,16 @@ flex-direction: row;
 gap: 10px;
 height: 100%;
 
+
 }
+
 
 .ProfileOverviewParent-ProgressCardParent{
 display: flex;
 flex-direction: column;
 flex:1;
 gap: 70px;
+padding-left: 25px;
 }
 
 .ProfileOverviewParent{

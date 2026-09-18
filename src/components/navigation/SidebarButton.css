@@ -1,10 +1,18 @@
 .SidebarButton {
 
-   background-color: #c7c1c1;
-   color: #000000;
+   background-color: transparent;
+   border:none;
+   
+    
 }
 
 .active {
-  background-color: #c1c2be;
-  color: #000000;
+ background-color: transparent;
+ border:none;
+}
+
+.SidebarButton img {
+  width: 80px;
+    height: 90px;
+    
 }

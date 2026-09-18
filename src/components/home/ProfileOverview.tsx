@@ -1,10 +1,15 @@
-import { useState } from 'react'
 import "./ProfileOverview.css"
 import { shopItems } from "../../data/shopItems"
+import ProfileLeafLeft from "../../assets/homePageAssets/ProfileLeafLeft.svg"
+import ProfileLeafRight from "../../assets/homePageAssets/ProfileLeafRight.svg"
+import ProfileStarLeft from "../../assets/homePageAssets/ProfileStarLeft.svg"
+import ProfileStarMiddle from "../../assets/homePageAssets/ProfileStarMiddle.svg"
+import ProfileStarRight from "../../assets/homePageAssets/ProfileStarRight.svg"
 
 type ProfileOverviewProps = {
    avatar: string
-   greeting: string
+   greetingText: string
+   greetingName: string
    title: string
    bio: string
    currentLevel: number
@@ -42,7 +47,49 @@ const progressPercent = props.remainingXP / props.XPNeededToLevelUP *100
     return (
         <>
         <div className="Avatar">
-          <p></p>
+
+          <div className="ProfileStarContainer">
+
+            <img
+            src={ProfileStarLeft}
+            className="ProfileStarLeft"
+            alt=""
+            />
+
+            <img
+            src={ProfileStarMiddle}
+            className="ProfileStarMiddle"
+            alt=""
+            />
+
+            <img
+            src={ProfileStarRight}
+            className="ProfileStarRight"
+            alt=""
+            />
+
+
+
+          </div>
+
+
+
+<div className="ProfileLeafContainer">
+           <img
+        src={ProfileLeafLeft}
+        className="ProfileLeafLeft"
+        alt=""
+    />
+
+     <img
+        src={ProfileLeafRight}
+        className="ProfileLeafRight"
+        alt=""
+    />
+</div>
+
+
+          <div className='AvatarInner'></div>
         </div>
          
          <div className="ProfileOverviewRightSide">
@@ -51,7 +98,8 @@ const progressPercent = props.remainingXP / props.XPNeededToLevelUP *100
 
             <div className="PlayerInfoTopPart">
             <div className="greeting">
-            <p>{props.greeting}</p>
+            <p className='greetingText'>{props.greetingText}</p>
+            <p className='greetingName'>{props.greetingName}</p>
             </div>
 
              <div className="title">

@@ -1,5 +1,8 @@
 import "./TodayQuestCard.css"
 import type { Quest } from "../../types/Quest"
+import adventureQuestEmpty from "../../assets/adventurePageAssets/adventureQuestEmpty.svg"
+import adventureQuestActivePause from "../../assets/adventurePageAssets/adventureQuestActivePause.svg"
+import adventureQuestCompleted from "../../assets/adventurePageAssets/adventureQuestCompleted.svg"
 
 type TodayQuestCardProps = {
 status: "default" | "active" | "completed"
@@ -57,6 +60,12 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
    > {props.status === "default" ?   // Wenn die TodayQuestCard gleich Default ist wird folgendes angezeigt:
     <>
 
+    <img
+  src={adventureQuestEmpty}
+  className="AdventureQuestEmptyBackground"
+  alt=""
+/>
+
     <div className="CardDefault">
 
     <div className="Header">
@@ -71,7 +80,7 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 
 <div className="OpenQuestLog">
     <button className="openQuestLogButton" onClick={handleClick}>
-      Open Quest Log
+      Open QuestLog
     </button>
     </div>
   </div>
@@ -87,11 +96,15 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 : props.status ==="active"  // Wenn die TodaysQuestCard gleich Active ist wird folgendes angezeigt.
   ?
   <>
-
+ <img
+  src={adventureQuestActivePause}
+  className="adventureQuestActivePauseBackground"
+  alt=""
+/>
 <div className="CardActive">
 
     <div className="Header">
-      <h2>Quest</h2>
+      
 </div>
 
   <div className="quest-content-active">
@@ -112,15 +125,15 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 
 <div className="QuestInfos">
 <div className="QuestInfosPartTwo"> 
-  <p>DIFFICULTY</p>
- <p>DURATION</p>
- <p>REWARDS</p>
+  <p>{props.activeQuest?.difficulty}</p>
+ <p>{props.activeQuest?.duration} min </p>
+ <p>missing...</p>
 </div> 
 
 <div className="QuestInfosPartTwoSlots">
-<p>{props.activeQuest?.difficulty}</p>
-<p>{props.activeQuest?.duration} min</p>
-<p>200 XP</p>
+<p>difficulty</p>
+<p>duration</p>
+<p>rewards</p>
 </div>
 </div>
 
@@ -144,10 +157,15 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
     ?
     <>
 
+     <img
+  src={adventureQuestCompleted}
+  className="adventureQuestCompletedBackground"
+  alt=""
+/>
+
 <div className="CardCompleted">
 
  <div className="Header">
-      <h2>Quest</h2>
 </div>
   <div className="quest-content-complete">
 
@@ -177,7 +195,7 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 
    <div className="ContinueQuestsButton">
     <button className="ChooseNextQuestButton" onClick={handleChooseNextQuestButtonClick}>
-    CHOOSE NEXT QUEST
+    NEXT QUEST
     </button>
     </div>
   </div>

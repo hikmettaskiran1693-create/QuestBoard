@@ -14,10 +14,17 @@ function StartPage(props: StartPageProps){
 <div className="StartPageParent">
 
  <div className="StartPage_WaterDrop">
+    <div className="WaterDropGlow">
+    </div>
    <div className="WaterDropShape">
-
    </div>
         </div>
+
+       <div className="ImpactArea">
+    <div className="RippleEffect RippleOne"></div>
+    <div className="RippleEffect RippleTwo"></div>
+    <div className="RippleEffect RippleThree"></div>
+</div>
 
 
         <div className="StartPage_Title">

@@ -8,4 +8,7 @@ margin-top: 20px;
 height: 60px;
 gap: 12px;
 padding-right: 20px;
+
+position: relative;
+z-index: 10;
 }

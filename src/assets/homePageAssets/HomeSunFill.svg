@@ -1,0 +1,20 @@
+<svg width="566" height="550" viewBox="0 0 566 550" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.9" filter="url(#filter0_g_66_1726)">
+<ellipse cx="283" cy="275" rx="259" ry="251" fill="url(#paint0_linear_66_1726)"/>
+</g>
+<defs>
+<filter id="filter0_g_66_1726" x="0" y="0" width="566" height="550" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="1615" />
+<feDisplacementMap in="shape" scale="48" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_66_1726">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_66_1726" x1="149.152" y1="24" x2="413.729" y2="527.638" gradientUnits="userSpaceOnUse">
+<stop offset="0.378915" stop-color="#FE5430"/>
+<stop offset="1" stop-color="#FEA817"/>
+</linearGradient>
+</defs>
+</svg>

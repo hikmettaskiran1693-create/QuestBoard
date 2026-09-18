@@ -2,10 +2,10 @@
 display: flex;
 height: 100px;   
 width: 270px;
-background-color: rgb(178, 179, 178);
+
 align-items: center;
 justify-content: center;
-border-radius: 50px;
+position: relative;
 }
 
 
@@ -13,4 +13,23 @@ border-radius: 50px;
 display: flex;
 font-size: 20px;
 width: 170px;
+}
+
+
+.adventureDailyMotivation{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+
+    left: -20px;
+}
+
+.DailyMotivationMessage p {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-style: italic;
+
 }

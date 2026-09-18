@@ -1,6 +1,11 @@
 .app {
- display:flex;
- height: 100vh;
+display: flex;
+    height: 100vh;
+
+    position: relative;
+    overflow: hidden;
+
+    isolation: isolate;
 }
 
 .main {
@@ -9,8 +14,461 @@
   display:flex;
   flex-direction:column;
   flex:1;  /*bedeutet .main nimmt den gesamten verfügbaren Platz ein (rechts) */
+
+      position: relative;
+    z-index: 10;
+
 }
 
 .pages{
   flex:1;
+}
+
+/* Hintegrund für die HomePage */
+.homeBackground {
+    background:
+        linear-gradient(
+            to bottom,
+            #72D6B5,
+            #A4FFE1,
+            #B1F38D
+            
+        );
+}
+
+/* Sonne  */
+.HomeSunContainer {
+    position: absolute;
+
+    left: 920px;
+    top: 145px;
+
+    width: 600px;
+    height: 502px;
+
+ z-index: 1;
+    
+}
+
+.HomeSunFill,
+.HomeSunBorder {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    
+}
+
+/* Berge */
+
+.HomeMountainContainer{
+position: absolute;
+
+     inset: 0;
+    z-index: 2;
+}
+
+.HomeMountainLeft{
+position: absolute;
+
+left: 0px;
+bottom: 0px;
+width: 500px;
+
+
+
+}
+
+.HomeMountainMiddle{
+  position: absolute;
+
+  left: 620px;
+bottom: 0px;
+
+}
+
+.HomeMountainRight{
+position: absolute;
+
+left:1210px;
+bottom: 0px;
+
+}
+
+
+/* Wolken */
+
+.HomeCloudContainer{
+  position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.HomeCloudMiddle{
+  position: absolute;
+    left: 500px;
+    top: 0px;
+   
+}
+
+.HomeCloudRight {
+  position: absolute;
+    left: 1135px;
+    top: 0px;
+    
+
+}
+
+
+/* Hintegrund für die Todays Adventure */
+.adventureBackground {
+    background:
+        linear-gradient(
+            to bottom,
+            #8B3533,
+            #F2D495,
+            #DCAA9C
+        );
+
+        
+}
+
+/* Sonne */
+.adventureSunContainer{
+  position: absolute;
+
+    left: 910px;
+    top: 400px;
+
+    width: 518px;
+    height: 502px;
+
+     z-index: 0;
+
+     pointer-events: none;
+    
+}
+.adventureSunFill,
+.adventureSunBorder {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    
+}
+
+
+.adventureSunBorder{
+  filter: blur(3px);
+}
+
+/* Berge  */
+
+.adventureMountainContainer{
+position: absolute;
+
+     inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.adventureMountainLeft{
+position: absolute;
+
+left: 0px;
+bottom: 0px;
+}
+
+.adventureMountainRightFirst{
+position: absolute;
+
+right:150px;
+bottom: 0px;
+z-index: 2;
+}
+
+.adventureMountainRightSecond{
+position: absolute;
+
+right:0px;
+bottom: 0px;
+z-index: 2;
+}
+
+.adventureMountainRightBigOne{
+position: absolute;
+right:0px;
+bottom: -30px;
+z-index: 1;
+}
+
+
+/* Wolken */
+
+.adventureCloudContainer{
+position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.adventureCloudLeft{
+position: absolute;
+
+bottom: 0;
+left: 200px;
+}
+
+.adventureCloudRightT{
+position: absolute;
+
+top: 0px;
+left: 850px;
+}
+
+.adventureCloudRightB{
+position: absolute;
+
+bottom: 0px;
+left: 1100px;
+}
+
+
+/* Hintegrund für die Quest log */
+.questLogBackground {
+    background:
+        linear-gradient(
+            to bottom,
+            #070627,
+            #663A99,
+            #F8C182
+        );
+}
+
+.questLogSunContainer{
+position: absolute;
+
+    left: 180px;
+    top: 7px;
+
+    width: 1018px;
+    height: 552px;
+
+     z-index: 1;
+    
+}
+
+.questLogSun{
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    filter: blur(1px);
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+}
+
+
+/* berge */
+.questMountainContainer{
+ position: absolute;
+   
+ inset: 0;
+
+    z-index: 1;
+}
+
+.questMountainLeft{
+ position: absolute;
+
+  left: 0px;
+ bottom: 0px;
+}
+
+.questMountainRight{
+ position: absolute;
+
+  left: 1160px;
+    bottom: 0px;
+}
+
+
+
+
+/* Wolken */
+.questCloudContainer{
+ position: absolute;
+    
+
+  inset: 0;
+
+    z-index: 2;
+}
+
+.questCloudLeftB{
+ position: absolute;
+
+ left: 0px;
+ bottom: 0px;
+}
+
+.questCloudLeftT{
+ position: absolute;
+
+ top: 0px;
+ left: 0px;
+}
+
+.questCloudMiddle{
+ position: absolute;
+
+ top: 0px;
+ left: 680px;
+}
+
+.questCloudRightB{
+ position: absolute;
+
+ bottom: 0px;
+ left: 1065px;
+}
+
+.questCloudRightT{
+ position: absolute;
+
+ top: 0px;
+ left: 1170px;
+}
+
+/* Hintegrund für die Character */
+.characterBackground {
+    background:
+        linear-gradient(
+            to bottom,
+            #050D24,
+            #102749,
+            #224471,
+            #547296
+        );
+}
+
+.characterSunContainer{
+position: absolute;
+
+   left: 920px;
+    top: 40px;
+
+    width: 818px;
+    height: 602px;
+
+     z-index: 0;
+
+}
+
+.characterSun{
+  position: absolute;
+    left: 0;
+    top: 0;
+
+    
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* berge */
+.characterMountainContainer{
+position: absolute;
+
+inset: 0;
+z-index: 1;
+}
+
+.characterMountainLeft{
+position: absolute;
+
+top: 445px;
+left: 0px;
+}
+
+.characterMountainRightOne{
+position: absolute;
+
+top: 580px;
+left: 980px;
+}
+
+.characterMountainRightTwo{
+position: absolute;
+
+top: 395px;
+left: 1370px;
+}
+
+/* Wolken */
+.characterCloudContainer{
+position: absolute;
+
+inset: 0;
+z-index: 2;
+}
+
+.characterCloudLeftB{
+position: absolute;
+
+bottom: 0px;
+left: 0px;
+}
+
+.characterCloudLeftT{
+position: absolute;
+
+top: 0px;
+left: 0px;
+}
+
+.characterCloudMiddle{
+position: absolute;
+
+top: 0px;
+left: 540px;
+}
+
+.characterCloudRightB{
+position: absolute;
+
+top: 445px;
+left: 1245px;
+}
+
+.characterCloudRightT{
+position: absolute;
+
+top: 0px;
+left: 1410px;
+}
+
+
+
+/* Allg. Layer of the Pages */
+.PageBackgroundLayer {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
 }

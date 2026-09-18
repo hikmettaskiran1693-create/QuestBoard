@@ -1,5 +1,4 @@
 import "./TodaysAdventureOverview.css"
-
 type TodaysAdventureOverviewProps = {
    pageName: string
    description: string
@@ -29,6 +28,7 @@ return (
 
 
 </div>
+
 </>
 
 )

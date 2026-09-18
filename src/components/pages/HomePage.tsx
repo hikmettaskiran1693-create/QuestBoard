@@ -53,6 +53,8 @@ return (
 
     <div className="HomePageParent">
 
+      
+
 <div className="ProfileOverviewParent-ProgressCardParent">
       <div className="ProfileOverviewParent">
     <ProfileOverview 
@@ -61,7 +63,8 @@ return (
     equippedBanner={props.equippedBanner}
     profileBio={props.profileBio}
       avatar=""
-      greeting="Welcome back, Traveler!"
+      greetingText="Welcome back,"
+      greetingName="Traveller!"
       title="Warrior of the Realm"
       bio="bio"
       currentLevel={props.currentLevel}

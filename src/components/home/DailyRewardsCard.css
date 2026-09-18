@@ -9,7 +9,12 @@
 height: 200px;
 width: 300px;
 border-radius: 40px;
-background-color: rgb(154, 155, 155);
+background:
+ linear-gradient(
+ #355151,
+ #54847A
+);
+border: 6px solid #817F6E;
 display: flex; 
 flex-direction: column;
 align-items: center;
@@ -24,7 +29,11 @@ align-items: center;
 justify-content: center;
 border-radius: 20px;
 display:flex;
-background-color: grey;
+background:
+linear-gradient(
+ #466962,
+ #CFC7A4
+);
 width:250px;
 height: 140px;
 }
@@ -32,12 +41,23 @@ height: 140px;
 
  .DailyRewardstitle h3 {
     margin: 0;
+    color: white;
 }
 
 .ClaimButton{
 position: absolute;
 bottom: -10px;
 right: -10px;
+}
+
+.ClaimButton button {
+   font-family: "Cormorant Garamond", sans-serif;
+font-weight: 600;
+font-style: italic;
+background-color: #538278;
+border: 3px solid #817F6E;
+color: white;
+font-size: 24px;
 }
 
 .DailyRewardsButton {
@@ -49,4 +69,33 @@ right: -10px;
     width: 120px;
     height: 40px; 
      border-style: none;
+}
+
+
+.DailyRewardBambooContainer{
+position: absolute;
+
+top: 695px;
+left: 1025px;
+
+width: 200px;
+height: 215px;
+
+
+
+   z-index: 2;
+   pointer-events: none;
+}
+
+
+.DailyRewardBamboo{
+position: absolute;
+
+
+top: 0;
+left: 0;
+
+height: 100%;
+width: 100%;
+pointer-events: none;
 }

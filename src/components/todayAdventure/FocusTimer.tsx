@@ -1,5 +1,5 @@
 import "./FocusTimer.css"
-
+import adventureTimer from "../../assets/adventurePageAssets/adventureTimer.svg"
 
 
 type FocusTimerProps = {
@@ -33,6 +33,14 @@ const formattedSeconds = seconds.toString().padStart(2, "0")
   </div>
 
   <div className="FocusTimerCircle"> 
+
+  <img
+    src={adventureTimer}
+    className="AdventureTimerBackground"
+    alt=""
+  />
+
+
    <div className="timer-content">
     <p>{formattedMinutes}:{formattedSeconds}</p>
    </div>

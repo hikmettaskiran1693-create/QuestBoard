@@ -3,7 +3,9 @@ import "./SettingsButton.css"
 
 
 type SettingsButtonProps = {
+  icon: string
   onSettingsClick: () => void
+  settingsBackground: string
 }
 
 function SettingsButton(props: SettingsButtonProps) {
@@ -12,8 +14,17 @@ function SettingsButton(props: SettingsButtonProps) {
   }
 
   return (
-    <button className="SettingsButton" onClick={handleClick}>
-      Settings
+    <button className="SettingsButton"
+     onClick={handleClick}
+     style={{
+            backgroundColor: props.settingsBackground
+        }}
+     >
+    
+    <img src={props.icon} 
+             className="setting-icon"
+             alt="" 
+             />
     </button>
   )
 }

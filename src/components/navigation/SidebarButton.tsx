@@ -1,10 +1,11 @@
 import "./SidebarButton.css"
-
+import type { NavigationPage } from "./navigationTheme"
 
 type SidebarButtonProps = {
-  text: string
-  onPageChange: (page: string) => void
+  text: NavigationPage
+  onPageChange: (page: NavigationPage) => void
   active: boolean
+  icon: string
 }
 
 function SidebarButton(props: SidebarButtonProps) {
@@ -16,7 +17,10 @@ function SidebarButton(props: SidebarButtonProps) {
     <button onClick={handleClick}
       className={props.active ? "SidebarButton active" : "SidebarButton"}>
       
-    {props.text}
+      <img
+    src={props.icon}
+    alt=""
+     />
     </button>
   )
 

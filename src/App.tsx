@@ -22,6 +22,54 @@ import {
   loadAllowedString
 } from "./utils/localStorage"  // um das speichern in localStorage einfacher zu machen
 
+
+// die ganzen Assets für die Seiten importieren
+//HomePage
+import homeSunFill from "./assets/homePageAssets/HomeSunFill.svg"
+import homeSunBorder from "./assets/homePageAssets/HomeSunBorder.svg"   
+import HomeMountainLeft from "./assets/homePageAssets/HomeMountainLeft.svg"
+import HomeMountainMiddle from "./assets/homePageAssets/HomeMountainMiddle.svg"
+import HomeMountainRight from "./assets/homePageAssets/HomeMountainRight.svg"
+import HomeCloudMiddle from "./assets/homePageAssets/HomeCloudMiddle.svg"
+import HomeCloudRight from "./assets/homePageAssets/HomeCloudRight.svg"
+// Todays Adventure
+import adventureSunFill from "./assets/adventurePageAssets/adventureSunFill.svg"
+import adventureSunBorder from "./assets/adventurePageAssets/adventureSunBorder.svg"
+import adventureMountainLeft from "./assets/adventurePageAssets/adventureMountainLeft.svg"
+import adventureMountainRightFirst from "./assets/adventurePageAssets/adventureMountainRightFirst.svg"
+import adventureMountainRightSecond from "./assets/adventurePageAssets/adventureMountainRightSecond.svg"
+import adventureMountainRightBigOne from "./assets/adventurePageAssets/adventureMountainRightBigOne.svg"
+import adventureCloudLeft from "./assets/adventurePageAssets/adventureCloudLeft.svg"
+import adventureCloudRightT from "./assets/adventurePageAssets/adventureCloudRightT.svg"
+import adventureCloudRightB from "./assets/adventurePageAssets/adventureCloudRightB.svg"
+//QuestLog
+import questLogSun from "./assets/questLogPageAssets/questLogSun.svg"
+import questMountainLeft from "./assets/questLogPageAssets/questMountainLeft.svg"
+import questMountainRight from "./assets/questLogPageAssets/questMountainRight.svg"
+import questCloudLeftB from "./assets/questLogPageAssets/questCloudLeftB.svg"
+import questCloudLeftT from "./assets/questLogPageAssets/questCloudLeftT.svg"
+import questCloudMiddle from "./assets/questLogPageAssets/questCloudMiddle.svg"
+import questCloudRightB from "./assets/questLogPageAssets/questCloudRightB.svg"
+import questCloudRightT from "./assets/questLogPageAssets/questCloudRightT.svg"
+//Character
+import characterSun from "./assets/characterPageAssets/characterSun.svg"
+import characterMountainRightOne from "./assets/characterPageAssets/characterMountainRightOne.svg"
+import characterMountainRightTwo from "./assets/characterPageAssets/characterMountainRightTwo.svg"
+import characterMountainLeft from "./assets/characterPageAssets/characterMountainLeft.svg"
+import characterCloudLeftB from "./assets/characterPageAssets/characterCloudLeftB.svg"
+import characterCloudLeftT from "./assets/characterPageAssets/characterCloudLeftT.svg"
+import characterCloudMiddle from "./assets/characterPageAssets/characterCloudMiddle.svg"
+import characterCloudRightB from "./assets/characterPageAssets/characterCloudRightB.svg"
+import characterCloudRightT from "./assets/characterPageAssets/characterCloudRightT.svg"
+
+
+// für die Navigation
+import type { NavigationPage } from "./components/navigation/navigationTheme"
+
+
+// damit App keine Probleme macht beim Sidebar theme
+type AppPage = NavigationPage | "StartPage"
+
 function calculateLevelFromXP(totalXP : number) { // parameter (die Klammern)sind dann nötig ich wenn wir z.B. eine Zahl übergeben bekommen soll.
 let currentLevel = 0 // hier wird "let" benutzt weil wir ja wollen, dass "0" sich später erhöht. aber bei "const" darf nicht neu etwas zugewiesen werden(in dem Fall level erhöhen)
 let remainingXP = totalXP
@@ -330,13 +378,18 @@ function App() {
   return loadAllowedString("currentPage","Home",["StartPage","Home","Todays Adventure","Quest Log","Character"])
 }) */
 
-const [currentPage, setCurrentPage] = useState<string>(() => {
+const [currentPage, setCurrentPage] = useState<AppPage>(() => {
 const introSeen = sessionStorage.getItem("introSeen")
 
 if (introSeen === null) {
   return "StartPage"
 } else {
-  return loadAllowedString("currentPage","Home",["Home","Todays Adventure","Quest Log","Character"])
+  const savedPage = loadAllowedString(
+    "currentPage",
+    "Home",
+    ["Home", "Todays Adventure", "Quest Log", "Character"]
+)
+return savedPage as NavigationPage
 }
 })
 
@@ -1086,6 +1139,24 @@ localStorage.setItem("currentPage",currentPage)
 
 
 
+// UM Background für alle 4 Seiten zu gestalten brauchen wir extra Klassen um das Layout beizubehalten
+let pageBackgroundClass = ""
+
+if(currentPage === "Home"){
+pageBackgroundClass = "homeBackground"
+
+}else if(currentPage === "Todays Adventure"){
+pageBackgroundClass = "adventureBackground"
+
+}else if (currentPage === "Quest Log") {
+pageBackgroundClass = "questLogBackground"
+
+}else if (currentPage === "Character") {
+  pageBackgroundClass = "characterBackground"
+}
+
+
+
   return (
 
   currentPage === "StartPage"
@@ -1098,9 +1169,306 @@ localStorage.setItem("currentPage",currentPage)
   />
   :
   <>
-
-   <div className="app">   {/* Sidebar */}
+ 
+ {/* Bedeutet das wenn currentPage === Home ist wird daraus app homeBackground Class, so kann man jede Page einzeln stylen */}
+   <div className={`app ${pageBackgroundClass}`}>   {/* Sidebar */}
     
+{/* Hier kommen die Ganzen Assets für die Hintergründe! */}
+<div className="PageBackgroundLayer">
+
+    {currentPage === "Home" && (
+      <>
+        <div className="HomeSunContainer">
+
+            <img
+                src={homeSunFill}
+                className="HomeSunFill"
+                alt=""
+            />
+
+            <img
+                src={homeSunBorder}
+                className="HomeSunBorder"
+                alt=""
+            />
+
+        </div>
+
+        <div className='HomeMountainContainer'>
+
+         <img 
+         src={HomeMountainLeft}
+         className='HomeMountainLeft'
+         alt="" 
+         />
+
+         <img 
+         src={HomeMountainMiddle}
+         className='HomeMountainMiddle' 
+         alt="" 
+         />
+
+         <img 
+         src={HomeMountainRight}
+         className='HomeMountainRight' 
+         alt="" 
+         />
+
+        </div>
+
+
+        <div className='HomeCloudContainer'>
+
+          <img 
+         src={HomeCloudMiddle}
+         className='HomeCloudMiddle'
+         alt="" 
+         />
+
+         <img 
+         src={HomeCloudRight}
+         className='HomeCloudRight' 
+         alt="" 
+         />
+
+
+
+        </div>
+        </>
+    )}
+
+  {currentPage === "Todays Adventure" && (
+
+    <>
+        <div className="adventureSunContainer">
+
+            <img
+                src={adventureSunFill}
+                className="adventureSunFill"
+                alt=""
+            />
+
+            <img
+                src={adventureSunBorder}
+                className="adventureSunBorder"
+                alt=""
+            />
+
+        </div>
+
+          <div className='adventureMountainContainer'>
+
+         <img 
+         src={adventureMountainLeft}
+         className='adventureMountainLeft'
+         alt="" 
+         />
+
+         <img 
+         src={adventureMountainRightFirst}
+         className='adventureMountainRightFirst' 
+         alt="" 
+         />
+
+         <img 
+         src={adventureMountainRightSecond}
+         className='adventureMountainRightSecond' 
+         alt="" 
+         />
+
+          <img 
+         src={adventureMountainRightBigOne}
+         className='adventureMountainRightBigOne' 
+         alt="" 
+         />
+
+
+        </div>
+
+
+        <div className='adventureCloudContainer'>
+
+          <img 
+         src={adventureCloudLeft}
+         className='adventureCloudLeft'
+         alt="" 
+         />
+
+         <img 
+         src={adventureCloudRightT}
+         className='adventureCloudRightT' 
+         alt="" 
+         />
+
+         <img 
+         src={adventureCloudRightB}
+         className='adventureCloudRightB' 
+         alt="" 
+         />
+
+
+
+        </div>
+        </>
+    )}
+
+
+      {currentPage === "Quest Log" && (
+        <>
+        <div className="questLogSunContainer">
+
+             <img
+                src={questLogSun}
+                className="questLogSun"
+                alt=""
+            />
+
+            </div>
+
+              <div className='questMountainContainer'>
+
+         <img 
+         src={questMountainLeft}
+         className='questMountainLeft'
+         alt="" 
+         />
+
+         <img 
+         src={questMountainRight}
+         className='questMountainRight' 
+         alt="" 
+         />
+
+
+        </div>
+
+
+        <div className='questCloudContainer'>
+
+          <img 
+         src={questCloudLeftB}
+         className='questCloudLeftB'
+         alt="" 
+         />
+
+         <img 
+         src={questCloudLeftT}
+         className='questCloudLeftT' 
+         alt="" 
+         />
+
+         <img 
+         src={questCloudMiddle}
+         className='questCloudMiddle' 
+         alt="" 
+         />
+
+                  <img 
+         src={questCloudRightB}
+         className='questCloudRightB' 
+         alt="" 
+         />
+
+          <img 
+         src={questCloudRightT}
+         className='questCloudRightT' 
+         alt="" 
+         />
+
+
+
+        </div>
+
+
+        </>
+    )}
+
+
+  {currentPage === "Character" && (
+    <>
+        <div className="characterSunContainer">
+
+             <img
+                src={characterSun}
+                className="characterSun"
+                alt=""
+            />
+
+             </div>
+
+             <div className='characterMountainContainer'>
+
+         <img 
+         src={characterMountainLeft}
+         className='characterMountainLeft'
+         alt="" 
+         />
+
+         <img 
+         src={characterMountainRightOne}
+         className='characterMountainRightOne' 
+         alt="" 
+         />
+
+                  <img 
+         src={characterMountainRightTwo}
+         className='characterMountainRightTwo' 
+         alt="" 
+         />
+
+
+        </div>
+
+
+        <div className='characterCloudContainer'>
+
+          <img 
+         src={characterCloudLeftB}
+         className='characterCloudLeftB'
+         alt="" 
+         />
+
+         <img 
+         src={characterCloudLeftT}
+         className='characterCloudLeftT' 
+         alt="" 
+         />
+
+         <img 
+         src={characterCloudMiddle}
+         className='characterCloudMiddle' 
+         alt="" 
+         />
+
+                  <img 
+         src={characterCloudRightB}
+         className='characterCloudRightB' 
+         alt="" 
+         />
+
+          <img 
+         src={characterCloudRightT}
+         className='characterCloudRightT' 
+         alt="" 
+         />
+
+
+
+        </div>
+
+        </>
+    )}
+
+
+
+
+
+
+
+
+</div>
+
+
 
       <Sidebar
       currentPage={currentPage}   
@@ -1113,6 +1481,7 @@ localStorage.setItem("currentPage",currentPage)
 
     <div className="main">    {/* Topbar */}
     <Topbar
+    currentPage={currentPage} 
   onSettingsClick={() => setIsSettingsOpen(true)}
   coins={coins} 
   gems={gems}

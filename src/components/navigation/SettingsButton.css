@@ -1,6 +1,6 @@
 .SettingsButton {
-
-
+    position: relative;
+    overflow: hidden;
    display: flex;
    width: 60px;
    height: 60px;
@@ -8,11 +8,61 @@
 
 
   border-radius: 4px;
-  border: 2px solid black;
+  border: 3px solid #F2C56C;
    color: #ffffff;
 
    padding: 10px;
    justify-content: center;
    align-items: center;
    color: white;
+
+    box-shadow:
+        0 0 5px rgba(242, 197, 108, 0.9),
+        0 0 14px rgba(242, 197, 108, 0.35);
+}
+
+.SettingsButton::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    background-size: 180px 180px;
+
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+
+    z-index: 1;
+}
+
+.SettingsButton::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 205, 110, 0.12) 0%,
+            rgba(255, 205, 110, 0.05) 45%,
+            transparent 75%
+        );
+
+    z-index: 2;
+}
+
+
+.setting-icon{
+    position: relative;
+     width: 100px;
+    height: auto;
+
+       z-index: 3;
+
 }

@@ -1,8 +1,9 @@
 .descriptionPanel{
     display: flex;
     flex-direction: column;
-    background-color: rgb(217, 216, 219);
+    background-color: rgb(215, 212, 223);
     height: 100%;
+    
 }
 
 

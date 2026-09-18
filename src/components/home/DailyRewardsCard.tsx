@@ -1,4 +1,5 @@
 import "./DailyRewardsCard.css"
+import DailyRewardBamboo from "../../assets/homePageAssets/DailyRewardBamboo.svg"
 
 type DailyRewardsCardProps = {
 onDailyRewardsButtonClick: () => void
@@ -15,7 +16,15 @@ props.onDailyRewardsButtonClick()
 return (
 <>
 
+<div className="DailyRewardBambooContainer">
 
+   <img
+            src={DailyRewardBamboo}
+            className="DailyRewardBamboo"
+            alt=""
+            />
+
+</div>
 
 <div className="DailyRewardsContainer">
 <div className="DailyRewardsCard">

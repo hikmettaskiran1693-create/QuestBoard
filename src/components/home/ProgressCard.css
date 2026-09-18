@@ -1,31 +1,132 @@
+/*PROGRESS CARD - PARENT*/
 .progress-card {
-  display: flex;
-  flex-direction: column;
-  background-color: rgb(163, 162, 161);
-  width: 380px;
-  height: 480px;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  border-radius: 5px;
-  padding-bottom: 50px;
+    position: relative;
+
+    width: 380px;
+    height: 500px;
+
+    z-index: 1;
 }
 
+
+/*BACKGROUND DESIGN*/
+.ProgressCardContainer {
+    position: absolute;
+
+    left: -45px;
+    top: -60px;
+
+    width: 470px;
+    height: 620px;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+.ProgressCardBackPart {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+
+   /* CONTENT */
+.ProgressCardContent {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    padding-bottom: 50px;
+
+    box-sizing: border-box;
+}
+
+
+/*INDIVIDUAL PROGRESS ITEMS*/
 .progress-item {
-width: 330px;
-height: 90px;
-background-color: white;
-display: flex;
-flex-direction: column;
-justify-content: center;
-padding: 15px;
-border-radius: 5px;
+    width: 310px;
+    height: 100px;
+
+    background: 
+    linear-gradient(
+        #355E5A,
+        #E7D7AF
+    );
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 15px;
+
+    border-radius: 5px;
+    border: 4px solid #7C7A61 ;
+    color: white;
+
+    box-sizing: border-box;
+    pointer-events: none;
 }
 
+
+/* TEXT RESET */
 .progress-card p {
-  margin: 0;
+    margin: 0;
+ 
+}
+
+.progress-card h1 {
+    margin: 0;
+     color: rgb(255, 250, 206);
+     font-family: "Alegreya Sans", sans-serif;
+     font-weight: 400;
 }
 
 .progress-card h3 {
+    font-size: 24px;
     margin: 0;
+     font-family: "Alegreya Sans" sans-serif;
+    font-weight: 400;
+    color: rgb(255, 250, 206);
+}
+
+.DailyQuestProgress p{
+    margin: 0;
+    font-family: "inter", sans-serif;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.WeeklyQuestProgress p{
+     margin: 0;
+    font-family: "inter", sans-serif;
+    font-style: italic;
+    font-size: 15px;
+    font-weight: 100;
+}
+
+.progress-itemStreaks{
+       margin: 0;
+    font-family: "inter", sans-serif;
+    font-style: italic;
+    font-size: 15px;
+    
 }
