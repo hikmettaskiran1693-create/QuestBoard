@@ -1,12 +1,17 @@
 import "./QuestDescriptionCard.css"
 import type { Quest } from "../../types/Quest"
 import QuestReadyButton from "./QuestReadyButton"
+import { calculateRewardsFromQuest } from "../../utils/calculateQuestRewards" // Rewards caluclating importieren
 
+import questXpRewardsIcon from "../../assets/questLogPageAssets/questXpRewardsIcon.svg"
+import questGemsRewardIcon from "../../assets/questLogPageAssets/questGemsRewardIcon.svg"
+import questCoinsRewardIcon from "../../assets/questLogPageAssets/questCoinsRewardIcon.svg"
+import questCoinsRewardFill from "../../assets/questLogPageAssets/questCoinsRewardFill.svg"
 
 type QuestDescriptionCardProps = {
 selectedQuest:Quest | null
 onReadyClick: () => void 
-
+currentLevel: number
 
 }
 
@@ -15,6 +20,9 @@ onReadyClick: () => void
 function QuestDescriptionCard(props: QuestDescriptionCardProps) {
 
 
+const descriptionRewards = props.selectedQuest   
+  ? calculateRewardsFromQuest(props.selectedQuest, props.currentLevel)
+  : null
 
 
 
@@ -40,9 +48,45 @@ return (
 <div className="RewardsSection">
 
  <div className="rewardSlots">
- <div className="rewardsSlot"></div>
- <div className="rewardsSlot"></div>
- <div className="rewardsSlot"></div>
+ <div className="rewardsSlot">
+   <img
+    className="xpRewardIcon"
+    src={questXpRewardsIcon}
+    alt=""
+  />
+  {descriptionRewards?.xp}
+  </div>
+
+
+
+ <div className="rewardsSlot">
+   <img
+    className="gemsRewardIcon"
+    src={questGemsRewardIcon}
+    alt=""
+  />
+  {descriptionRewards?.gems}
+  </div>
+
+ <div className="rewardsSlot">
+  
+      <div className="coinIconWrapper">
+    <img
+      className="coinsRewardIcon"
+      src={questCoinsRewardIcon}
+      alt=""
+    />
+
+    <img
+      className="coinsRewardFill"
+      src={questCoinsRewardFill}
+      alt=""
+    />
+  </div>
+
+  
+  {descriptionRewards?.coins}
+  </div>
 
 
  </div>

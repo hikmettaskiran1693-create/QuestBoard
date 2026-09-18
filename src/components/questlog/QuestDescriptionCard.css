@@ -86,6 +86,9 @@ padding-top: 10px;
 
 .rewardsSlot{
     display: flex;
+     flex-direction: column;
+    align-items: center;
+    justify-content: center;
  background-color: rgb(228, 228, 228);
   width:60px;
  height:60px;
@@ -107,3 +110,37 @@ padding-top: 10px;
     padding-right: 10px;
     
 }
+
+.coinIconWrapper {
+    position: relative;
+}
+
+.coinsRewardIcon {
+    width: 35px;
+    height: 60px;
+}
+
+.coinsRewardFill {
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+}
+
+
+.xpRewardIcon {
+    width: 55px;
+    height: 60px;
+}
+
+.gemsRewardIcon {
+    width: 35px;
+    height: 60px;
+}
+

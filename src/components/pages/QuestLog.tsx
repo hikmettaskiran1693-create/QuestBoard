@@ -14,6 +14,7 @@ onReadyClick: (quest: Quest) => void
 quests: Quest[]  
 setQuests: (newQuests : Quest[]) => void  
 onQuestDeleteClick: (quest: Quest) => void
+currentLevel: number
 }
 
 
@@ -262,6 +263,7 @@ onDeleteClick={handleDelete}
 <QuestDescriptionCard 
 selectedQuest={selectedQuest}
 onReadyClick={handleReadyClick}
+currentLevel={props.currentLevel}
 />
 </div>
 
