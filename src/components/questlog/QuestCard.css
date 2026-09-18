@@ -9,7 +9,7 @@ padding: 10px;
 }
 
 
-.Header{
+.QuestCardHeader{
  display: flex;
  justify-content: space-between;
  flex: 2;

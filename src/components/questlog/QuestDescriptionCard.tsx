@@ -43,11 +43,16 @@ return (
 </div>
 
 <div className="descriptionPanelRewards">
- <h3>no rewards available</h3>
+ <h3> {descriptionRewards ? "Quest Rewards" : "no rewards available"}</h3>
 
 <div className="RewardsSection">
 
+
+
  <div className="rewardSlots">
+
+  {descriptionRewards ? (
+     <>
  <div className="rewardsSlot">
    <img
     className="xpRewardIcon"
@@ -87,9 +92,10 @@ return (
   
   {descriptionRewards?.coins}
   </div>
-
-
+</>
+) : null}
  </div>
+ 
 </div>
 
 </div>

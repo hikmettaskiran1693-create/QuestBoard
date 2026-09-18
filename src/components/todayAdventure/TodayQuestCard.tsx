@@ -68,7 +68,7 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 
     <div className="CardDefault">
 
-    <div className="Header">
+    <div className="todayQuestCardHeader">
       <h2>Quest</h2>
 </div>
 
@@ -103,7 +103,7 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 />
 <div className="CardActive">
 
-    <div className="Header">
+    <div className="todayQuestCardHeader">
       
 </div>
 
@@ -165,7 +165,7 @@ function handleChooseNextQuestButtonClick(){ // wenn CHOOSE NEXT QUEST gedrückt
 
 <div className="CardCompleted">
 
- <div className="Header">
+ <div className="todayQuestCardHeader">
 </div>
   <div className="quest-content-complete">
 

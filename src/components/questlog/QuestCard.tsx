@@ -45,7 +45,7 @@ return (
 
 <div className="daily-Weekly-QuestCard" onClick={handleClick}>
 
-<div className="Header">
+<div className="QuestCardHeader">
 <p className="headerTitle">{props.quest.title}</p>
 
 <div className="headerButtonsRight">
