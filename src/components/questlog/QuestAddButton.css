@@ -6,9 +6,15 @@
 }
 
 .AddQuestButton button{
-    background-color: rgb(201, 201, 198);
+    background: linear-gradient(
+        #5F3791,
+        #F6BF83
+    );
      height: 30px;
      width: 30px;
- 
+ color: white;
+ font-weight: 300;
+ font-size: 22px;
   
+ border: 2px solid #FFC568;
 }

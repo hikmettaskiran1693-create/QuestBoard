@@ -28,10 +28,13 @@ padding: 50px;
 .dailyQuestTitle {
     
    display:flex;
-    
+    align-items: center;
+    gap: 10px;
     font-size:32px;
     width: 200px;
-    
+    color: white;
+    font-family: "Alegreya Sans",sans-serif;
+    font-weight: 700;
  
 }
 
@@ -47,13 +50,52 @@ display: flex;
   
    
 }
+.weeklyQuestTitleLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
+.questTitleIconSlot {
+  position: relative;
+
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+}
+
+.dailyQuestTitleIcon {
+  width: 35px;
+  height: auto;
+}
+
+.weeklyQuestTitleIcon {
+  width: 35px;
+  height: auto;
+}
+
+.dailyQuestTitleIcon,
+.weeklyQuestTitleIcon {
+  position: absolute;
+
+  width: 60px;
+  height: 60px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
 
 .WeeklyQuestsTitle {
       width:100%;
     display:flex;
      justify-content: space-between;
      align-items: center;
+     color: white;
+     font-family: "Alegreya Sans",sans-serif;
+    font-weight: 700;
   
 }
 
@@ -69,7 +111,6 @@ display: flex;
 .QuestDescriptionPanelColumn{
 
 flex: 1;
-background-color: darkblue;
 
 }
 

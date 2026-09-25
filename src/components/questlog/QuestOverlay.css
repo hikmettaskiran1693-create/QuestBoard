@@ -8,381 +8,720 @@
 
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
- 
 }
 
 
+/* OVERLAY MAIN CONTAINER */
 
 .questLogOverlay {
-    display: flex;
-    flex-direction: column;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
   width: 1000px;
   min-height: 500px;
-  background-color: rgb(172, 170, 173);
-   border-radius: 15px;
+
+  background: linear-gradient(
+    #613793,
+    #8F6093
+  );
+
+  border-radius: 15px;
+  border: 5px solid #F7C48C;
 }
 
 
-.header {
-    display: flex;
-    flex-direction: column;
-    
-font-size: 50px;
-height: 100px;
+/*HEADER */
 
-}
-.header p {
-    display: flex;
-    margin: 0;
-    padding-left: 150px;
-    padding-top: 10px;
-    
-    
-    
-}
-.headerLine{
-    margin-left: 110px;
-    border-bottom: 1px solid gray;
-    width:500px;
-  
+.overlayHeader {
+  display: flex;
+  flex-direction: column;
 
+  height: 100px;
 }
 
+.overlayHeader p {
+  display: flex;
+
+  margin: 0;
+
+  padding-left: 150px;
+  padding-top: 10px;
+
+  color: #FFE2C2;
+
+  font-family: "Cormorant Garamond", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 60px;
+}
+
+.headerLine {
+  margin-left: 110px;
+
+  border-bottom: 1px solid #FFE2C2;
+
+  width: 520px;
+}
 
 
+/*MIDDLE PART */
 
 .middlePart {
-    display: flex;
-    flex-direction: row;
-   
+  display: flex;
+  flex-direction: row;
 }
+
+
+/*LEFT SIDE*/
 
 .middleLeftSide {
-    display: flex;
-    flex-direction: column;
-    padding-left: 10px;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
 
-    flex:2
+  padding-left: 10px;
+
+  gap: 20px;
+
+  flex: 2;
 }
 
-.leftSide-Title{
-    display: flex;
-    flex-direction: column;
-    
-  
-    
+
+.leftSide-Title {
+  display: flex;
+  flex-direction: column;
 }
 
-.leftSide-Description{
-    display: flex;
-    flex-direction: column;
-   
 
+.leftSide-Description {
+  display: flex;
+  flex-direction: column;
 }
 
-.leftSide-Title input{
-      margin: 0;
-    background-color: rgb(183, 184, 185);
-    padding-left: 5px;
-    width: 600px;
-    height: 50px;
-    border-radius: 9px;
-    border-style: none;
-    outline: none;
-    font-size: 22px;
+
+/* Quest Title Input */
+
+.leftSide-Title input {
+  margin: 0;
+ color: #F7C48C;
+  background: rgba(113, 75, 173, 0.55);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+
+  border-radius: 14px;
+
+  padding-left: 10px;
+
+  width: 600px;
+  height: 50px;
+
+  border-style: none;
+  outline: none;
+
+  font-size: 22px;
+
+  font-family: "Cormorant Garamond", sans-serif;
+  font-style: italic;
+  font-weight: 700;
 }
 
+
+/* Description Textarea */
 
 .leftSide-Description textarea {
-    margin: 0;
-    background-color: rgb(183, 184, 185);
-    padding-left: 5px;
-    width: 600px;
-     display: flex;
-    height: 200px;
-    border-radius: 10px;
-    padding-top: 10px;
-    font-size: 22px;
-     border-style: none;
-    outline: none;
-    resize: none;
+  margin: 0;
+ color: #F7C48C;
+  background: rgba(113, 75, 173, 0.55);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+
+  border-radius: 14px;
+
+  padding-left: 10px;
+  padding-top: 10px;
+
+  width: 600px;
+  height: 200px;
+
+  display: flex;
+
+  font-size: 22px;
+
+  border-style: none;
+  outline: none;
+
+  resize: none;
+
+  font-family: "Cormorant Garamond", sans-serif;
+  font-style: italic;
+  font-weight: 700;
 }
 
 
 .leftSide-Title h2,
 .leftSide-Description h2 {
-    margin: 0;
-    padding-left: 5px;
+  margin: 0;
+
+  padding-left: 5px;
+
+  color: white;
+
+  font-family: "Cormorant Garamond", sans-serif;
+  font-style: italic;
+  font-weight: 700;
 }
 
 
+/*RIGHT SIDE */
 
-.middleRightSide{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border-left: 1px solid gray;
-    flex:1
-    
+.middleRightSide {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  border-left: 1px solid #F7C48C;
+
+  flex: 1;
 }
+
 
 .rightSide {
-    display: flex;
-    width: 100%;
-    justify-content: center;
+  display: flex;
 
-   
-    
-}
+  width: 100%;
 
-.rightSide-Buttons{
-    display: flex;
-    flex-direction: column;
-
-    width: 200px;
-    gap: 10px;
-    justify-content: center;
-    
-}
-
-.easyButton, .mediumButton, .hardButton {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 50px;
-    border-radius: 10px;
-    border-style: none;
-}
-
-.easyButtonActive{
-background-color: #103622;
-color: white;
-}
-
-.mediumButtonActive{
-background-color: #EAAC17;
-color: white;
-}
-
-.hardButtonActive{
-background-color: #6A0407;
-color: white;
+  justify-content: center;
 }
 
 
-.rightSideQuestButtonsParent{
-    display: flex;
-    flex-direction: column;
+/*DIFFICULTY BUTTONS*/
+
+.rightSide-Buttons {
+  display: flex;
+  flex-direction: column;
+
+  width: 200px;
+
+  gap: 10px;
+
+  justify-content: center;
 }
+
+
+.easyButton:not(.easyButtonActive),
+.mediumButton:not(.mediumButtonActive),
+.hardButton:not(.hardButtonActive) {
+  background-color: #613793;
+  color: white;
+}
+
+
+.easyButton,
+.mediumButton,
+.hardButton {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  height: 50px;
+
+  border-radius: 10px;
+  border-style: none;
+}
+
+
+.easyButtonActive {
+  background-color: #103622;
+  color: white;
+}
+
+
+.mediumButtonActive {
+  background-color: #EAAC17;
+  color: white;
+}
+
+
+.hardButtonActive {
+  background-color: #6A0407;
+  color: white;
+}
+
+
+/*QUEST TYPE*/
+
+.rightSideQuestButtonsParent {
+  display: flex;
+  flex-direction: column;
+}
+
 
 .rightSideQuestButtons {
-     display: flex;
-     flex-direction: row;
-    gap: 10px;
-    justify-content: center;
+  display: flex;
+  flex-direction: row;
+
+  gap: 10px;
+
+  justify-content: center;
 }
 
-.dailyButton, .weeklyButton {
-    width: 100px;
-    height: 40px;
-    border-style: none;
-    border-radius: 10px;
+
+.dailyButton,
+.weeklyButton {
+  width: 100px;
+  height: 40px;
+
+  border-style: none;
+  border-radius: 10px;
 }
+
+
+.dailyButton:not(.dailyButtonActive),
+.weeklyButton:not(.weeklyButtonActive) {
+  color: white;
+
+  background-color: #613793;
+}
+
 
 .dailyButtonActive {
-    color:rgb(255, 255, 255);
-    background-color: rgb(255, 148, 237);
+  color: black;
+
+  background-color: rgb(255, 246, 115);
 }
 
-.weeklyButtonActive{
-     color:rgb(255, 255, 255);
-    background-color: rgb(255, 148, 237);
+
+.weeklyButtonActive {
+  color: black;
+
+  background-color: rgb(218, 255, 158);
 }
 
-.errorMessagePop{
-    margin: 0;
-    color:rgb(0, 0, 0);
-    
+
+/*ERROR MESSAGE MINI OVERLAY */
+
+.errorMessagePop {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: rgba(45, 40, 48, 0.95);
+
+  color: white;
+
+  padding: 14px 24px;
+
+  border-radius: 12px;
+
+  z-index: 20;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
+
+
+.errorMessagePop p {
+  margin: 0;
+}
+
+
+/*BOTTOM SECTION */
 
 .bottomSide {
-    display: flex;
-    gap: 40px;
+  display: flex;
+
+  gap: 40px;
 }
 
- .bottomSide p{
-    margin: 0;
+
+.bottomSide p {
+  margin: 0;
 }
 
+
+/*DURATION*/
 
 .bottomLeftSide {
-  
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-left: 20px;
-    flex:1;
-}
+  display: flex;
+  flex-direction: column;
 
-.leftSide-timePart{
-font-size: 22px;
-}
+  gap: 10px;
 
+  padding-left: 20px;
 
-.leftSide-timePart-Selection{
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
-
-.leftSide-timePart-Selection button{
-    display: flex;
-    justify-content: center;
-    width: 80px;
-
-}
-
-.durationButton{
-    
-    background-color: rgb(139, 138, 136);
-    border-radius: 5px;
-    border-style: none;
-     font-size: 25px;
-}
-
-.durationButtonActive{
-    background-color: rgb(255, 148, 237);
+  flex: 1;
 }
 
 
-
-/* WeeklyTargetButtonCSS */
-
-.LeftSideParentWeeklyTargetDays{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 25px;
-    padding-left: 20px;
-}
-
-.LeftSide-TargetDaysPart-Text{
-margin: 0px;
-}
-
-.LeftSide-TargetDaysPart-Text h3{
-    margin: 0px;
-    font-size: 26px;
-}
-
-.LeftSide-TargetDaysPart-Selection{
-display: flex;
-flex-direction: column;
-
-}
-
-.WeeklyTargetButtons{
-display: flex;
-justify-content: center;
-align-items: flex-end;
-gap: 5px;
-}
-
-.weeklyTargetButton{
-width: 60px;
-height: 50px;
-border-radius: 20px;
-border-style: none;
-
-}
-
-.weeklyTargetButton:disabled{ 
-    background-color: grey; 
-    cursor: not-allowed;
-    opacity: 10;
-}
-
-.weeklyTargetButtonActive{
-background-color: rgb(149, 236, 175);
-
+.leftSide-timePart {
+  font-size: 22px;
 }
 
 
-.bottomRightSide{
-    
-    display: flex;
-    flex-direction: column;
-    flex:1;
-}
+.leftSide-timePart-Selection {
+  display: flex;
+  flex-direction: row;
 
-.rightSide-Rewards{
-    width: 100px;
-    font-size: 22px;
+  gap: 10px;
 }
 
 
+.leftSide-timePart-Selection button {
+  display: flex;
 
-.rightSide-Rewards-Slots{
-    display: flex;
-    flex-direction: row;
- width:400px;
- height:50px;
- gap: 20px;
- padding-right: 5px;
+  justify-content: center;
+
+  width: 80px;
 }
 
 
+.durationButton {
+  background-color: #613793;
 
-.XP, .gems,.coins {
-    
-background-color: rgb(102, 100, 100);
- width:100%;
- border-radius: 9px;
- 
+  color: white;
+
+  border-radius: 5px;
+  border-style: none;
+
+  font-size: 25px;
 }
 
 
+.durationButtonActive {
+  background-color: rgb(249, 252, 86);
 
-
-
-.footerButtons{
-    display: flex;
-    flex-direction: row;
-    padding: 20px;
-    gap: 20px;
-    height: 110px;
-    
-    
-   
+  color: black;
 }
 
-.Cancel-Button{
-  flex:1 ;
+
+/*WEEKLY TARGET DAYS*/
+
+.LeftSideParentWeeklyTargetDays {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+  gap: 25px;
+
+  padding-left: 20px;
 }
 
-.Save-Button{
-flex:1 ;
+
+.LeftSide-TargetDaysPart-Text {
+  margin: 0;
 }
 
-.Cancel-Button button {
-    display: flex;
-    font-size: 20px;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    border-style: none;
-    align-items: center;
-    justify-content: center;
+
+.LeftSide-TargetDaysPart-Text h3 {
+  margin: 0;
+
+  font-size: 26px;
 }
 
+
+.LeftSide-TargetDaysPart-Selection {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.WeeklyTargetButtons {
+  display: flex;
+
+  justify-content: center;
+  align-items: flex-end;
+
+  gap: 5px;
+}
+
+
+.weeklyTargetButton {
+  width: 60px;
+  height: 50px;
+
+  border-radius: 20px;
+  border-style: none;
+
+  background-color: #d194e9;
+}
+
+
+.weeklyTargetButton:disabled {
+  background-color: #613793;
+
+  cursor: not-allowed;
+
+  opacity: 10;
+}
+
+
+.weeklyTargetButtonActive {
+  background-color: rgb(249, 252, 86);
+}
+
+
+/*REWARDS*/
+
+.bottomRightSide {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+}
+
+
+.rightSide-Rewards {
+  width: 100px;
+
+  font-size: 22px;
+}
+
+
+.rightSide-Rewards-Slots {
+  display: flex;
+  flex-direction: row;
+
+  gap: 12px;
+
+  width: auto;
+  height: auto;
+
+  padding-right: 5px;
+}
+
+
+.XP,
+.gems,
+.coins {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 95px;
+  height: 48px;
+
+  padding: 0 12px;
+
+  background: rgba(97, 55, 147, 0.55);
+
+  border-radius: 14px;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+
+  color: white;
+}
+
+
+.XP p,
+.gems p,
+.coins p {
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+
+  font-weight: 700;
+  font-size: 18px;
+
+  color: white;
+}
+
+
+.overlayXpRewardIcon {
+  width: 40px;
+  height: 40px;
+}
+
+
+.overlayGemsRewardIcon {
+  width: 42px;
+  height: 42px;
+}
+
+
+/* Coin Icon + Fill */
+
+.overlayCoinIconWrapper {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+.overlayCoinsRewardIcon {
+  width: 40px;
+  height: 40px;
+}
+
+
+.overlayCoinsRewardFill {
+  position: absolute;
+
+  width: 13px;
+  height: 13px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+/*FOOTER BUTTONS*/
+
+
+.footerButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 25px;
+
+  height: 100px;
+  padding: 5px 20px 20px;
+}
+
+
+.Cancel-Button {
+  width: 300px;
+  height: 75px;
+}
+
+.Save-Button {
+  width: 330px;
+  height: 75px;
+}
+
+.Cancel-Button button,
 .Save-Button button {
-    display: flex;
-    font-size: 20px;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    border-style: none;
-    align-items: center;
-    justify-content: center;
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+}
+
+/* Button SVG backgrounds */
+
+.overlayCancelButton {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  top: 10px;
+  left: 0;
+
+  z-index: 0;
+}
+
+.overlaySaveButton {
+  position: absolute;
+
+  width: 125%;
+  height: 145%;
+
+  top: 62%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+
+  z-index: 0;
+}
+
+/* Button text */
+
+
+.Cancel-Button span,
+.Save-Button span {
+  position: relative;
+  z-index: 1;
+
+  font-family: "Cormorant Garamond", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  font-style: italic;
+
+  color: white;
+
+  
+}
+
+.Cancel-Button span{
+    top: 6px;
+}
+
+.Save-Button span{
+    top: 5px;
+}
+
+/*SECTION TITLES */
+
+.rightSide h2,
+.rightSideQuestType h2,
+.leftSide-timePart h3,
+.rightSide-Rewards h3,
+.LeftSide-TargetDaysPart-Text h3 {
+  color: white;
+
+  font-family: "Cormorant Garamond", sans-serif;
+
+  font-style: italic;
+  font-weight: 700;
+}
+
+
+/* HEADER ICON*/
+
+.overlayIcon {
+  position: absolute;
+
+  width: 170px;
+  height: auto;
+
+  left: -30px;
+  top: -50px;
+
+  z-index: 1;
+  pointer-events: none;
 }

@@ -15,28 +15,143 @@ gap: 20px;
     position: relative;
    display: flex;
     flex-direction: column;
-  width: 1200px;
+  width: 1400px;
   height: 900px;
-  background-color: rgb(172, 170, 173);
+  background-color: #EEE9DC;
    border-radius: 15px;
    justify-content: center;
    gap: 15px;
 }
 
 
+/* background Section */
+.shopCloudLeftTop{
+position: absolute;
+
+top: 0px;
+left: 0px;
+
+width: 400px;
+
+z-index: 0;
+pointer-events: none;
+}
+
+.shopCloudLeftBtm{
+position: absolute;
+
+bottom: 0px;
+left: 0px;
+
+width: 400px;
+
+z-index: 0;
+pointer-events: none;
+}
+
+.shopCloudRightMid{
+position: absolute;
+
+top: 160px;
+left: 800px;
+
+width: 600px;
+
+z-index: 0;
+pointer-events: none;
+}
+
+
+/* deko assets */
+
+.shopHangerLeftFirst{
+position: absolute;
+
+top: 210px;
+left: 215px;
+
+width: 35px;
+height: auto;
+
+z-index: 3;
+pointer-events: none;
+}
+
+.shopHangerLeftSecond{
+position: absolute;
+
+top: 210px;
+left: 240px;
+
+width: 30px;
+height: auto;
+
+z-index: 3;
+pointer-events: none;
+}
+
+.shopHangerRightFirst{
+position: absolute;
+
+top: 225px;
+right: 220px;
+
+width: 40px;
+height: auto;
+
+z-index: 3;
+pointer-events: none;
+}
+
+.shopHangerRightSecond{
+position: absolute;
+
+top: 225px;
+right: 190px;
+
+width: 40px;
+height: auto;
+
+z-index: 3;
+pointer-events: none;
+}
+
+.shopLampAsset{
+position: absolute;
+
+top: 212px;
+right: 420px;
+
+width: 80px;
+height: auto;
+
+z-index: 3;
+pointer-events: none;
+}
+
+
 /* Header Section */
 .ShopOverlayHeaderParent{
+position: relative;
+z-index: 1;
+
    display: flex;
    justify-content: flex-end;
    gap: 400px;
 }
+
 .ShopOverlayHeaderMiddle{
+   position: relative;
    display: flex;
-background-color: rgb(126, 126, 128);
 width: 300px;
 justify-content: center;
 }
+
 .ShopOverlayHeaderMiddle p {
+   font-family: "Cormorant Garamond",sans-serif;
+   font-weight: 700;
+   font-style: italic;
+   color: white;
 font-size: 64px;
 margin: 0px;
 }
@@ -61,15 +176,36 @@ align-items: center;
    border-style: none;
 }
 
+.ShopTitleOverlay{
+     position: relative;
+    z-index: 1;
+
+     left: -100px;
+}
+
+.shopTitleBanner{
+   position: absolute;
+
+   top: 0px;
+   left: -150px;
+
+   width: 400px;
+   pointer-events: none;
+
+}
+
+
 /* UnderHeader Section */
 .UnderHeaderShopOverlay{
-   display: flex;
-background-color: brown;
+position: relative;
+z-index: 1;
+
+display: flex;
+
 height: 90px;
 }
 
 .ShopOverlayCategorieButtons{
-background-color: rgb(134, 136, 136);
 display: flex;
 width: 100%;
 gap: 40px;
@@ -78,20 +214,62 @@ justify-content: center;
 
 
 .AvatarsButton, .TitlesButton, .BannersButton {
+   position: relative;
+   z-index: 1;
+
+   left: -50px;
+
 display: flex;
-width: 300px;
+width: 240px;
 justify-content: center;
 align-items: center;
-font-size: 32px;
-background-color: rgb(122, 122, 124);
+background: transparent;
 border-style: none;
-border-radius: 10px;
+
+color: white;
+font-family: "Cormorant Garamond", sans-serif;
+font-weight: 700;
+font-style: italic;
+font-size: 42px;
 }
 
+.shopCategorieSelector{
+   position: absolute;
+
+   top: 0px;
+   left: 200px;
+
+   width: 1000px;
+
+   z-index: 0;
+   pointer-events: none;
+}
+
+.ShopCategoryButtonActive{
+position: relative;
+}
+
+.shopCategorieActive{
+position: absolute;
+ display: none;
+ pointer-events: none;
+
+}
+
+.ShopCategoryButtonActive .shopCategorieActive {
+    display: block;
+}
+
+.ShopOverlayCategorieButtons span {
+    position: relative;
+    z-index: 1;
+}
 
 
 /* MiddlePartSection  */
 .MiddlePartShopOverlay{
+position: relative;
+z-index: 1;
 display: flex;
 flex-direction: row;
 height: 500px;
@@ -99,6 +277,7 @@ padding: 20px;
 justify-content: center;
 gap: 5px;
 }
+
 
 /* Middle Section Left Part */
 .MiddlePart_LeftSide{
@@ -113,6 +292,9 @@ font-size: 42px;
 }
 
 .LS_LeftArrowButton{
+   position: relative;
+   z-index: 1;
+   background: transparent;
   display: flex;
    height: 20px;
    justify-content: center;
@@ -121,11 +303,84 @@ font-size: 42px;
    border-style: none;
 }
 
+.ShopItemsCatalogParent {
+    position: relative;
+    display: flex;
+    gap: 15px;
+}
+
+
+/* Ornaments um den katalog */
+.shopOrnamentsLeftTop {
+    position: absolute;
+
+    top: -15px;
+    left: -15px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.shopOrnamentsLeftBtm{
+    position: absolute;
+
+    bottom: -35px;
+    left: -15px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.shopOrnamentsMidTop{
+    position: absolute;
+
+    top: -15px;
+    left: 300px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.shopOrnamentsMidBtm{
+    position: absolute;
+
+    bottom: -35px;
+    left: 300px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.shopOrnamentsRightTop{
+    position: absolute;
+
+    top: -15px;
+    left: 700px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.shopOrnamentsRightBtm{
+    position: absolute;
+
+    bottom: -35px;
+    left: 700px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+
 .LeftSide_ItemsCatalogLeft{
 display: flex;
 flex-direction: column;
 gap: 15px;
 width: 350px;
+    padding-top: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+box-sizing: border-box;
 
 }
 
@@ -136,7 +391,10 @@ display: flex;
 flex-direction: column;
 gap: 15px;
 width: 350px;
-
+    padding-top: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+box-sizing: border-box;
 
 }
 
@@ -148,6 +406,9 @@ font-size: 42px;
 }
 
 .LS_RightArrowButton{
+   position: relative;
+   z-index: 1;
+   background: transparent;
    display: flex;
    height: 20px;
    justify-content: center;
@@ -155,6 +416,16 @@ font-size: 42px;
    font-size: 24px;
    border-style: none;
 }
+
+
+/* Arrow Assets  */
+.shopLeftArrow,
+.shopRightArrow {
+    width: 45px;
+    height: auto;
+    pointer-events: none;
+}
+
 
 /* RightSide ITemShowCase */
 .MiddlePart_RightSide{
@@ -168,7 +439,13 @@ gap: 10px;
 
 
 .RightSide_ItemBanner{
-   background-color: rgb(185, 185, 189);
+   background-color: #F7EFD0;
+   border: 3px solid #927D50;
+   box-sizing: border-box;
+
+    box-shadow:
+   inset 0 0 18px 5px rgba(146, 125, 80, 0.45);
+
 display: flex;
 flex-direction: column;
 height: 420px;
@@ -179,9 +456,17 @@ padding: 10px;
 .RightSide_ItemBanner_ItemName{
 display: flex;
 padding: 5px;
-background-color: rgb(132, 131, 133);
+background-color: #59644F;
 height: 30px;
 width: 200px;
+
+align-items: center;
+
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: white;
+    font-size: 24px;
+    font-weight: 500;
 }
 
 .RightSide_ItemBanner_ItemImage{
@@ -212,17 +497,35 @@ height: 40px;
    display: flex;
    justify-content: center;
    align-items: center;
-background-color: darkgray;
+background-color: #627944;
 width: 150px;
+
 }
 
 .RightSide_ItemBanner_ItemDescriptionPrice{
    display: flex;
    justify-content: center;
    align-items: center;
-background-color: rgb(121, 121, 120);
+background-color: #69453E;
 width: 150px;
 }
+
+.RightSide_ItemBanner_ItemDescriptionRarity p {
+font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: white;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.RightSide_ItemBanner_ItemDescriptionPrice p {
+font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: white;
+    font-size: 24px;
+    font-weight: 500;
+}
+
 
 
 .RightSide_ItemBanner_FunctionButton{
@@ -251,18 +554,64 @@ font-size: 24px;
 border-style: none;
 }
 
+.ItemBanner_EquippedButton{
+  width: 150px;
+   font-size: 24px;
+   border-radius: 10px;
+   border-style: none;
+}
+
+.ItemBanner_EquipButton{
+   background: linear-gradient(
+      #7E4645,
+      #FAF4D4
+   );
+
+   width: 150px;
+   font-size: 24px;
+   border-radius: 10px;
+   color: white;
+   border: 2px solid #988459;
+}
+
+.ItemBanner_UnequipButton{
+      background: linear-gradient(
+      #FAF4D4,
+      #7E4645
+   );
+
+   width: 150px;
+   font-size: 24px;
+   border-radius: 10px;
+   color: white;
+   border: 2px solid #988459;
+}
+
 .RightSide_ItemBanner_FunctionButton button {
-   background-color: rgb(173, 175, 174);
-width: 150px;
-font-size: 24px;
-border-style: none;
+background-color: rgb(173, 175, 174);
 justify-content: space-evenly;
 }
 
 .ItemBanner_PurchaseButton{
-background-color: rgb(66, 66, 66);
-width: 150px;
-font-size: 24px;
+       position: relative;
+    z-index: 100;
+
+background: linear-gradient(
+   90deg,
+   #436D50,
+   #7E996B,
+   #FAF4D4
+);
+
+width: 250px;
+border-radius: 10px;
+ border: 2px solid #988459;
+
+color: white;
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-weight: 500;
+font-size: 32px;
 }
 
 .purchaseMessageStyle{
@@ -277,24 +626,84 @@ font-size: 24px;
   z-index: 20;
 }
 
+
 /* Footer Section */
 .FooterPartShopOverlay{
-display: flex;
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+
+    margin-top: 25px;
+    margin-left: 25px;
+}
+
+.ShopOwnerTag{
+    position: absolute;
+
+    top: -25px;
+    left: 25px;
+
+    width: 170px;
+
+    z-index: 3;
+}
+
+.shopOwnerTalkTag{
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    pointer-events: none;
+}
+
+.ShopOwnerName{
+    position: absolute;
+
+    inset: 0;
+    top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Cormorant Garamond", sans-serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 700;
+
+    color: #111;
+
+    z-index: 1;
 }
 
 .TextPartFooterPart{
-   background-color: rgb(222, 224, 223);
-   display: flex;
-   width: 600px;
-height: 120px;
-margin: 10px;
-padding: 15px;
+    background-color: #BFB89D;
+    border: 2px solid black;
+
+    display: flex;
+
+    width: 520px;
+    height: 100px;
+
+    margin: 10px;
+
+    padding: 20px 18px 15px 18px;
+
+    box-sizing: border-box;
 }
 
 
 .FooterPartShopOverlay p {
    margin: 0px;
-   font-size: 24px;
+
+
+      font-family: "Cormorant Garamond", sans-serif;
+    font-style: italic;
+    font-size: 26px;
+    font-weight: 400;
+    color: white;
 }
 
 

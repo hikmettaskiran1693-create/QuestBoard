@@ -9,6 +9,9 @@ import QuestEmptyState from "../questlog/QuestEmptyState"
 import type { QuestType } from '../../types/QuestType'
 import QuestAddButton from '../questlog/QuestAddButton'
 
+import questDailyQuestICON from "../../assets/questLogPageAssets/questDailyQuestICON.svg"
+import questWeeklyQuestICON from "../../assets/questLogPageAssets/questWeeklyQuestICON.svg"
+
 type QuestLogProps = {
 onReadyClick: (quest: Quest) => void
 quests: Quest[]  
@@ -73,6 +76,10 @@ function handleSave(questDraft : QuestDraft){  // Quests Saven, Editieren, Limit
   questDraft.description.trim() === ""
 ) {
   setErrorMessage("Title and description are required.")
+
+  setTimeout(() => {
+  setErrorMessage(null)
+}, 2000)
   return
 }
 
@@ -81,6 +88,10 @@ questDraft.questType === "weekly" &&
 questDraft.weeklyTargetDays === undefined
 ) {
 setErrorMessage("How many days will you dedicate to this quest, Traveller? Choose wisely!")
+
+setTimeout(() => {
+  setErrorMessage(null)
+}, 2000)
 return
 }
 
@@ -93,6 +104,10 @@ return
   if(questDraft.questType === "daily" &&
      existingDailyQuest) {
       setErrorMessage("!There can only be one Daily Adventure.")
+
+      setTimeout(() => {
+  setErrorMessage(null)
+}, 2000)
      return 
     
     }
@@ -101,6 +116,10 @@ return
   weeklyQuests.length >= 3 &&
   editingQuest === null) {
     setErrorMessage("!There can only be three Weekly Adventures")
+
+    setTimeout(() => {
+  setErrorMessage(null)
+}, 2000)
  return
  }
 
@@ -171,6 +190,7 @@ return (
    
 {isOverlayOpen ? <QuestOverlay
 dailyQuestExists={dailyQuest !== undefined} // dailyQuest ist nicht undefined. Daily Vorhanden = True, keine daily vorhanden = false
+currentLevel={props.currentLevel}
 errorMessage={errorMessage}
 initialQuest={editingQuest}
 initialQuestType={selectedQuestType}
@@ -188,6 +208,13 @@ onSave={handleSave}
 
 <div className="DailyQuestSection">
  <div className="dailyQuestTitle">
+    <div className="questTitleIconSlot">
+  <img
+    className="dailyQuestTitleIcon"
+    src={questDailyQuestICON}
+    alt=""
+  />
+</div>
     <p>Daily Quest</p>
 </div>
 
@@ -218,7 +245,19 @@ onAddQuestClick={() => handleAddQuestClick("daily")}
 
   <div className="WeeklyQuestTitleSection">
 <div className="WeeklyQuestsTitle">
+  
+ <div className="weeklyQuestTitleLeft">
+
+  <div className="questTitleIconSlot">
+     <img
+      className="weeklyQuestTitleIcon"
+      src={questWeeklyQuestICON}
+      alt=""
+    />
+</div>
+
     <p>Quests</p>
+  </div>
     <QuestAddButton onAddQuestClick={() => handleAddQuestClick("weekly")} 
   />
 </div>

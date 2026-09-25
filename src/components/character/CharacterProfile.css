@@ -1,57 +1,102 @@
 .CharacterProfileParent{
     display: flex;
-background-color: rgb(216, 215, 214);
 height: 100%;
 }
 
 /* Left Side of CharacterProfile  */
 
 .Left_Side_CharacterProfile{
+    position: relative;
+    top: 40px;
     display: flex;
     width: 400px;
-background-color: azure;
 margin: 30px;
 }
 
+
+/* fürs erste Transparent */
 .Avatar_CharacterProfile{
-background-color: rgb(101, 101, 105);
 width: 100%;
+
 }
 
+.characterProfileBackgroundFlower{
+    position: absolute;
 
+    top: -40px;
+    left: -120px;
+
+    z-index: 3;
+}
 /* Right Side of CharacterProfile */
 
 .Right_Side_CharacterProfile{
+    position: relative;
+    top: 30px;
+    left: -40px;
     display: flex;
     flex-direction: column;
     width: 600px;
-margin: 30px;
+    margin: 30px;
 
 }
 
 /* Header Part */
 
 .Header_CharacterProfile{
+    
     display: flex;
     justify-content: space-between;
+    align-items: center;
+
+    height: 70px;
 }
 
-.User_Name_CharacterProfile{
+.User_Name_CharacterProfile {
+    position: relative;
+    top: 30px;
+    left: -20px;
+
     display: flex;
     justify-content: center;
-width: 200px;
-margin: 0px;
-font-size: 28px;
+    align-items: center;
+
+    width: 240px;
+    margin: 0;
 }
 
-.User_Level_CharacterProfile{
-     display: flex;
+.User_Name_CharacterProfile p {
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 54px;
+    font-weight: 700;
+    font-style: italic;
+
+    color: white;
+}
+
+.User_Level_CharacterProfile {
+    position: relative;
+    top: 40px;
+    left: -15px;
+    display: flex;
     justify-content: center;
-width: 200px;
-font-size: 23px;
-align-items: center;
+    align-items: center;
+
+    width: 200px;
+    font-size: 23px;
 }
 
+.User_Level_CharacterProfile p {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+
+    color: white;
+}
 
 /* MiddlePart */
 
@@ -63,27 +108,57 @@ gap: 20px;
 
 }
 
-.Bio_Part_CharacterProfile{
-      position: relative;
-background-color: rgb(90, 95, 95);
-display: flex;
-height: 130px;
-margin: 10px;
+.Bio_Part_CharacterProfile {
+    position: relative;
+    top: 30px;
+    display: flex;
+
+    width: 490px;
+    height: 100px;
+    margin: 10px;
+
+    background-color: #9FC0B6;
+
+    border-radius: 15px;
+    border: 2px solid #DDC27C;
+}
+
+.Bio_Part_CharacterProfile p {
+    margin: 0;
+
+    padding-top: 12px;
+    padding-left: 20px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+
+    color: rgb(240, 237, 237);
 }
 
 .Bio_Part_Text{
 width: 100%;
 }
 
-.profileBioTextArea{
-width: 100%;
-height: 100%;
-resize: none;
-border-style: none;
-background-color: rgb(134, 134, 131);
-font-size:20px;
-padding: 10px;
-outline: none;
+.profileBioTextArea {
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    resize: none;
+    border: none;
+    outline: none;
+
+    padding: 12px 20px;
+
+    background: transparent;
+
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+
+    color: white;
 }
 
 .Bio_Part_EditSaveButton{
@@ -93,17 +168,31 @@ right: 20px;
 
 }
 
-.Bio_Part_CharacterProfile p {
-    margin: 0px;
-    margin-top: 10px;
-    margin-left: 20px;
-    font-size: 20px;
+.BioPart_SaveButton,
+.BioPart_EditButton{
+color:white;
+border: 2px solid #DDC27C;
+background:linear-gradient(
+    #DDC27C,
+    #9FC0B6
+);
+}
+
+
+
+
+.Slots_Part_TOP button,
+.Slots_Part_Bottom button {
+    color: white;
+
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
 }
 
 .Slots_Part_CharacterProfile{
     display: flex;
     flex-direction: column;
-    background-color: rgb(103, 108, 109);
+    
     height: 300px;
     justify-content: center;
     align-items: center;
@@ -111,68 +200,119 @@ right: 20px;
 
 .Slots_Part_TOP{
 display: flex;
-width: 400px;
+width: 380px;
 height: 100px;
 justify-content: center;
 gap: 5px;
-margin: 5px;
+margin: 20px;
 }
 
 .Slots_Part_TOP button {
 width: 100%;
 border-style: none;
+background: transparent;
 }
 
 
 .Slots_Part_Bottom{
     display: flex;
-width: 400px;
+width: 380px;
 height: 100px;
 justify-content: center;
-margin: 5px;
+margin: -5px;
 gap: 5px;
+
 
 }
 
 .Slots_Part_Bottom button {
 width: 100%;
 border-style: none;
+background: transparent;
 }
 
+.Shop_Button_CharacterProfile span,
+.Friends_Button_CharacterProfile span,
+.Achievements_Button_CharacterProfile span,
+.Inventory_Button_CharacterProfile span {
+    position: relative;
+    top: 35px;
+}
 
+.Shop_Button_CharacterProfile,
+.Friends_Button_CharacterProfile,
+.Achievements_Button_CharacterProfile,
+.Inventory_Button_CharacterProfile {
+    display: flex;
+    flex-direction: column-reverse;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+}
+
+.characterShopIcon,
+.characterFriendsIcon,
+.characterAchievementIcon,
+.characterInventoryIcon {
+    position: relative;
+    top: 40px;
+    left: 10px;
+    width: 100px;
+    height: 75px;
+
+    object-fit: contain;
+}
+.characterAchievementIcon{
+   position: relative;
+    top: 40px;
+    left: -5px; 
+}
+.characterInventoryIcon{
+position: relative;
+    top: 40px;
+    left: 5px;
+}
 /* Footer Part */
 
-.Footer_Part_CharacterProfile{
+.Footer_Part_CharacterProfile {
+    position: relative;
+    left: -10px;
+    top: 10px;
 
-display: flex;
-justify-content: space-between;
-align-items: center;
-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    height: 100px;
 }
-
-
 
 .Total_Achievements_Parent{
-    background-color: rgb(137, 139, 135);
-display: flex;
-flex-direction: column;
-width: 200px;
-height: 90%;
-justify-content: center;
-align-items: center;
-font-size: 24px;
+     position: relative;
+    left: 15px;
 }
+.Total_Achievements_Parent,
+.Birthday_Parent {
+    background: transparent;
 
+    display: flex;
+    flex-direction: column;
 
+    width: 200px;
+    height: 90%;
 
-.Birthday_Parent{
-   background-color: rgb(107, 103, 103);
-display: flex;
-flex-direction: column;
-width: 200px;
-height: 90%;
-justify-content: center;
-align-items: center;
-font-size: 24px; 
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+
+    color: white;
+
+    text-align: center;
 }
 

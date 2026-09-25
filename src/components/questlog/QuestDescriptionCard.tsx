@@ -53,27 +53,27 @@ return (
 
   {descriptionRewards ? (
      <>
- <div className="rewardsSlot">
+ <div className="rewardsSlotXp">
    <img
     className="xpRewardIcon"
     src={questXpRewardsIcon}
     alt=""
   />
-  {descriptionRewards?.xp}
+  <p>{descriptionRewards?.xp}</p>
   </div>
 
 
 
- <div className="rewardsSlot">
+ <div className="rewardsSlotGems">
    <img
     className="gemsRewardIcon"
     src={questGemsRewardIcon}
     alt=""
   />
-  {descriptionRewards?.gems}
+ <p>{descriptionRewards?.gems}</p>
   </div>
 
- <div className="rewardsSlot">
+ <div className="rewardsSlotCoins">
   
       <div className="coinIconWrapper">
     <img
@@ -89,8 +89,8 @@ return (
     />
   </div>
 
-  
-  {descriptionRewards?.coins}
+  <p>{descriptionRewards?.coins}</p>
+
   </div>
 </>
 ) : null}

@@ -4,8 +4,12 @@
     justify-content: center;
     align-items: center;
     gap: 20px;
-background-color: rgb(173, 177, 176);
-border-radius: 20px;
+background: linear-gradient(
+    #070627,
+    #663A99,
+    #F8C182
+);
+border-radius: 10px;
 
 }
 
@@ -26,11 +30,13 @@ font-size: 20px;
 .MiddlePartMessage p{
 font-size: 22px;
 margin: 0px;
+color: white;
 }
 
 .BottomPartMessage p{
 font-size: 18px;
 margin: 0px;
+color: #F8C182;
 }
 
 .FooterAddQuestButton{
@@ -45,7 +51,16 @@ width: 150px;
 justify-content: center;
 align-items: center;
 border-radius: 10px;
-font-size: 15px;
-background-color: rgb(207, 207, 207);
+font-size: 20px;
+color:white;
+font-family: "Alegreya Sans",sans-serif;
+font-style: italic;
+font-weight: 500;
+background: linear-gradient(
+    90deg,
+ #D4806D,
+ #f7d66c  
 
+);
+border: 2px solid #fdfcb5;
 }

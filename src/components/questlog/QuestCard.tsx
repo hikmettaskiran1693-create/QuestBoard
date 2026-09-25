@@ -1,8 +1,9 @@
 import "./QuestCard.css"
 import type { Quest } from "../../types/Quest"
-
-
-
+import questEasyButton from "../../assets/questLogPageAssets/questEasyButton.svg"
+import questMediumButton from "../../assets/questLogPageAssets/questMediumButton.svg"
+import questHardButton from "../../assets/questLogPageAssets/questHardButton.svg"
+import questEditButton from "../../assets/questLogPageAssets/questEditButton.svg"
 
 type QuestCardProps = {
  onQuestClick: (quest: Quest) => void
@@ -38,19 +39,21 @@ function handleDeleteClick(event : React.MouseEvent<HTMLButtonElement>){ // stop
 return (
 <>
 
-
-
-
-
-
+ 
 <div className="daily-Weekly-QuestCard" onClick={handleClick}>
 
 <div className="QuestCardHeader">
 <p className="headerTitle">{props.quest.title}</p>
 
 <div className="headerButtonsRight">
-<button className="EditButton" onClick={handleEditClick}>Edit</button>
-<button className="DeleteButton" onClick={handleDeleteClick}>Del</button>
+<button className="EditButton" onClick={handleEditClick}>
+   <img
+    className="questEditButton"
+    src={questEditButton}
+    alt=""
+  /> </button>
+
+<button className="DeleteButton" onClick={handleDeleteClick}>X</button>
 </div>
 
 </div>
@@ -65,9 +68,15 @@ return (
 )
  }
  
- 
- 
- >Easy</span>
+ >
+   <img
+    className="questEasyButton"
+    src={questEasyButton}
+    alt=""
+  />
+   <span className="difficultyButtonText">Easy</span>
+   
+   </span>
 
 
 
@@ -78,8 +87,15 @@ return (
 )
  }
   
-  
-  >Medium</span>
+  >
+      <img
+    className="questMediumButton"
+    src={questMediumButton}
+    alt=""
+  />
+   <span className="difficultyButtonText">Medium</span>
+   
+   </span>
 
 
 
@@ -91,8 +107,14 @@ return (
 )
  }
    
-   
-   >Hard</span>
+   >
+            <img
+    className="questHardButton"
+    src={questHardButton}
+    alt=""
+  />
+      <span className="difficultyButtonText">Hard</span>
+      </span>
 </div>
 
 

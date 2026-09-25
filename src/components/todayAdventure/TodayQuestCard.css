@@ -197,23 +197,41 @@ font-style: italic;
 font-weight: 700;
 }
 
-.QuestName{
+.QuestName {
     position: absolute;
-width: 260px;
-top: -210px;
-left: 15px;
-}
-.QuestName p{
-display: flex;
-margin: 0px;
-height: 50px;
-font-size: 32px;
-padding-left: 10px;
-align-items: center;
 
-color: white; 
-font-family: "Alegreya Sans",sans-serif;
-font-weight: 600;
+    width: 260px;
+    height: 66px;
+
+    top: -220px;
+    left: -5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.QuestName p {
+    margin: 0;
+
+    width: 100%;
+
+    font-size: 24px;
+    line-height: 1;
+
+    color: white;
+    font-family: "Alegreya Sans", sans-serif;
+    font-weight: 600;
+
+    text-align: center;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .QuestInfosPartOne{

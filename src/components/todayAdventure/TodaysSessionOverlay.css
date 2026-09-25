@@ -18,15 +18,27 @@
     flex-direction: column;
   width: 1000px;
   min-height: 500px;
-  background-color: rgb(172, 170, 173);
+  background: linear-gradient(
+    #8B6DA2,
+    #F7C48C
+  );
    border-radius: 15px;
 }
 
-.header{
+.todaySessionHeader{
 display: flex;
+justify-content: center;
+height: 100px;
 }
 
-.headerLine{
+.todaySessionHeader p {
+  color: #F7C48C;
+  font-size: 44px;
+  font-family: "Cormorant Garamond", sans-serif;
+  font-weight: 700;
+}
+
+.todaySessionHeaderLine{
   display: flex;
 
 }
@@ -49,6 +61,16 @@ height: 200px;
 gap: 10px;
 }
 
+
+.todaysSessionDurationTimes:not(.todaysSessionDurationTimesActive){
+background: linear-gradient(
+  #F7C48C,
+  #8B6DA2
+);
+color: white;
+border: 2px solid #8B6DA2;
+}
+
 .todaysSessionDurationTimes{
 height: 100%;
 width: 200px;
@@ -57,8 +79,10 @@ border-style: none;
 }
 
 .todaysSessionDurationTimesActive{
-background-color: rgb(51, 51, 51);
-color:rgb(235, 235, 235)
+  border: 2px solid #D78982;
+background-color: rgb(245, 185, 230);
+color:rgb(0, 0, 0)
+
 }
 
 .footerTodaysSession{
@@ -70,11 +94,23 @@ justify-content: center;
 }
 
 .ContinueSessionButton{
+  background: linear-gradient(
+    #D78982,
+    #F1C48F
+  );
 width: 300px;
 border-radius: 10px;
+border-style: none;
+border: 2px solid #D78982;
 }
 
 .BackSessionButton{
+   background: linear-gradient(
+    #5847B6,
+    #F1C48F
+  );
 width: 300px;
 border-radius: 10px;
+border-style: none;
+border: 2px solid #5847B6;
 }

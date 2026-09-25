@@ -2,6 +2,13 @@ import { useState, type Dispatch, type SetStateAction} from 'react'
 import "./CharacterProfile.css"
 import { shopItems } from "../../data/shopItems"
 
+import characterProfileBackgroundFlower from "../../assets/characterPageAssets/characterProfileBackgroundFlower.svg"
+
+import characterAchievementIcon from "../../assets/characterPageAssets/characterAchievementIcon.svg"
+import characterInventoryIcon from "../../assets/characterPageAssets/characterInventoryIcon.svg"
+import characterFriendsIcon from "../../assets/characterPageAssets/characterFriendsIcon.svg"
+import characterShopIcon from "../../assets/characterPageAssets/characterShopIcon.svg"
+
 type CharacterProfileProps = {
 onShopButtonClick: () => void  // callback Prop, für die Verbindung zwischen Shop und CharacterProfile
 onFriendsButtonClick : () => void
@@ -44,7 +51,15 @@ const profileBanner = shopItems.find((shopItem) =>
 
     <div className="Left_Side_CharacterProfile">
 
-        <div className="Avatar_CharacterProfile"></div>
+        <div className="Avatar_CharacterProfile">
+         <img
+  className="characterProfileBackgroundFlower"
+  src={characterProfileBackgroundFlower}
+  alt=""
+/>
+
+
+        </div>
 
     </div>
 
@@ -102,13 +117,41 @@ const profileBanner = shopItems.find((shopItem) =>
             <div className="Slots_Part_CharacterProfile">
 
                 <div className="Slots_Part_TOP">
-                    <button className="Shop_Button_CharacterProfile" onClick={props.onShopButtonClick}>SHOP</button>
-                    <button className="Friends_Button_CharacterProfile" onClick={props.onFriendsButtonClick}>FRIENDS</button>
-                    <button className="Achievements_Button_CharacterProfile" onClick={props.onAchievementsButtonClick}>ACHIEVEMENT</button>
+                    <button className="Shop_Button_CharacterProfile" onClick={props.onShopButtonClick}>
+                        <img
+                        className="characterShopIcon"
+                        src={characterShopIcon}
+                        alt=""
+                        />
+                        <span>SHOP</span>
+                        </button>
+                    <button className="Friends_Button_CharacterProfile" onClick={props.onFriendsButtonClick}>
+                        <img
+                        className="characterFriendsIcon"
+                        src={characterFriendsIcon}
+                        alt=""
+                        />
+                        <span>FRIENDS</span>
+                        </button>
+                    <button className="Achievements_Button_CharacterProfile" onClick={props.onAchievementsButtonClick}>
+                        <img
+                        className="characterAchievementIcon"
+                        src={characterAchievementIcon}
+                        alt=""
+                        />
+                        <span>ACHIEVEMENT</span>
+                        </button>
                 </div>
                 
                 <div className="Slots_Part_Bottom">
-                    <button className="Inventory_Button_CharacterProfile" onClick={props.onInventoryButtonClick}>INVENTORY</button>
+                    <button className="Inventory_Button_CharacterProfile" onClick={props.onInventoryButtonClick}>
+                        <img
+                        className="characterInventoryIcon"
+                        src={characterInventoryIcon}
+                        alt=""
+                        />
+                        <span>INVENTORY</span>
+                        </button>
                     <button className="QuestHistory_Button_CharacterProfile" onClick={props.onQuestHistoryButtonClick}>QUEST HISTORY</button>
                     <button className="Character_Button_CharacterProfile" onClick={props.onCharacterButtonClick}>CHARACTER</button>
                 </div>

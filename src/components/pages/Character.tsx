@@ -9,6 +9,8 @@ import QuestHistoryOverlay from '../character/QuestHistoryOverlay'
 import CharacterOverlay from '../character/CharacterOverlay'
 import type { ShopItem } from "../../types/ShopItem"
 
+import characterProfileCard from "../../assets/characterPageAssets/characterProfileCard.svg"
+
 type CharacterPageProps = {
 coins : number
 gems: number
@@ -165,6 +167,14 @@ onCharacterXButtonClick={handleCloseOverlay}
 
     
     <div className="CharacterPageParent">
+
+{/* Der Hintergrund der Card */}
+<img
+  className="characterProfileCard"
+  src={characterProfileCard}
+  alt=""
+/>
+
 
 <div className="LeftSideCharacterPageParent">
 <CharacterProfile  

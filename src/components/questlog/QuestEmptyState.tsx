@@ -33,7 +33,7 @@ return (
 
 <div className="EmptyStateMessage">
 
-<div className="questEmptyStateHeader">ICON</div>
+<div className="questEmptyStateHeader"></div>
 
 <div className="middleMessage">
 <div className="MiddlePartMessage"><p>{props.title}</p></div>

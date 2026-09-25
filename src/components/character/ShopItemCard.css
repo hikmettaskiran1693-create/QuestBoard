@@ -1,10 +1,15 @@
 .ShopItemCardOuterBox{
-width: 350px;
-display: flex;
-gap: 10px;
-justify-content: center;
-background-color: rgb(181, 182, 182);
-padding: 5px;
+    width: 350px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #DAD4BE;
+    border: 2px solid #000000;
+
+    padding: 4px;
+    box-sizing: border-box;
 }
 
 
@@ -16,47 +21,72 @@ align-items: center;
 
 .ShopItemLeftPart_AVATAR{
     display: flex;
-   background-color: rgb(128, 133, 133);
+    background-color: #56664D;
+
     width: 120px;
-   height: 130px;
-   justify-content: center;
-   align-items: center;
+    height: 120px;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .ShopItem_RightPart{
-   width: 170px;
-   display: flex;
-   flex-direction: column;
-   gap: 10px;
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
 }
+
 
 .ShopItem_RightPart p {
    margin: 0px;
+   color: white;
 }
 
 .RightPartPriceSection{
-   display: flex;
-   background-color: rgb(168, 168, 168);
-   height: 40px;
-   justify-content: center;
-   align-items: center;
+   background: linear-gradient(
+      #7E4645,
+      #69453E
+   );
+    position: relative;
+
+    display: flex;
+
+    height: 30px;
+
+    justify-content: center;
+    align-items: center;
 }
 
+
+
 .RightPartPriceSection p {
-   font-size: 24px;
+   position: absolute;
+
+   top: 5px;
+   z-index: 1;
+
+   font-size: 20px;
+   color: white;
 }
 
 .RightPartRarityNameSection{
-display: flex;
-height: 30px;
-gap: 10px;
-overflow: hidden;
-white-space: nowrap;
-text-overflow: ellipsis;
+    display: flex;
+
+    height: 22px;
+    gap: 5px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .RP_RaritySection{
-background-color: rgb(163, 162, 161);
+background: transparent;
 display: flex;
 width: 40px;
 justify-content: center;
@@ -64,27 +94,101 @@ align-items: center;
 }
 
 .RP_NameSection{
-background-color: rgb(149, 151, 153);
+background-color: #627944;
 display: flex;
-width: 120px;
+width: 125px;
 padding-left: 5px;
 align-items: center;
 }
 
 .RightPartDescriptionSection{
-background-color: rgb(122, 124, 124);
-display: flex;
-height: 50px;
-font-size: 14px;
-padding-left: 5px;
-overflow: hidden;
+    background-color: #59644F;
+
+    display: flex;
+
+    height: 58px;
+
+    font-size: 12px;
+    padding-left: 5px;
+
+    overflow: hidden;
 }
 
-/* Maximal 3 Zeilen sind sichtbar, rest wir abgeschnitten. */
+/* Maximal 3 Zeilen sind sichtbar, rest wird abgeschnitten. */
 .RightPartDescriptionSection p {   
     display: -webkit-box;
     -webkit-box-orient: vertical;
     line-clamp: 3;
     -webkit-line-clamp: 3;
     overflow: hideen;
+    color: white;
 }
+
+
+/* das jeweilige design je nach rarity */
+
+.shopRaritySymbol {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.ShopItemCard--traveller {
+    --rarity-color: #E4D589;
+    --rarity-glow: rgba(228, 213, 137, 0.7);
+}
+
+.ShopItemCard--common {
+    --rarity-color: #929397;
+    --rarity-glow: rgba(146, 147, 151, 0.45);
+}
+
+.ShopItemCard--rare {
+    --rarity-color: #8BB5BC;
+    --rarity-glow: rgba(139, 181, 188, 0.55);
+}
+
+.ShopItemCard--golden {
+    --rarity-color: #D9B24C;
+    --rarity-glow: rgba(217, 178, 76, 0.8);
+}
+
+.ShopItemCard--legendary {
+    --rarity-color: #9478BB;
+    --rarity-glow: rgba(148, 120, 187, 0.85);
+}
+
+.ShopItemCard .ShopItemLeftPart_AVATAR {
+    border: 3px solid var(--rarity-color);
+}
+
+/* Rarity Symbol Glow */
+.ShopItemCard .shopRaritySymbol {
+    filter:
+        drop-shadow(0 0 4px var(--rarity-glow))
+        drop-shadow(0 0 7px var(--rarity-glow));
+}
+
+.ShopItemCard .RP_NameSection {
+    border: 1px solid var(--rarity-color);
+}
+
+.ShopItemCard--golden .RP_NameSection,
+.ShopItemCard--legendary .RP_NameSection {
+    box-shadow:
+        0 0 6px var(--rarity-glow),
+        inset 0 0 4px var(--rarity-glow);
+}
+
+.ShopItemCard--golden .ShopItemLeftPart_AVATAR,
+.ShopItemCard--legendary .ShopItemLeftPart_AVATAR {
+    box-shadow:
+        0 0 8px var(--rarity-glow);
+}
+
+.ShopItemCard--golden .RP_NameSection,
+.ShopItemCard--legendary .RP_NameSection {
+    position: relative;
+}
+

@@ -1,0 +1,24 @@
+<svg width="186" height="114" viewBox="0 0 186 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="22.5" y="22.5" width="140" height="67" rx="10.5" fill="#E5DBC8" stroke="#D0C8B8"/>
+<g filter="url(#filter0_g_429_2267)">
+<rect x="25" y="25" width="136" height="64" rx="12" stroke="#927D51" stroke-width="2"/>
+</g>
+<line x1="22" y1="45" x2="163" y2="45" stroke="#D0C8B8" stroke-width="2"/>
+<line x1="22" y1="50" x2="163" y2="50" stroke="#948D7E" stroke-width="2"/>
+<line x1="49" y1="22" x2="49" y2="90" stroke="#D0C8B8" stroke-width="2"/>
+<line x1="54" y1="22" x2="54" y2="90" stroke="#666053" stroke-width="2"/>
+<line x1="133" y1="22" x2="133" y2="90" stroke="#D0C8B8" stroke-width="2"/>
+<line x1="128" y1="22" x2="128" y2="90" stroke="#7E7258" stroke-width="2"/>
+<rect x="82.5" y="40.5" width="20" height="15" stroke="#4A3C1F" stroke-width="3"/>
+<defs>
+<filter id="filter0_g_429_2267" x="0" y="0" width="186" height="114" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="1359" />
+<feDisplacementMap in="shape" scale="48" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_429_2267">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

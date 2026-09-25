@@ -38,9 +38,9 @@ return (
 
 <div className="TodaysAdventureSessionOverlay">
 
-<div className="header">
+<div className="todaySessionHeader">
     <p>Choose Todays Session duration</p>
-    <div className="headerLine"></div>
+    <div className="todaySessionHeaderLine"></div>
 </div>
 
 <div className="MiddlePartParent">

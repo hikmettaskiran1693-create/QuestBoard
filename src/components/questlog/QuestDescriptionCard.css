@@ -1,9 +1,18 @@
 .descriptionPanel{
     display: flex;
     flex-direction: column;
-    background-color: rgb(215, 212, 223);
     height: 100%;
     
+    background: rgba(30, 20, 55, 0.35);
+backdrop-filter: blur(3px);
+-webkit-backdrop-filter: blur(10px);
+    border: 4px solid;
+border-image: linear-gradient(
+  to bottom,
+  #663a99,
+  #f8c182
+) 1;
+box-shadow: 0 0 30px rgba(248, 193, 130, 0.6);
 }
 
 
@@ -20,31 +29,20 @@ flex: 4;
 .descriptionHeader {
     display: flex;
     flex-direction: column;
-    font-size: 20px;
     height: 100px;
-    padding-left: 20px;
-    padding-top: 10px;
-    gap:10px;
+    padding: 30px;
+    
 
 }
-.descriptionHeader h3{
-    font-size: 30px;
-}
 
-.descriptionHeader h4{
-    font-size: 15px;
-}
 
 .descriptionPanelDetails {
 
-padding-left: 10px;
+padding-left: 30px;
 padding-top: 10px;
 
 }
 
-.descriptionPanelDetails h3{
-    font-size: 25px;
-}
 
 
 .descriptionPanelRewards {
@@ -71,7 +69,7 @@ padding-top: 10px;
 
 
 .rewardSlots{
-    background-color: rgb(92, 94, 93);
+
  display: flex;
  flex-direction: row;
  gap: 20px;
@@ -79,6 +77,18 @@ padding-top: 10px;
    align-items: center;
    padding-left: 10px;
  
+     background: rgba(30, 20, 55, 0.35);
+backdrop-filter: blur(3px);
+-webkit-backdrop-filter: blur(10px);
+border-radius: 10px;
+
+    border: 2px solid;
+border-image: linear-gradient(
+  90deg,
+  #663a99,
+  #f8c182
+) 1;
+box-shadow: 0 0 30px rgba(248, 193, 130, 0.6);
 
 
 }
@@ -89,7 +99,7 @@ padding-top: 10px;
      flex-direction: column;
     align-items: center;
     justify-content: center;
- background-color: rgb(228, 228, 228);
+
   width:60px;
  height:60px;
 }
@@ -102,7 +112,30 @@ padding-top: 10px;
 .descriptionPanelRewards h3,
 .descriptionPanelDetails h3 {
   margin: 0;
+  color:white;
 }
+
+.descriptionHeader h3{
+    font-family: "Alegreya Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.descriptionHeader h4{
+     font-family: "Alegreya Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #FFF5AD;
+}
+
+.descriptionPanelDetails h3{
+font-family: "Inter", sans-serif;
+font-size: 22px;
+font-style: italic;
+font-weight: 0;
+}
+    
+
 
 .readyButtonSection{
     display: flex;
@@ -116,7 +149,7 @@ padding-top: 10px;
 }
 
 .coinsRewardIcon {
-    width: 35px;
+    width: 45px;
     height: 60px;
 }
 
@@ -140,7 +173,64 @@ padding-top: 10px;
 }
 
 .gemsRewardIcon {
-    width: 35px;
+    width: 45px;
     height: 60px;
 }
 
+.rewardSlots p{
+margin: 0;
+border-radius: 3px;
+background: rgba(255, 255, 255, 0.6);
+backdrop-filter: blur(12px);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+color: white;
+font-weight: 700;
+font-family: "Inter",sans-serif;
+
+}
+
+.rewardsSlotXp,
+.rewardsSlotGems,
+.rewardsSlotCoins {
+  position: relative;
+}
+
+.rewardsSlotXp{
+ background-color: #5F3791;
+     display: flex;
+     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  width:60px;
+ height:60px;
+}
+
+.rewardsSlotGems{
+ background-color: #A07090;
+     display: flex;
+     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  width:60px;
+ height:60px;
+}
+
+.rewardsSlotCoins{
+ background-color: #F6BF83;
+     display: flex;
+     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  width:60px;
+ height:60px;
+}

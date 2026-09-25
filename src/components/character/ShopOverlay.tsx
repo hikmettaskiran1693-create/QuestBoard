@@ -4,6 +4,33 @@ import ShopItemCard from "./ShopItemCard"
 import { shopItems } from "../../data/shopItems"
 import type { ShopItem } from "../../types/ShopItem"
 
+import shopCategorieActive from "../../assets/characterPageAssets/characterPageShopAssets/shopCategorieActive.svg"
+import shopCategorieSelector from "../../assets/characterPageAssets/characterPageShopAssets/shopCategorieSelector.svg"
+
+import shopCloudLeftBtm from "../../assets/characterPageAssets/characterPageShopAssets/shopCloudLeftBtm.svg"
+import shopCloudLeftTop from "../../assets/characterPageAssets/characterPageShopAssets/shopCloudLeftTop.svg"
+import shopCloudRightMid from "../../assets/characterPageAssets/characterPageShopAssets/shopCloudRightMid.svg"
+
+import shopHangerLeftFirst from "../../assets/characterPageAssets/characterPageShopAssets/shopHangerLeftFirst.svg"
+import shopHangerLeftSecond from "../../assets/characterPageAssets/characterPageShopAssets/shopHangerLeftSecond.svg"
+import shopHangerRightFirst from "../../assets/characterPageAssets/characterPageShopAssets/shopHangerRightFirst.svg"
+import shopHangerRightSecond from "../../assets/characterPageAssets/characterPageShopAssets/shopHangerRightSecond.svg"
+
+import shopLampAsset from "../../assets/characterPageAssets/characterPageShopAssets/shopLampAsset.svg"
+
+import shopLeftArrow from "../../assets/characterPageAssets/characterPageShopAssets/shopLeftArrow.svg"
+import shopRightArrow from "../../assets/characterPageAssets/characterPageShopAssets/ShopRightArrow.svg"
+
+import shopOrnamentsLeftBtm from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsLeftBtm.svg"
+import shopOrnamentsLeftTop from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsLeftTop.svg"
+import shopOrnamentsMidBtm from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsMidBtm.svg"
+import shopOrnamentsMidTop from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsMidTop.svg"
+import shopOrnamentsRightBtm from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsRightBtm.svg"
+import shopOrnamentsRightTop from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsRightTop.svg"
+
+import shopOwnerTalkTag from "../../assets/characterPageAssets/characterPageShopAssets/shopOwnerTalkTag.svg"
+import shopRightCardShowcase from "../../assets/characterPageAssets/characterPageShopAssets/shopRightCardShowcase.svg"
+import shopTitleBanner from "../../assets/characterPageAssets/characterPageShopAssets/shopTitleBanner.svg"
 
 type ShopOverlayProps = {
 onShopXButtonClick: () => void  // Shop schließen mit "X"
@@ -85,9 +112,6 @@ useEffect(() => {
 }, [purchaseMessage])
 
 
-
-
-
 // für die Speicherung des current Shopitems für die Anzeige Rechts.
 const [selectedShopItem, setSelectedShopItem]=useState<ShopItem | null>(null)
 
@@ -160,11 +184,69 @@ return (
 
 <div className="ShopOverlay_Overlay">
 
+<img
+  className="shopCloudLeftTop"
+  src={shopCloudLeftTop}
+  alt=""
+/>
+
+<img
+  className="shopCloudLeftBtm"
+  src={shopCloudLeftBtm}
+  alt=""
+/>
+
+<img
+  className="shopCloudRightMid"
+  src={shopCloudRightMid}
+  alt=""
+/>
+
+
+{/* RESTLICHE DEKO ASSETS */}
+
+<img
+  className="shopHangerLeftFirst"
+  src={shopHangerLeftFirst}
+  alt=""
+/>
+
+<img
+  className="shopHangerLeftSecond"
+  src={shopHangerLeftSecond}
+  alt=""
+/>
+
+<img
+  className="shopHangerRightFirst"
+  src={shopHangerRightFirst}
+  alt=""
+/>
+
+<img
+  className="shopHangerRightSecond"
+  src={shopHangerRightSecond}
+  alt=""
+/>
+
+<img
+  className="shopLampAsset"
+  src={shopLampAsset}
+  alt=""
+/>
+
+
+
 {/* der Header Part vom Shop (OBEN)*/}
 <div className="ShopOverlayHeaderParent">
 <div className="ShopOverlayHeaderMiddle">    
+    <img
+  className="shopTitleBanner"
+  src={shopTitleBanner}
+  alt=""
+/>
 <div className="ShopTitleOverlay">
-    <p>SHOP</p>
+    <p>Guild Shop</p>
 </div>
 </div> 
 
@@ -174,14 +256,64 @@ return (
 </div>
 </div>
 </div>
+
+
 {/*  der Part Unterm Header mit dem Jeweiligen Shop sections */}
 <div className="UnderHeaderShopOverlay">     
 
+    <img
+  className="shopCategorieSelector"
+  src={shopCategorieSelector}
+  alt=""
+/>
+
 {/* () => das Zeichen bedeutet. CallbackFunktion. = damit die Funktion erst wenn geklickt wurde ausgeführt wird! */}
 <div className="ShopOverlayCategorieButtons">
-    <button className="AvatarsButton" onClick={() => handleShopCategoryChange("avatar")}>Avatar</button>  
-    <button className="TitlesButton" onClick={() => handleShopCategoryChange("title")}>Title</button>
-    <button className="BannersButton" onClick={() =>handleShopCategoryChange("banner")}>Banner</button>
+    <button className={"AvatarsButton" +
+    (currentShopCategory === "avatar"
+        ? " ShopCategoryButtonActive"
+        : "" )
+    }
+     onClick={() => handleShopCategoryChange("avatar")}>
+        <img
+        className="shopCategorieActive"
+        src={shopCategorieActive}
+       alt=""
+       />
+
+     <span>Avatar</span>
+     </button>  
+
+
+    <button className={"TitlesButton" +
+(currentShopCategory === "title"
+    ? " ShopCategoryButtonActive"
+    : "")
+     } 
+    onClick={() => handleShopCategoryChange("title")}>
+
+        <img
+        className="shopCategorieActive"
+        src={shopCategorieActive}
+       alt=""
+       />
+       <span>Title</span>
+        </button>
+
+    <button className={"BannersButton" +
+( currentShopCategory === "banner" 
+    ? " ShopCategoryButtonActive"
+    : "")
+    }
+    onClick={() =>handleShopCategoryChange("banner")}>
+
+        <img
+        className="shopCategorieActive"
+        src={shopCategorieActive}
+       alt=""
+       />
+       <span>Banner</span>
+        </button>
 </div>
 </div>
 
@@ -195,8 +327,54 @@ return (
     <button className='LS_LeftArrowButton'
      onClick={handlePreviousCatalogPage}
       disabled={currentItemsCatalogPage === 0}
-      > - </button>
+      > 
+        <img
+    className="shopLeftArrow"
+    src={shopLeftArrow}
+    alt=""
+  />
+      </button>
     </div>
+
+
+  <div className="ShopItemsCatalogParent">
+  
+  <img
+  className="shopOrnamentsLeftTop"
+  src={shopOrnamentsLeftTop}
+  alt=""
+  />
+
+<img
+  className="shopOrnamentsLeftBtm"
+  src={shopOrnamentsLeftBtm}
+  alt=""
+/>
+
+<img
+  className="shopOrnamentsMidTop"
+  src={shopOrnamentsMidTop}
+  alt=""
+/>
+
+<img
+  className="shopOrnamentsMidBtm"
+  src={shopOrnamentsMidBtm}
+  alt=""
+/>
+
+<img
+  className="shopOrnamentsRightTop"
+  src={shopOrnamentsRightTop}
+  alt=""
+/>
+
+<img
+  className="shopOrnamentsRightBtm"
+  src={shopOrnamentsRightBtm}
+  alt=""
+/>
+
 
     <div className="LeftSide_ItemsCatalogLeft">
        
@@ -224,23 +402,37 @@ return (
 
 
     </div>
+    </div>
+
+
+
     <div className="LeftSide_RightArrow">
         <button className='LS_RightArrowButton'
          onClick={handleNextCatalogPage} 
          disabled={currentItemsCatalogPage === totalCatalogPages - 1}
-         >-</button>
+         >
+              <img
+    className="shopRightArrow"
+    src={shopRightArrow}
+    alt=""
+  />
+         </button>
     </div>
 </div>
 
+
 {/* Right Side Of the MiddlePart */}
     <div className="MiddlePart_RightSide">
+
     <div className="RightSide_ItemBanner">
         <div className="RightSide_ItemBanner_ItemName">
             {selectedShopItem?.name}
         </div>
+
         <div className="RightSide_ItemBanner_ItemImage">
             <div className="IMAGE_ITEMSHOWCASE">IMAGE</div>
         </div>
+
         <div className="RightSide_ItemBanner_ItemDescription">
             <div className="RightSide_ItemBanner_ItemDescriptionRarity">
             <p>{selectedShopItem?.rarity}</p>
@@ -252,7 +444,9 @@ return (
         </div>
     </div>
 
+
     <div className="RightSide_ItemBanner_FunctionButton">
+
 {/* FehlerMeldungsBereich */}
 {purchaseMessage !== null && (
   <p className='purchaseMessageStyle'>{purchaseMessage}</p>
@@ -306,30 +500,34 @@ props.isItemDefault(selectedShopItem)
  )
 }
 
-
-
-
-
-
-
-
-
-
-
         
     </div>
     </div>
 </div>
 
+
 {/* Footer Bereich des Shops */}
 <div className="FooterPartShopOverlay">
 
-<div className="TextPartFooterPart">
-    <p>Welcome to the guild Shop Traveler, feel free to poke around.
-    </p>
-    {/* <p>perhaps you will find thy hearts true desire! Do not get lost!</p> */}
-</div>
+    <div className="ShopOwnerTag">
 
+        <img
+            className="shopOwnerTalkTag"
+            src={shopOwnerTalkTag}
+            alt=""
+        />
+
+        <span className="ShopOwnerName">
+            Pyroa
+        </span>
+
+    </div>
+
+    <div className="TextPartFooterPart">
+        <p>
+            Welcome to the guild Shop Traveler, feel free to poke around.
+        </p>
+    </div>
 
 </div>
 

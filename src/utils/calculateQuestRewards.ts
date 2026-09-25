@@ -1,6 +1,7 @@
 import type { Quest } from "../types/Quest"
+import type { QuestDraft } from "../types/QuestDraft"
 
-export function calculateRewardsFromQuest (quest:Quest, currentLevel:number){  // für Rewards
+export function calculateRewardsFromQuest (quest:Quest | QuestDraft, currentLevel:number){  // für Rewards
 let xp = 0 // Das zurückgegeben wird nach einer Quest
 let coins = 0 // ""
 let gems = 0  // ""

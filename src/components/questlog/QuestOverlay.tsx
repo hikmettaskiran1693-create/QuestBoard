@@ -3,6 +3,16 @@ import "./QuestOverlay.css"
 import type { QuestDraft } from "../../types/QuestDraft"
 import type { Quest } from "../../types/Quest"
 import type { QuestType } from '../../types/QuestType'
+import { calculateRewardsFromQuest } from "../../utils/calculateQuestRewards"
+
+import questXpRewardsIcon from "../../assets/questLogPageAssets/questXpRewardsIcon.svg"
+import questGemsRewardIcon from "../../assets/questLogPageAssets/questGemsRewardIcon.svg"
+import questCoinsRewardIcon from "../../assets/questLogPageAssets/questCoinsRewardIcon.svg"
+import questCoinsRewardFill from "../../assets/questLogPageAssets/questCoinsRewardFill.svg"
+
+import overlayCancelButton from "../../assets/questLogPageAssets/overlayCancelButton.svg"
+import overlayIcon from "../../assets/questLogPageAssets/overlayIcon.svg"
+import overlaySaveButton from "../../assets/questLogPageAssets/overlaySaveButton.svg"
 
 type QuestOverlayProps = {
 
@@ -12,7 +22,7 @@ onSave: (questDraft: QuestDraft) => void
 onCancel: () => void
 errorMessage: string | null
 dailyQuestExists: boolean
-
+currentLevel:number
 }
 
 function questToDraft(quest: Quest | null,
@@ -62,6 +72,12 @@ const todaysDay = new Date().getDay()  // den heutigen WochenTag kriegen
 const remainingDaysOfWeek = todaysDay=== 0 ? 1 : 8 - todaysDay // Berechnung der verfügbaren Rest WochenTage für die Quest
 
 
+const previewRewards = calculateRewardsFromQuest(
+  questDraft,
+  props.currentLevel
+)
+
+
 return (
 
 <>
@@ -69,7 +85,14 @@ return (
 
 <div className="questLogOverlay">
 
-<div className="header">
+<div className="overlayHeader">
+
+  <img
+    className="overlayIcon"
+    src={overlayIcon}
+    alt=""
+  />
+
     <p>Create New Adventure</p>
     <div className="headerLine"></div>
 </div>
@@ -202,10 +225,11 @@ return (
  >weekly</button>
 </div>
 
-<div className="errorMessagePop">
-  {props.errorMessage ? <p>{props.errorMessage}</p> : null}
-
-</div>
+{props.errorMessage ? (
+  <div className="errorMessagePop">
+    <p>{props.errorMessage}</p>
+  </div>
+) : null}
 
    </div>
  </div>
@@ -327,9 +351,50 @@ onClick={() =>
 </div>
 
  <div className="rightSide-Rewards-Slots">
-  <div className="XP"></div>
-  <div className="gems"></div>
-  <div className="coins"></div>
+
+  {/* XP */}
+  <div className="XP">
+    <img
+      className="overlayXpRewardIcon"
+      src={questXpRewardsIcon}
+      alt=""
+    />
+    <p>{previewRewards.xp}</p>
+  </div>
+
+
+  {/* GEMS */}
+  <div className="gems">
+    <img
+      className="overlayGemsRewardIcon"
+      src={questGemsRewardIcon}
+      alt=""
+    />
+    <p>{previewRewards.gems}</p>
+  </div>
+
+
+  {/* COINS */}
+  <div className="coins">
+
+    <div className="overlayCoinIconWrapper">
+      <img
+        className="overlayCoinsRewardIcon"
+        src={questCoinsRewardIcon}
+        alt=""
+      />
+
+      <img
+        className="overlayCoinsRewardFill"
+        src={questCoinsRewardFill}
+        alt=""
+      />
+    </div>
+
+    <p>{previewRewards.coins}</p>
+
+  </div>
+
 </div>
 </div>
 
@@ -338,11 +403,30 @@ onClick={() =>
 <div className="footerButtons">
 
 <div className="Cancel-Button">
-    <button onClick={props.onCancel}>cancel</button>
+    <button onClick={props.onCancel}>
+      
+          <img
+      className="overlayCancelButton"
+      src={overlayCancelButton}
+      alt=""
+    />
+      
+      
+      <span>cancel</span>
+      </button>
 </div>
 
 <div className="Save-Button">
-    <button onClick={handleSave}>save</button>
+    <button onClick={handleSave}>
+      
+          <img
+      className="overlaySaveButton"
+      src={overlaySaveButton}
+      alt=""
+    />
+    
+      <span>save</span>
+      </button>
 </div>
 
 

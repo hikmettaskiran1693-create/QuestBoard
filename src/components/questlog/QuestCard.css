@@ -1,11 +1,20 @@
 .daily-Weekly-QuestCard {
-   
+     position: relative;
     display: flex;
     flex-direction: column;
-background-color: rgb(161, 160, 160);
+background: rgba(30, 20, 55, 0.35);
+backdrop-filter: blur(3px);
+-webkit-backdrop-filter: blur(10px);
 width: 100%;
 height: 164px;
 padding: 10px;
+border: 4px solid;
+border-image: linear-gradient(
+  90deg,
+  #f8c182,
+  #663a99
+) 1;
+box-shadow: 0 0 12px rgba(248, 193, 130, 0.6);
 }
 
 
@@ -18,38 +27,53 @@ padding: 10px;
 
 .headerButtonsRight{
     display: flex;
-    gap: 5px;
+    gap: 15px;
     padding-right: 5px;
     padding-top: 5px;
 }
 
 .EditButton {
-    border-radius: 24px;
-    border-style: none;
+    position: relative;
+  background: transparent;
+  border: none;
     display: flex;
     height: 20px;
     width:30px;
     justify-content: center;
     align-items: center;
-    font-size: 10px;
      
 }
 
 .DeleteButton{
- border-radius: 24px;
     border-style: none;
     display: flex;
     height: 20px;
     width:30px;
     justify-content: center;
     align-items: center;
-    font-size: 10px;
+    font-size: 19px;
+    font-weight: 700;
+      background: linear-gradient(
+    90deg,
+    #ffc37e,
+    #fefeff
+  );
+    -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+
 }
 
 
+
+
 .daily-Weekly-QuestCard p {
-   font-size: 20px;
+   font-size: 24px;
    margin: 0;
+   color: #FFFBDB;
+   font-family: "Alegreya Sans", sans-serif;
+
 }
 
 
@@ -67,10 +91,23 @@ padding: 10px;
     flex: 1;
 }
 
+.difficultyButtonText {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.EasyButton,
+.MediumButton,
+.HardButton {
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 18px;
+}
 
 .EasyButton {
     display: flex;
-background-color: rgb(238, 238, 238);
 justify-content: center;
 align-items: center;
 flex: 1;
@@ -80,7 +117,7 @@ flex: 1;
     display: flex;
     justify-content: center;
 align-items: center;
-background-color: rgb(238, 238, 238);
+
 flex: 1;
 }
 
@@ -88,19 +125,49 @@ flex: 1;
     display: flex;
     justify-content: center;
 align-items: center;
-background-color: rgb(238, 238, 238);
+
 flex: 1;
 }
 
 
+.questEditButton{
+position: absolute;
+z-index: 0;
+width: 50px;
+
+}
+
+
+.questEasyButton{
+position: absolute;
+z-index: 0;
+width: 180px;
+}
+
+.questMediumButton{
+position: absolute;
+z-index: 0;
+width: 180px;
+}
+
+.questHardButton{
+position: absolute;
+z-index: 0;
+width: 180px;
+}
+
+
+
+
+
 .EasyButtonActive{
-background-color: rgb(67, 220, 20);
+color: white;
 }
 
 .MediumButtonActive{
-background-color: gold;
+color: white;
 }
 
 .HardButtonActive{
-background-color: crimson;
+color: white;
 }
