@@ -23,3 +23,36 @@ height: 90%;
     width: 1100px;
     height: auto;
 }
+
+
+@media (min-width: 1800px) and (min-height: 1050px) {
+
+    /* CHARACTER-PROFIL */
+    .CharacterPageParent {
+        width: 1000px;
+        margin-inline: auto;
+
+        position: relative;
+        top: 85px;
+        left: -250px;
+
+        zoom: 1.08;
+    }
+
+
+    /* SHOP + INVENTORY */
+    .ShopOverlay_Overlay,
+    .InventoryOverlay_Overlay {
+        zoom: 1.08;
+    }
+
+
+    /* KLEINERE OVERLAYS */
+    .FriendsOverlay_Overlay,
+    .AchievementOverlay_Overlay,
+    .QuestHistoryOverlay_Overlay,
+    .CharacterOverlay_Overlay {
+        zoom: 1.15;
+    }
+
+}

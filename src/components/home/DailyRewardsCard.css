@@ -73,10 +73,9 @@ font-size: 24px;
 
 
 .DailyRewardBambooContainer{
-position: absolute;
-
-top: 695px;
-left: 1025px;
+    position: absolute;
+    bottom: 0px;
+    left:  -90px;
 
 width: 200px;
 height: 215px;

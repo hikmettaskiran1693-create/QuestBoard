@@ -29,8 +29,8 @@ import shopOrnamentsRightBtm from "../../assets/characterPageAssets/characterPag
 import shopOrnamentsRightTop from "../../assets/characterPageAssets/characterPageShopAssets/shopOrnamentsRightTop.svg"
 
 import shopOwnerTalkTag from "../../assets/characterPageAssets/characterPageShopAssets/shopOwnerTalkTag.svg"
-import shopRightCardShowcase from "../../assets/characterPageAssets/characterPageShopAssets/shopRightCardShowcase.svg"
 import shopTitleBanner from "../../assets/characterPageAssets/characterPageShopAssets/shopTitleBanner.svg"
+import shopXbutton from "../../assets/characterPageAssets/characterPageShopAssets/shopXbutton.svg"
 
 type ShopOverlayProps = {
 onShopXButtonClick: () => void  // Shop schließen mit "X"
@@ -251,9 +251,23 @@ return (
 </div> 
 
 <div className="ShopOverlayHeaderRight">
-<div className="CloseOverlayButton">
-    <button className="CloseOverlayShop" onClick={props.onShopXButtonClick}>X</button>
-</div>
+
+    <div className="CloseOverlayButton">
+
+        <img
+            className="shopXbutton"
+            src={shopXbutton}
+            alt=""
+        />
+
+        <button
+            className="CloseOverlayShop"
+            onClick={props.onShopXButtonClick}
+            aria-label="Close shop"
+        />
+
+    </div>
+
 </div>
 </div>
 

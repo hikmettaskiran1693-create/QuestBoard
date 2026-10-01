@@ -12,84 +12,319 @@ gap: 20px;
 
 
 .InventoryOverlay_Overlay{
-   
-   display: flex;
-    flex-direction: column;
-  width: 1400px;
-  height: 850px;
-  background-color: #F2EBDD;
-   border-radius: 15px;
-   justify-content: center;
-
+position: relative;
+display: flex;
+flex-direction: column;
+width: 1400px;
+height: 850px;
+background-color: #F2EBDD;
+border-radius: 15px;
+justify-content: center;
+overflow: hidden;
 }
 
+
+.inventoryCloudLeftTop{
+position: absolute;
+top: 0px;
+left: 0px;
+width: 350px;
+height: auto;
+z-index: 0;
+pointer-events: none;
+}
+
+
+.inventoryCloudMidBtm{
+position: absolute;
+top: 580px;
+left: 650px;
+width: 500px;
+height: auto;
+z-index: 0;
+pointer-events: none;
+}
+
+
+.inventoryCloudRightTop{
+position: absolute;
+top: 0px;
+left: 1050px;
+width: 350px;
+height: auto;
+z-index: 0;
+pointer-events: none;
+}
+
+
+.inventoryLeftOrnamentTop{
+position: absolute;
+top: 140px;
+left: 25px;
+width: 75px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.inventoryLeftOrnamentBtm{
+position: absolute;
+top: 715px;
+left: 25px;
+width: 75px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.inventoryMidOrnamentTop{
+position: absolute;
+top: 140px;
+left: 360px;
+width: 750px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.inventoryMidOrnamentBtm{
+position: absolute;
+top: 785px;
+left: 360px;
+width: 760px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.inventoryRightOrnamentTop{
+position: absolute;
+top: 140px;
+left: 1260px;
+width: 75px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.inventoryRightOrnamentBtm{
+position: absolute;
+top: 715px;
+left: 1260px;
+width: 75px;
+height: auto;
+z-index: 3;
+pointer-events: none;
+}
+
+
+.InventoryOverlayTitle{
+position: absolute;
+top: 25px;
+left: 100px;
+display: flex;
+align-items: center;
+z-index: 4;
+}
+
+
+.InventoryOverlayTitle span{
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-weight: 600;
+font-size: 100px;
+color: #7B6D57;
+}
+
+
+.inventoryTitleFlower{
+position: absolute;
+top: 5px;
+left: 330px;
+width: 75px;
+height: auto;
+z-index: 1;
+pointer-events: none;
+}
+
+
 .InventoryOverlayParent{
-   position: relative;
-   display: flex;
+position: relative;
+display: flex;
 width: 100%;
 height: 100%;
 justify-content: space-evenly;
-
- 
-
+padding-top: 100px;
+box-sizing: border-box;
+z-index: 1;
 }
 
-/* Die Linke Seite der Page für die Übersicht der ownedItems */
+
+ /* Die Linke Seite der Page für die Übersicht der ownedItems */
 .InventoryleftPart{
-   display: flex;
-   flex-direction: column;
-width: 100%;
+position: relative;
+display: flex;
+flex-direction: column;
+
+width: 550px;
+flex: 0 0 450px;
+flex-shrink: 0;
+
 padding: 10px;
 padding-left: 50px;
+
 gap: 15px;
+
 justify-content: center;
 
+box-sizing: border-box;
 }
 
+
 .InventoryItemsCategory{
+position: relative;
 display: flex;
-background-color: rgb(138, 138, 138);
-height: 100px;
+
 justify-content: space-evenly;
 align-items: center;
 
+width: 500px;
+height: 70px;
+
+background-color: #665F50;
+border: 4px solid #BA9862,
+
+
 }
 
+
 .InventoryItemsCategory button{
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   width:130px;
-   height: 70px;
-   font-size: 24px;
-   border-style: none;
-   border-radius: 10px;
-   color:rgb(85, 85, 85);
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+width:130px;
+height: 55px;
+font-size: 32px;
+border-style: none;
+color: white;
+background: transparent;
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-weight: 600;
+cursor: pointer;
+}
+
+
+.InventoryItemsCategory button span{
+position: relative;
+z-index: 2;
+}
+
+
+.inventoryCurrentCategoryCard{
+position: absolute;
+top: 5px;
+left: -20px;
+width: 180px;
+height: 55px;
+z-index: 1;
+pointer-events: none;
+}
+
+
+.InventoryItemsOwnedFrame{
+position: relative;
+
+width: 100%;
+height: 500px;
+
+}
+
+
+.inventoryItemSlotCard{
+position: absolute;
+top: 0px;
+left: 0px;
+width: 100%;
+height: 100%;
+z-index: 0;
+pointer-events: none;
+
 }
 
 .InventoryItemsOwnedPart{
+position: relative;
+z-index: 1;
+
 display: grid;
-background-color: rgb(226, 226, 223);
+
+width: 100%;
 height: 500px;
+
 grid-template-columns: repeat(3, 1fr);
+
 gap: 10px;
-padding: 5px;
+padding: 15px;
+
+box-sizing: border-box;
+
 }
+
+
 .InventoryItemSlots{
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   background-color: rgb(202, 202, 202);
+position: relative;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
 width: 140px;
 height: 140px;
 
+background-color: #D8CEB4;
+
+cursor: pointer;
+
+box-sizing: border-box;
+}
+
+.InventoryItemSlots::after{
+content: "";
+
+position: absolute;
+
+top: 5px;
+left: 5px;
+right: 5px;
+bottom: 5px;
+
+border: 2px solid #716653;
+
+box-sizing: border-box;
+
+pointer-events: none;
+}
+
+.InventoryItemSlots p{
+margin: 0px;
+font-size: 24px;
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+color: black;
 }
 
 
-/* die Mittlere Seite der Page für das ItemShowcase*/
+ /* die Mittlere Seite der Page für das ItemShowcase*/
 .InventoryMiddlePart{
-   display: flex;
-   flex-direction: column;
+position: relative;
+display: flex;
+flex-direction: column;
 width: 100%;
 padding: 10px;
 gap: 15px;
@@ -97,85 +332,293 @@ justify-content: center;
 align-items: center;
 }
 
+
 .InventoryMiddlePickedItemShowcase{
-   display: flex;
-   justify-content: center;
-   align-items: center;
-background-color: rgb(191, 191, 194);
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+background: transparent;
 height: 300px;
 width: 300px;
 }
 
-.InventoryMiddlePickedItemPodest{
-   display: flex;
-   justify-content: center;
-   align-items: center;
-background-color: rgb(118, 117, 119);
+
+.inventoryItemFloatSlot{
+position: absolute;
+top: 0px;
+left: 0px;
 width: 300px;
-height: 80px;
-border-radius: 1000px;
+height: 300px;
+z-index: 0;
+pointer-events: none;
 }
 
-/* die Rechte Seite der Page für ItemDetails */
+
+.InventoryMiddlePickedItemShowcase p{
+   font-family: "Cormorant Garamond", sans-serif;
+   font-style: italic;
+   font-weight: 700;
+   font-size: 24px;
+position: relative;
+z-index: 1;
+margin: 0px;
+}
+
+
+.InventoryMiddlePickedItemPodest{
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+background: transparent;
+width: 300px;
+height: 80px;
+}
+
+
+.inventoryItemFloatShadow{
+position: absolute;
+top: 0px;
+left: 0px;
+width: 300px;
+height: auto;
+z-index: 0;
+pointer-events: none;
+}
+
+
+ /* die Rechte Seite der Page für ItemDetails */
 .InventoryRightPart{
-   display: flex;
-   flex-direction: column;
+position: relative;
+display: flex;
+flex-direction: column;
 width: 100%;
 padding: 10px;
 gap: 15px;
+
 justify-content: center;
-align-items: center;
+align-items: flex-start;
 }
 
 .InventoryRightPartItemDetailsName{
-background-color: rgb(184, 184, 181);
-padding-left: 10px;
-height: 50px;
+position: relative;
+display: flex;
+align-items: center;
+padding-left: 15px;
+height: 60px;
 width: 400px;
+box-sizing: border-box;
+background: transparent;
 }
+
+
+.inventoryRightNameCard{
+position: absolute;
+top: 0px;
+left: -50px;
+width: 400px;
+height: 60px;
+z-index: 0;
+pointer-events: none;
+}
+
+
+.InventoryRightPartItemDetailsName p{
+position: relative;
+z-index: 1;
+margin: 0px;
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+font-size: 28px;
+color: white;
+}
+
 
 .InventoryRightPartItemDetailsInfo{
-background-color: rgb(165, 165, 165);
+background-color: #DCD3BA;
+border: 2px solid #C29C56;
 height: 350px;
-width: 400px;
-padding-left: 10px;
+width: 300px;
+padding: 10px;
+box-sizing: border-box;
 }
+
+
+.InventoryRightPartRarityRow{
+display: flex;
+align-items: center;
+gap: 8px;
+
+width: 100%;
+}
+
+
+.InventoryRightPartRaritySymbol{
+width: 20px;
+height: 20px;
+
+object-fit: contain;
+flex-shrink: 0;
+
+pointer-events: none;
+}
+
 
 .InventoryRightPartRarity{
-background-color: rgb(199, 201, 201);
-width: 380px;
+display: flex;
+align-items: center;
+
+background-color: #585044;
+
+width: 180px;
 height: 30px;
+
 padding: 5px;
+
+box-sizing: border-box;
+
+color: white;
 }
 
+
 .InventoryRightPartDescription{
-background-color: rgb(143, 142, 141);
-width: 380px;
-height: 275px;
-padding: 5px;
+background-color: #A24F51;
+width: 250px;
+height: 230px;
+margin: 20px auto 0 auto;
+padding: 10px;
+box-sizing: border-box;
+color: white;
 }
 
 
 .InventoryRightPartItemDetailsEquipUnequipButtons{
 display: flex;
-height: 50px;
-width: 400px;
-justify-content: space-between;
+
+width: 300px;
+height: 55px;
+
+justify-content: flex-start;
+align-items: center;
+
+gap: 10px;
 }
+
 
 .InventoryRightPartItemDetailsEquipUnequipButtons button{
-width: 180px;
-font-size: 18px;
-border-radius: 10px;
+position: relative;
+
+display: flex;
+
+justify-content: center;
+align-items: center;
+
+width: 145px;
+height: 55px;
+
+font-size: 22px;
+
 border-style: none;
+background: transparent;
+
+padding: 0;
+
+font-family: "Cormorant Garamond", serif;
+font-style: italic;
+
+cursor: pointer;
+color: white;
 }
 
-.InventoryRightPartEquipButton {
-  margin-left: auto;
+
+.InventoryRightPartItemDetailsEquipUnequipButtons button span{
+position: relative;
+z-index: 2;
 }
+
+
+.inventoryEquipButtonCard{
+position: absolute;
+top: 0px;
+left: -20px;
+width: 190px;
+height: 55px;
+z-index: 0;
+pointer-events: none;
+}
+
+
+.inventoryUnequipButtonCard{
+position: absolute;
+top: 0px;
+left: -20px;
+width: 190px;
+height: 55px;
+z-index: 0;
+pointer-events: none;
+}
+
+
+
+.InventoryRightPartUnequipButton{
+color: #5F5143;
+}
+
+
+.InventoryRightPartEquippedButton{
+color: white;
+}
+
+
+.InventoryRightPartEquippedButton:disabled{
+opacity: 0.7;
+cursor: default;
+}
+
+
+.InventoryCloseXButton{
+position: absolute;
+top: 15px;
+right: 25px;
+
+width: 55px;
+height: 120px;
+
+z-index: 10;
+}
+
+
+.inventoryXButtonDesign{
+position: absolute;
+
+top: 0px;
+left: 0px;
+
+width: 100%;
+height: auto;
+
+z-index: 0;
+
+pointer-events: none;
+}
+
 
 .InventoryItemCloseXButton{
-   position: absolute;
-   top:15px;
-   right: 15px;
+position: absolute;
+
+top: 0px;
+left: 50%;
+
+transform: translateX(-50%);
+
+width: 42px;
+height: 42px;
+
+border: none;
+background: transparent;
+
+z-index: 1;
+
+cursor: pointer;
 }

@@ -164,16 +164,45 @@ justify-content: center;
 align-items: center;
 }
 
-.CloseOverlayShop {
-   display: flex;
-   height: 30px;
-   width: 30px;
-   justify-content: center;
-   align-items: center;
-   font-size: 24px;
-   color:rgb(51, 51, 51);
-   background-color: rgb(116, 117, 117);
-   border-style: none;
+.CloseOverlayButton{
+position: relative;
+
+width: 55px;
+height: 110px;
+}
+
+
+.shopXbutton{
+position: absolute;
+
+top: 20px;
+left: -20px;
+
+width: 55px;
+height: auto;
+
+z-index: 0;
+
+pointer-events: none;
+}
+
+
+.CloseOverlayShop{
+position: absolute;
+
+top: 25px;
+left: 7px;
+
+transform: translateX(-50%);
+
+width: 40px;
+height: 40px;
+
+border: none;
+background: transparent;
+z-index: 1;
+
+cursor: pointer;
 }
 
 .ShopTitleOverlay{

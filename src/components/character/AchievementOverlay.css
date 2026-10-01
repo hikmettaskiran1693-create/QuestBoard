@@ -16,7 +16,7 @@ gap: 20px;
     flex-direction: column;
   width: 400px;
   height: 200px;
-  background-color: rgb(172, 170, 173);
+  background-color: #EEE9DC;
    border-radius: 15px;
    justify-content: center;
 }

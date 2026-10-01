@@ -1,23 +1,33 @@
 .app {
-display: flex;
+    width: 100vw;
     height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     position: relative;
     overflow: hidden;
-
     isolation: isolate;
 }
 
+
+
+
 .main {
-  padding-right: 20px;
-  padding-left: 20px;
-  display:flex;
-  flex-direction:column;
-  flex:1;  /*bedeutet .main nimmt den gesamten verfügbaren Platz ein (rechts) */
+    position: absolute;
+    inset: 0;
 
-      position: relative;
+    padding-left: 140px;
+    padding-right: 20px;
+    padding-top: 80px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
     z-index: 10;
-
 }
 
 .pages{
@@ -94,7 +104,7 @@ bottom: 0px;
 .HomeMountainRight{
 position: absolute;
 
-left:1210px;
+right:0px;
 bottom: 0px;
 
 }
@@ -117,7 +127,7 @@ bottom: 0px;
 
 .HomeCloudRight {
   position: absolute;
-    left: 1135px;
+    right: 0px;
     top: 0px;
     
 
@@ -231,14 +241,14 @@ left: 200px;
 position: absolute;
 
 top: 0px;
-left: 850px;
+right: 0px;
 }
 
 .adventureCloudRightB{
 position: absolute;
 
 bottom: 0px;
-left: 1100px;
+right: 0px;
 }
 
 
@@ -299,8 +309,8 @@ position: absolute;
 .questMountainRight{
  position: absolute;
 
-  left: 1160px;
-    bottom: 0px;
+  right: 0px;
+  bottom: 0px;
 }
 
 
@@ -341,14 +351,14 @@ position: absolute;
  position: absolute;
 
  bottom: 0px;
- left: 1065px;
+ right: 0px;
 }
 
 .questCloudRightT{
  position: absolute;
 
  top: 0px;
- left: 1170px;
+ right: 0px;
 }
 
 /* Hintegrund für die Character */
@@ -399,22 +409,22 @@ z-index: 1;
 .characterMountainLeft{
 position: absolute;
 
-top: 445px;
+bottom: 0px;
 left: 0px;
 }
 
 .characterMountainRightOne{
 position: absolute;
 
-top: 580px;
-left: 980px;
+bottom: 0px;
+right: 200px;
 }
 
 .characterMountainRightTwo{
 position: absolute;
 
-top: 395px;
-left: 1370px;
+bottom: 0px;
+right: 0px;
 }
 
 /* Wolken */
@@ -449,15 +459,15 @@ left: 540px;
 .characterCloudRightB{
 position: absolute;
 
-top: 445px;
-left: 1245px;
+bottom: 0px;
+right: 0px;
 }
 
 .characterCloudRightT{
 position: absolute;
 
 top: 0px;
-left: 1410px;
+right: 0px;
 }
 
 

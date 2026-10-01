@@ -13,7 +13,9 @@ props.onAdventureButtonClick()
 
 return (
 <>
-<div className="AdventureButtonContainer">
+
+<div className="AdventureButtonStyleParent">
+  <div className="AdventureButtonContainer">
 
  <img
             src={AdventureButtonFill}
@@ -37,6 +39,9 @@ return (
 <button className="AdventureButton" onClick={handleClick}>
       Start your Adventure
     </button>
+
+</div>
+
 
 
 

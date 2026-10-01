@@ -36,10 +36,52 @@ padding-bottom: 120px;
 }
 
 .DailyRewardsParent{
+    position: relative;
 display: flex;
 flex-direction: column;
 align-items: center;
 justify-content: flex-end;
 flex:1;
 padding-bottom: 45px;
+}
+
+/* Jetzt CSS für größere Desktop-screens */
+
+@media (min-width: 1800px) and (min-height: 950px) {
+  
+ 
+    .HomePageParent .progress-card {
+        zoom: 1.15;
+    }
+     
+    .ProgressCardParent {
+        position: relative;
+        left: -100px;
+        top: 80px;
+    }
+
+     .ProfileOverviewParent {
+        position: relative;
+        zoom: 1.10;
+
+        left: 0px;
+        top: 0px;
+    }
+
+
+        .HomePageParent > .AdventureButtonParent > * {
+        zoom: 1.15;
+    }
+
+        .DailyRewardsParent {
+        position: relative;
+
+        left: 0px;
+        top: 0px;
+    }
+
+    .DailyRewardsParent .DailyRewardsContainer {
+        zoom: 1.15;
+    }
+
 }

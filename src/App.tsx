@@ -70,6 +70,7 @@ import type { NavigationPage } from "./components/navigation/navigationTheme"
 // damit App keine Probleme macht beim Sidebar theme
 type AppPage = NavigationPage | "StartPage"
 
+
 function calculateLevelFromXP(totalXP : number) { // parameter (die Klammern)sind dann nötig ich wenn wir z.B. eine Zahl übergeben bekommen soll.
 let currentLevel = 0 // hier wird "let" benutzt weil wir ja wollen, dass "0" sich später erhöht. aber bei "const" darf nicht neu etwas zugewiesen werden(in dem Fall level erhöhen)
 let remainingXP = totalXP
@@ -223,7 +224,6 @@ if (introSeen === null) {
 return savedPage as NavigationPage
 }
 })
-
 
 
 const [isSettingsOpen, setIsSettingsOpen] = useState(false)
@@ -988,6 +988,10 @@ pageBackgroundClass = "questLogBackground"
 
 
 
+
+
+
+
   return (
 
   currentPage === "StartPage"
@@ -1003,7 +1007,8 @@ pageBackgroundClass = "questLogBackground"
  
  {/* Bedeutet das wenn currentPage === Home ist wird daraus app homeBackground Class, so kann man jede Page einzeln stylen */}
    <div className={`app ${pageBackgroundClass}`}>   {/* Sidebar */}
-    
+
+
 {/* Hier kommen die Ganzen Assets für die Hintergründe! */}
 <div className="PageBackgroundLayer">
 
@@ -1300,7 +1305,6 @@ pageBackgroundClass = "questLogBackground"
 </div>
 
 
-
       <Sidebar
       currentPage={currentPage}   
         onPageChange={setCurrentPage}
@@ -1411,7 +1415,7 @@ xp={claimableStreakRewards.xp}
 
 </div>
 
-   </div> 
+   </div>
      </div>
      
     </>

@@ -15,7 +15,7 @@ props.onDailyRewardsButtonClick()
 
 return (
 <>
-
+<div className="DailyRewardsContainer">
 <div className="DailyRewardBambooContainer">
 
    <img
@@ -45,7 +45,7 @@ return (
     </button>
 </div>
 </div>
-
+</div>
 
 
 

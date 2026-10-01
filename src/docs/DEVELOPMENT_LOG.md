@@ -130,21 +130,128 @@ später auf keine Fehler stoße beim Finalisieren des Projekts.
 ### Result
 Goal wurde erreicht für Phase 1. Die core Funktionen stehen und tun genau das was sie sollen. Zu dem wurde das Layout nah ans EndZiel gebracht, was die Arbeit der folgenden Phasen stark erleichern sollte. Die wichtigsten System wurden getestet, sowie die Reload speicherung. Zudem auch mehrere Edge Cases abgefangen, damit später Fehlerquellen reduziert werden können. Das Projekt ist bereit für die finale visuelle Umsetzung durch Animationen, Farben, Sound und weitere Design-Elemente!
 
-### Phase 2 – Final Visual Implementation
-Status: In Progress
+## Phase 2 – Final Visual Implementation
+Status: Completed (Static Visual Design + Desktop-Responsive V1)
 
-#### Goal
+### Goal
+Das Design aus Figma möglichst genau in React / CSS übertragen un die bisher funktionale App visuell zu einer
+zusammenhängenden Game-UI ausbauen.
 
-#### Implemented
+
+### Implemented
+
+#### Visual Design
+ - finale Farbwelten aus den einzelnen Seiten umgesetzt
+ - Figma-Designs in React/CSS übertragen
+ - SVG-Assets eingebunden (Dekoelemente, wie Clouds, Ornaments, Hanger und weitere)
+ - Shop Overlay Visuell umgesetzt
+ - Inventory Overlay Visuell umgesetzt
+ - Main-Pages überarbeitet
+ - unterschiedliche visuelle Themes je nach Seite
+
+#### HomePage
+  - Profilecard, Progresscard und mehrere Elemente umgesetzt
+  - Daily Rewards 
+  - dekorative elemente um den einzelnen Elementen, wie Bamboo oder Blätter hinzugefügt
+  - Hintergrund passend zum Figma umgesetzt
+  - Levelanzeige
+
+#### Todays Adventure
+  - Questcard umgesetzt, die drei states besitzt, die sich je nach Aktivität anpasst umgesetzt mit Design
+  - Timer mit Deko-Elementen
+  - Hintergrund passend zum Figma umgesetzt
+  - Daily motivation Text
+  
+
+#### Quest Log
+  - Unterschiedliche Bezeichnungs Dekoelemente für den jeweiligen QuestType
+  - einen Ready Button design mit Sternen, um zu Todays Adventure zu springen
+  - Hintergrund passend zum Figma umgesetzt
+  - Quest Description Card
+  - Edit Overlay
+  - Schwierigkeits anzeige
+
+#### Character
+  - Characterprofile Log mit jeweiligen Design / Dekoelemente umgesetzt
+  - Overlays designed
+  - Hintergrund passend zum Figma umgesetzt
+  - Profil-Bio bearbeiten/speichern
+  - Levelanzeige
+
+##### Character - Shop
+  - Guild-Shop-Overlay umgesetzt
+  - Category Selector für Avatar / Title / Banner
+  - Item Showcase
+  - Item Description
+
+##### Character - Inventory
+  - Inventory nach Figma umgesetzt
+  - Category Selector
+  - Item-Grid
+  - Floating Item Showcase
+  - Item Detail Card
+
+##### Desktop-Responsive (V1: Desktop Only)
+   - Ursprüngliche Desktop Ansicht als Referenz behalten (1286 x 958)
+   - Klassiches App Grundgerüst mit Sidebar, Topbar, Seiteninhalt und vollflächigen Seitenhintergründen erhalten
+   - Home: Profil, ProgressCard, AdventureButton und Daily Rewards für große Desktop Ansichten vergrößert und positioniert.
+   - Todays's Adventure: QuestCard unter der Überschrift, Timer davon unabhängig in der Mitte und Daily Motivation angepasst und jeweils vergrößert.
+   - QuestLog: bestehendes Layout beibehalten, da es mit getesteten Desktop-Größen bereits funktioniert.
+   - Character: Profilansicht auf größeren Monitor weiter zur Mitte und etwas tiefer gesetzt.
+   - Character-Overlays: vorhandene Zentrierung beibehalten und für große Ansichten vergrößert.
+   - Über CSS-Media-Queries nur die größere Desktop-Ansichten angepasst. Die normale Arbeitsansicht bleibt unverändert.
+
 
 #### Technical Challenges
+  - SVG-Assets korrekt layern
+  - z-index / Stacking Contexts
+  - absolute Positionierung von Dekoration
+  - Klickbare Elemente wurden teilweise durch andere Layer Blockiert
+  - feste Größen und Parent-Child-Abhängigkeiten
+  - Figma-Layout möglichst genau in CSS übertragen
+  - unterschiedliche Item-Zustände visuell darstellen
+  - Vergrößerte Flex-Elemente können auf großen Monitoren unerwünschte Abstände oder Überlappungen verursachen.
+  - durch globale skalierte GameStages kam es zu leerräumen und teils beschnitten layout-Elementen, was unerwünscht war, dadruch wurde die Idee einer Gamestage gestrichen und mithile von CSS-Media-Queries gelöst
+
+
 
 #### Solutions
+  - dekorative Assets mit pointer-events: none, sodass diese nicht mehr klickbar sind
+  - klare Trennung zwischen Content und Dekoration
+  - position: relative für relevante Parent-Container
+  - Flexbox / Grid für Content-Bereiche
+  - dynamische CSS-Klassen abhängig von Rarity / aktivem Zustand
+  - SVGs als visuelle Ebene, echte Buttons darüber für Interaktion
+  - CSS-Media-Queries für große Desktop-Fenster eingesetzt, statt die gesamte Anwendung proportional zu skalieren
+  - Ausgewählte Elemente mit zoom skaliert und ihre größe innerhalb der großen Desktop Ansicht nachjustiert.
+  
 
 #### Result
+   - Die vier Hauptseiten, Shop und Inventory sind visuell umgesetzt. Die Desktop-Anpassung für QuestBoard V1 ist nach manueller Prüfung auf der normalen Arbeitsansicht und dem großen Monitor abgeschlossen. Die Seitenzustände sowohl als auch die Overlays sind auf Bedienbarkeit und Darstellung geprüft. Smartphone-/Tablet-Layouts sind bewusst nicht Teil von V1.
+   Hover-Effekte, Animationen und weitere Interaktionsdetails stehen noch aus.
+
+Aktueller Next Step:
+   - Phase 3: Visual Polish & Interactions (Hover,Glow,Transitions,Animationen)
 
 
-## Phase 3 - Future Features
+## Phase 3 - Visual Polish & Interactions
+Status: Planned
+
+### Goals
+Die fertig gestaltete Desktop UI durch Hover-Zustände, visuelle Rückmeldungen, Übergänge und passende Animationen lebendiger machen, ohne das Layout zu verändern.
+
+### Planned
+   - Hover-/Acitve-Effekte für Buttons, Navigation, Cards und Shop-/Inventory-Elemente
+   - Übergänge für interaktive Zustände und Overlays
+   - Animationen wie Float, Glow oder Pulse dort, wo sie zum Design passen.
+   - Abschließende visuelle QA auf den unterstützten Desktop-Größen
+
+
+## Phase 4 - Future Features
+Status: Later
+   - Soundeffekte und optionale Musik mit Laustärke-/Mute-Steuerung
+   - Settings beim Finalisieren ergänzen
+   - Spätere zusätzliche Spielmechaniken, z.B. geplantes Getränke-Minigame
 
 
 ## Milestones
@@ -159,6 +266,28 @@ Date: 10.09.2026
 - Reload-safe Session
 - Edge-Case-Tests
 
+
+### Milestone 2 - Final Static Visual Design Complete
+Date: 25.09.2026
+
+#### Completed
+- Figma Design in React/CSS übertragen
+- Alle 4 Pages visuell umgesetzt
+- SVG-Deko-System integriert
+- Shop/Inventory Overlay designed und umgesetzt
+- Layering Problems gefixed
+
+
+### Milestone 3 - Desktop Responsive V1 Complete
+Date: 01.10.2026
+
+#### Completed
+   - Ursprüngliche Desktop-Ansicht behalten
+   - Für große Desktop Ansichten Home, Today's Adventure und Character gezielt angepasst.
+   - QuestLog unverändert gelassen
+   - Shop-, Inventory- und weitere Character-Overlays bei Bedarf vergrößert und zentriert
+   - Hintergrund/Randdekoration weiterhin über die gesamte Browserfläche dargestellt
+   - Desktop-Ansichten und relevante Overlay-/Seitenzustände manuell geprüft.
 
 ## What I Learned
 - HTML
@@ -194,4 +323,17 @@ Date: 10.09.2026
   - Ich habe hier gelernt, dass funktionierender Code nicht direkt bedeutet, das der Code robust und Fehlerfrei läuft. Man sollte immer ungewöhnliche Zustände testen, sodass diese nicht später erst auftauchen.
   - Wie zum Beispiel der Fall mit currentPage, dort wurde nicht genau festgelegt was für Seitennamen erlaubt waren, wodurch bei der Eingabe von "banana" eine weiße Page angezeigt wird, die eigentlich nicht angezeigt werden dürfte. Ein weiterer Fallbeispiel ist das activeQuestId weiterhin existierte, obwohl die Quest schon längst weg war. 
 
+- Design
+  - Wie man genau Assets implementiert und sized
+  - z-index, sowie position: relative und absolute zu nutzen, um SVGs genau zu positionieren, ohne das wichtige Interaktionen geblockt werden können
+  - dynamische CSS-Klassen für unterschiedliche funktionen zu implementieren, wie Rarity Systeme oder aktive Zustände
+  - Flexbox und Grid richtig einzusetzen/umzusetzen
+  - richtige plaung der jeweiligen Layer
 
+- Desktop-Responsive / Layout-Anpassung
+  - Gelernt, dass Responsive nicht zwangsläufig bedeutet, die ganze App mit transform: scale() zu verkleinern oder zu vergrößern.
+  - Das Bezugssystem ist entscheideend: Viewport-Dekoration, Flex-Layout und lokale CardDekoration dürfen nicht versehentlich voneinander entkoppelt werden.
+  - Media Queries mit min-width und min-height helfen dabei, die ursprüngliche Ansicht zu bewahren und nur große Desktop-Fenstern andere Größen und Positionen zu geben.
+  - Mit zoom lassen sich Komponenten samit Inhalt vergrößern, trotzdem müssen Überlappungen und Abstände selbst kontrolliert werden.
+  - Nicht jede Seite braucht dieselbe Responsive-Lösung: QuestLog hatte bereits funktioniert,  während Home, Today's Adventure und Character individuelle Anpassungen benötigt haben.
+  - Nach Änderungen sollte ich die normale Arbeitsansicht, große Monitore sowie verschiedene Zustände und Overlays erneut prüfen.
