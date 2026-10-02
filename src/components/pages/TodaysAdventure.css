@@ -93,3 +93,70 @@ gap: 80px;
     }
 
 }
+
+
+/* kleinere Laptops */
+@media (max-height: 820px) and (min-width: 1000px) {
+
+    /* ÜBERSCHRIFT + BESCHREIBUNG */
+    .headerTodayOverview {
+        height: 115px;
+    }
+
+    .headerTodayOverview .TodayOverview {
+        position: relative;
+        zoom: 0.85;
+
+        left: 0px;
+        top: 0px;
+    }
+
+
+    /* QUEST-CARD UND TIMER */
+    .MiddleTodayQuestCard-Timer {
+        position: relative;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+
+    /* QUEST-CARD LINKS UNTER DEM TEXT */
+    .TodayQuestCardOverview {
+        position: relative;
+        zoom: 0.78;
+
+        left: 0px;
+        top: 0px;
+    }
+
+
+    /* TIMER UNABHÄNGIG IN DER MITTE */
+    .FocusTimerOverivew {
+        position: absolute;
+
+        left: 50%;
+        top: 0px;
+
+        width: 300px;
+
+        transform: translateX(-50%) scale(0.85);
+        transform-origin: top center;
+    }
+
+
+    /* DAILY MOTIVATION */
+    .footerDailyMotivation {
+        left: 50%;
+        bottom: 5px;
+
+        width: max-content;
+        transform: translateX(-50%);
+    }
+
+    .DailyMotivationOverview {
+        zoom: 0.80;
+    }
+
+}

@@ -56,3 +56,31 @@ height: 90%;
     }
 
 }
+
+/*kleinere Laptops */
+@media (max-height: 820px) and (min-width: 1000px) {
+
+    /* CHARACTER-PROFIL + HINTERGRUND */
+    .CharacterPageParent {
+        position: relative;
+
+        width: 1000px;
+        margin-inline: auto;
+
+        zoom: 0.72;
+
+        left: -30px;
+        top: -20px;
+    }
+
+
+    /* SHOP UND INVENTORY */
+    .ShopOverlay_Overlay {
+        zoom: 0.76;
+    }
+
+    .InventoryOverlay_Overlay {
+        zoom: 0.78;
+    }
+
+}

@@ -85,3 +85,41 @@ padding-bottom: 45px;
     }
 
 }
+
+/* FÜR KLEINE LAPTOPS */
+@media (max-height: 820px) and (min-width: 1000px) {
+
+    /* PROFIL */
+    .ProfileOverviewParent {
+        zoom: 0.85;
+    }
+
+    /* ABSTAND ZWISCHEN PROFIL UND PROGRESS */
+    .ProfileOverviewParent-ProgressCardParent {
+        gap: 25px;
+    }
+
+    /* YOUR PROGRESS */
+    .HomePageParent .progress-card {
+        zoom: 0.78;
+    }
+
+    /* ADVENTURE BUTTON */
+    .HomePageParent > .AdventureButtonParent > * {
+        zoom: 0.82;
+    }
+
+    .HomePageParent > .AdventureButtonParent {
+        padding-bottom: 60px;
+    }
+
+    /* DAILY REWARDS + BAMBUS */
+    .DailyRewardsParent .DailyRewardsContainer {
+        zoom: 0.90;
+    }
+
+    .DailyRewardsParent {
+        padding-bottom: 20px;
+    }
+
+}

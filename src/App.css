@@ -133,6 +133,41 @@ bottom: 0px;
 
 }
 
+@media (max-height: 820px) and (min-width: 1000px) {
+
+    .HomeMountainLeft,
+    .HomeMountainMiddle,
+    .HomeMountainRight {
+        transform: scale(0.82);
+    }
+
+    .HomeMountainLeft {
+        transform-origin: left bottom;
+    }
+
+    .HomeMountainMiddle {
+        transform-origin: center bottom;
+    }
+
+    .HomeMountainRight {
+        transform-origin: right bottom;
+    }
+
+
+    .HomeCloudMiddle,
+    .HomeCloudRight{
+        transform: scale(0.92);
+    }
+
+    .HomeCloudMiddle{
+        transform-origin: center top;
+    }
+
+    .HomeCloudRight{
+        transform-origin: right top;
+    }
+
+}
 
 /* Hintegrund für die Todays Adventure */
 .adventureBackground {

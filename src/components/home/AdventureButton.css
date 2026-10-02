@@ -3,7 +3,40 @@
 
 }
 
+.AdventureButtonStyleParent:hover   {
+    transform: scale(1.05);
+}
 
+.AdventureButtonOrbit{
+position: absolute;
+
+inset: 0;
+
+pointer-events: none;
+}
+
+.AdventureButtonSparkle{
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+
+    height: 3px;
+    width: 50px;
+    
+    background: linear-gradient(
+    to right,    
+    transparent,
+        #8FFFE0
+    );
+    border-radius: 10px;
+
+   box-shadow:
+    0 0 5px #8FFFE0,
+    0 0 20px #8FFFE0;
+}
 
 .AdventureButton {
      position: relative;
