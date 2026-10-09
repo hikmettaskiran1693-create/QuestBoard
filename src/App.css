@@ -73,6 +73,10 @@
     
 }
 
+.HomeSunFill {
+    animation: homeSunGlow 8s ease-in-out infinite;
+}
+
 /* Berge */
 
 .HomeMountainContainer{
@@ -123,6 +127,7 @@ bottom: 0px;
     left: 500px;
     top: 0px;
    
+     animation: homeCloudFloat 10s ease-in-out infinite alternate;
 }
 
 .HomeCloudRight {
@@ -130,7 +135,7 @@ bottom: 0px;
     right: 0px;
     top: 0px;
     
-
+animation: homeCloudFloatTwo 10s ease-in-out infinite alternate;
 }
 
 @media (max-height: 820px) and (min-width: 1000px) {
@@ -210,6 +215,10 @@ bottom: 0px;
     
 }
 
+.adventureSunFill {
+    animation: adventureSunGlow 9s ease-in-out infinite;
+}
+
 
 .adventureSunBorder{
   filter: blur(3px);
@@ -270,6 +279,8 @@ position: absolute;
 
 bottom: 0;
 left: 200px;
+
+animation: adventureCloudFloat 10s ease-in-out infinite alternate;
 }
 
 .adventureCloudRightT{
@@ -277,6 +288,8 @@ position: absolute;
 
 top: 0px;
 right: 0px;
+
+animation: adventureCloudFloatReverse 14s ease-in-out infinite alternate;
 }
 
 .adventureCloudRightB{
@@ -284,6 +297,8 @@ position: absolute;
 
 bottom: 0px;
 right: 0px;
+
+animation: adventureCloudFloat 16s ease-in-out infinite alternate;
 }
 
 
@@ -517,3 +532,221 @@ right: 0px;
 
     pointer-events: none;
 }
+
+
+/* Animationen */
+
+/* HomePage */
+@keyframes homeCloudFloat {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: 20px 0;
+    }
+}
+
+@keyframes homeCloudFloatTwo {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: -10px 0;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .HomeCloudMiddle {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .HomeCloudRight {
+        animation: none;
+    }
+}
+
+
+@keyframes homeSunGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #FFD76A);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 28px #FFD76A);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .HomeSunFill {
+        animation: none;
+    }
+}
+
+
+/* HomePage Partikel */
+
+
+
+
+/* Todays Adventure */
+
+@keyframes adventureCloudFloat {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: 25px 0;
+    }
+}
+
+@keyframes adventureCloudFloatReverse {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: -10px 0;
+    }
+}
+
+@keyframes adventureSunGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #FFB35C);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px #FFDA82);
+    }
+}
+
+
+/* QuestLog */
+@keyframes questCloudFloat {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: 18px 0;
+    }
+}
+
+@keyframes questCloudFloatReverse {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: -18px 0;
+    }
+}
+
+.questCloudLeftB,
+.questCloudLeftT {
+    animation: questCloudFloat 15s ease-in-out infinite alternate;
+}
+
+.questCloudMiddle {
+    animation: questCloudFloatReverse 19s ease-in-out infinite alternate;
+}
+
+.questCloudRightB,
+.questCloudRightT {
+    animation: questCloudFloatReverse 17s ease-in-out infinite alternate;
+}
+
+@keyframes questLogMoonGlow {
+    0%, 100% {
+        filter:
+            blur(1px)
+            drop-shadow(0 0 6px #FFE8B8);
+    }
+
+    50% {
+        filter:
+            blur(1px)
+            drop-shadow(0 0 20px #F5D4FF);
+    }
+}
+
+.questLogSun {
+    animation: questLogMoonGlow 11s ease-in-out infinite;
+}
+
+/* Character */
+@keyframes characterCloudFloat {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: 20px 0;
+    }
+}
+
+@keyframes characterCloudFloatReverse {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: -15px 0;
+    }
+}
+
+.characterCloudLeftB,
+.characterCloudLeftT {
+    animation: characterCloudFloat 16s ease-in-out infinite alternate;
+}
+
+.characterCloudMiddle {
+    animation: characterCloudFloatReverse 18s ease-in-out infinite alternate;
+}
+
+.characterCloudRightB,
+.characterCloudRightT {
+    animation: characterCloudFloatReverse 17s ease-in-out infinite alternate;
+}
+
+@keyframes characterMoonGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #B8D9FF);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 24px #D9E9FF);
+    }
+}
+
+.characterSun {
+    animation: characterMoonGlow 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adventureCloudLeft,
+    .adventureCloudRightT,
+    .adventureCloudRightB,
+    .adventureSunFill,
+    .questCloudLeftB,
+    .questCloudLeftT,
+    .questCloudMiddle,
+    .questCloudRightB,
+    .questCloudRightT,
+    .questLogSun,
+    .characterCloudLeftB,
+    .characterCloudLeftT,
+    .characterCloudMiddle,
+    .characterCloudRightB,
+    .characterCloudRightT,
+    .characterSun {
+        animation: none;
+    }
+}
+
+

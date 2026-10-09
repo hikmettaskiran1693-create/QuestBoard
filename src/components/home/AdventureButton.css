@@ -8,11 +8,10 @@
 }
 
 .AdventureButtonOrbit{
-position: absolute;
-
-inset: 0;
-
-pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
 }
 
 .AdventureButtonSparkle{
@@ -23,19 +22,176 @@ pointer-events: none;
     transform: translateX(-50%);
 
 
-    height: 3px;
-    width: 50px;
-    
-    background: linear-gradient(
-    to right,    
-    transparent,
-        #8FFFE0
-    );
-    border-radius: 10px;
+}
 
-   box-shadow:
-    0 0 5px #8FFFE0,
-    0 0 20px #8FFFE0;
+.AdventureButtonOrbitSvg {
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    transform: scale(0.92);
+    transform-origin: center;
+}
+
+.AdventureButtonGlow,
+.AdventureButtonTrail {
+    fill: none;
+
+    stroke-dasharray: 400 600;
+    stroke-dashoffset: 0;
+
+    stroke-linecap: round;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Weicher Lichtschein */
+.AdventureButtonGlow {
+    stroke: #F5DFA1;
+    stroke-width: 10;
+
+    filter: blur(5px);
+}
+
+/* Dezenter Lichtkern */
+.AdventureButtonTrail {
+    stroke: #FFF4D1;
+    stroke-width: 2;
+
+    filter: drop-shadow(0 0 4px #F5DFA1);
+}
+
+@keyframes magicalOrbit {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+/* Animation nur beim Hover */
+.AdventureButtonStyleParent:hover .AdventureButtonGlow,
+.AdventureButtonStyleParent:hover .AdventureButtonTrail {
+    animation: magicalOrbit 2s linear infinite;
+}
+
+/* Glow */
+.AdventureButtonStyleParent:hover .AdventureButtonGlow {
+    opacity: 0.8;
+}
+
+/* Lichtkern */
+.AdventureButtonStyleParent:hover .AdventureButtonTrail {
+    opacity: 0.45;
+}
+
+.AdventureMagicParticle {
+    position: absolute;
+
+    color: #FFF1BB;
+    font-size: 16px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #FFE8A0,
+        0 0 12px #A5FFE0;
+}
+
+/* Positionen */
+.particle1 {
+    top: 12%;
+    left: 17%;
+}
+
+.particle2 {
+    top: 76%;
+    left: 80%;
+}
+
+.particle3 {
+    top: 5%;
+    left: 65%;
+}
+
+/* Funkelanimation */
+@keyframes magicalTwinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Partikel beim Hover aktivieren */
+.AdventureButtonStyleParent:hover .AdventureMagicParticle {
+    animation: magicalTwinkle 2.8s ease-in-out infinite;
+}
+
+.particle2 {
+    animation-delay: 0.8s !important;
+}
+
+.particle3 {
+    animation-delay: 1.6s !important;
+}
+
+.AdventureButtonBorder {
+    filter: blur(2px);
+    width: 500px;
+    left: -20px;
+
+    transition: filter 0.4s ease;
+}
+
+.AdventureButtonBorder {
+    filter: blur(2px);
+    width: 500px;
+    left: -20px;
+
+    transition: filter 0.4s ease;
+}
+
+.AdventureButtonStyleParent:hover .AdventureButtonBorder {
+    filter:
+        blur(2px)
+        drop-shadow(0 0 6px #F5DFA1);
+}
+
+.AdventureButtonStyleParent {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.AdventureButtonStyleParent:hover {
+    transform: scale(1.04);
+}
+
+.AdventureButtonStyleParent:active {
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .AdventureButtonStyleParent,
+    .AdventureButtonBorder {
+        transition: none;
+    }
+
+    .AdventureButtonStyleParent:hover .AdventureButtonGlow,
+    .AdventureButtonStyleParent:hover .AdventureButtonTrail,
+    .AdventureButtonStyleParent:hover .AdventureMagicParticle {
+        animation: none;
+    }
 }
 
 .AdventureButton {

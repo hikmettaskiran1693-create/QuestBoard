@@ -10,6 +10,7 @@ import Topbar from './components/navigation/Topbar'
 import type { Quest } from './types/Quest'
 import MilestoneStreakRewardOverlay from './components/overlays/MilestoneStreakRewardOverlay'
 import MilestoneLevelRewardOverlay from './components/overlays/MilestoneLevelRewardOverlay'
+import DailyRewardOverlay from './components/overlays/DailyRewardOverlay'
 import {
   loadNumber,
   loadString,
@@ -22,6 +23,7 @@ import {
   loadAllowedString
 } from "./utils/localStorage"  // um das speichern in localStorage einfacher zu machen
 import { calculateRewardsFromQuest } from "./utils/calculateQuestRewards" // Rewards caluclating importieren
+import ParticleBackground from './components/background/ParticleBackground'
 
 // die ganzen Assets für die Seiten importieren
 //HomePage
@@ -198,8 +200,12 @@ gems
 
 }
 
-
-
+// die DailyRewards  daily_rewards = nicht so weil in Java und Type man es so schreibt:
+const DAILY_REWARDS = {
+    xp: 25,
+    coins: 500,
+    gems: 5
+};
 
  
 
@@ -252,6 +258,10 @@ const[lastDailyRewardCollectedDate, setLastDailyRewardCollectedDate]=useState<st
 return loadNullableString("lastDailyRewardCollectedDate",null)
 })
  
+// DailyRewardOverlayOPEN boolean
+const[isDailyRewardOverlayOpen, setIsDailyRewardOverlayOpen]=useState(false)
+
+
 // currentStreak auslesen von localStorage
 const [currentStreak, setCurrentStreak]=useState<number>(() => { // der geradige Streak
 return loadNumber("currentStreak",0)
@@ -589,14 +599,17 @@ setHasQuestStarted(true)  // wurde schon eine Quest gestartet
   function collectDailyReward() {
 
    if(lastDailyRewardCollectedDate !== todaysDate) {
-    setTotalXP(totalXP + 25)
-    setCoins(coins + 500)
-    setGems(gems + 5)
+    setTotalXP(totalXP + DAILY_REWARDS.xp)
+    setCoins(coins + DAILY_REWARDS.coins)
+    setGems(gems + DAILY_REWARDS.gems)
   setLastDailyRewardCollectedDate(todaysDate)
+  setIsDailyRewardOverlayOpen(true)
    }
  }
 
-
+  function closeDailyRewardOverlay() {
+    setIsDailyRewardOverlayOpen(false)
+  }
  
 
 
@@ -1070,6 +1083,17 @@ pageBackgroundClass = "questLogBackground"
 
 
         </div>
+
+
+        <ParticleBackground
+         count={21}
+         color={["#A4FFDA", "#FFE9A3"]}
+         seed={0}
+        />
+
+
+
+
         </>
     )}
 
@@ -1145,6 +1169,13 @@ pageBackgroundClass = "questLogBackground"
 
 
         </div>
+        <ParticleBackground
+        count={35}
+        color="#FFD48A"
+        seed={1}
+        />
+
+
         </>
     )}
 
@@ -1214,6 +1245,13 @@ pageBackgroundClass = "questLogBackground"
 
 
         </div>
+
+        <ParticleBackground
+        count={30}
+        color={["#D6AEFF","#FFB663","#ECB584"]}
+        seed={2}
+        />
+
 
 
         </>
@@ -1292,6 +1330,11 @@ pageBackgroundClass = "questLogBackground"
 
         </div>
 
+        <ParticleBackground
+        count={25}
+        color="#B8D9FF"
+        seed={3}
+        />
         </>
     )}
 
@@ -1407,6 +1450,14 @@ xp={claimableStreakRewards.xp}
    coins={claimableLevelRewards.coins}
    gems={claimableLevelRewards.gems}
    
+   
+   />}
+
+   {isDailyRewardOverlayOpen && <DailyRewardOverlay
+   xp={DAILY_REWARDS.xp}
+   coins={DAILY_REWARDS.coins}
+   gems={DAILY_REWARDS.gems}
+   onCloseDailyRewardsOverlayClick={closeDailyRewardOverlay}
    
    />}
 

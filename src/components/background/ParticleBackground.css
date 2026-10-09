@@ -1,0 +1,64 @@
+.PageParticleContainer{
+position: absolute;
+
+inset: 0;
+
+z-index: 4;
+
+pointer-events: none;
+}
+
+.PageParticle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background-color: var(--particle-color, #A4FFDA);
+
+    box-shadow:
+        0 0 10px var(--particle-color, #A4FFDA),
+        0 0 15px var(--particle-color, #A4FFDA);
+
+    opacity: 0;
+
+    animation: PageParticleFloat 10s ease-in-out infinite;
+}
+
+.PageParticle.strongGlow {
+    box-shadow:
+        0 0 8px 2px var(--particle-color),
+        0 0 22px 5px
+            color-mix(in srgb, var(--particle-color) 50%, transparent);
+}
+
+@keyframes PageParticleFloat {
+    0% {
+        translate: 0 0;
+        opacity: 0;
+        scale: 0.7;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    75% {
+        opacity: 0.9;
+    }
+
+    100% {
+        translate: var(--move-x, 25px) var(--move-y, -30px);
+        opacity: 0;
+        scale: 1.1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .PageParticle {
+        animation: none;
+        opacity: 0.4;
+    }
+}
